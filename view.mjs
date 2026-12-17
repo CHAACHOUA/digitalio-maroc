@@ -1,0 +1,101 @@
+import {formHTML} from './forms.mjs'
+import {routes,forms,domains,promises,sectors,tracks,faq,services,categories} from './catalog.mjs'
+export const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const paths={
+case:'M3 7h18v14H3z M9 7V3h6v4 M3 12q9 5 18 0 M12 13v3',
+users:'M15 21v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2 M12.5 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M16 3a4 4 0 0 1 0 8m1 3q5 1 5 7',
+pin:'M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+compass:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M16.5 7.5l-3 6-6 3 3-6z',
+layers:'M2 7l10-5 10 5-10 5z M2 12l10 5 10-5M2 17l10 5 10-5',
+chart:'M3 3v18h18M8 16v-5m5 5V6m5 10V9',
+code:'M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18',
+shield:'M12 2q4 3 9 4v5q0 7-9 11Q3 18 3 11V6q5-1 9-4M8 12l3 3 5-6',
+cloud:'M6 19a5 5 0 0 1-1-10 7 7 0 0 1 14 2 4 4 0 0 1 0 8Z',
+tools:'M21 7a6 6 0 0 1-8 7l-7 7a2.8 2.8 0 0 1-4-4l7-7a6 6 0 0 1 8-7l-4 4 4 4Z',
+file:'M5 2h10l4 4v16H5z M14 2v5h5 M9 12h6m-6 4h6',
+eye:'M2 12q10-15 20 0-10 15-20 0M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+check:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M7 12l3 3 7-7',
+chat:'M21 11a9 9 0 0 1-13 8l-6 2 2-6A9 9 0 1 1 21 11zM8 11h.1m3.9 0h.1m3.9 0h.1',
+menu:'M3 5h18M3 12h18M3 19h18',down:'M6 9l6 6 6-6'}
+const icon=(key,s=21)=>`<svg aria-hidden="true" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[key]}"/></svg>`
+const logo=`<a href="/" class="brand" aria-label="Digitalio accueil"><svg viewBox="0 0 28 26" width="28" aria-hidden="true">${['#bae6fd','#38bdf8','#0ea5e9','#0369a1'].map((c,i)=>`<rect fill="${c}" x="${[0,7.7,15.3,23][i]}" y="${15-5*i}" width="5" height="${11+5*i}" rx="1.3"/>`).join('')}</svg><span>DIGITAL<b>IO</b></span></a>`
+const map=(l,f)=>l.map(f).join(''),link=(a,t,c='')=>`<a class="${c}" href="${a}">${t}</a>`
+const btn=(a,t,i='',out=false)=>link(a,(i?icon(i):'')+t,'btn'+(out?' out':''))
+const tile=i=>`<span class="tile">${icon(i,27)}</span>`
+const list=l=>`<ul class="steps">${map(l,t=>`<li>${icon('check',19)}${esc(t)}</li>`)}</ul>`
+const section=(s,c='',x='')=>`<section class="${c}"><div class="wrap ${x}">${s}</div></section>`
+const head=(k,h,p='')=>`<div class="section-head"><div class="eyebrow">${k}</div><h2>${h}</h2>${p?`<p>${p}</p>`:''}</div>`
+const cards=l=>`<div class="grid">${map(l,([t,p,i])=>`<article class="card">${tile(i)}<h3>${esc(t)}</h3><p>${esc(p)}</p></article>`)}</div>`
+const empty=(t,p,i='case')=>`<div class="empty">${tile(i)}<h3>${t}</h3><p>${p}</p></div>`
+export const base='https://e-digitalio.com'
+export const jobCard=j=>link('/offres-emploi/'+esc(j.slug),`<small>${esc(j.published.slice(0,10))} · ${esc(j.mode)}</small><h3>${esc(j.title)}</h3><p>${esc(j.city)} · ${esc(j.contract)} · ${esc(j.experience)}</p><p>${esc(j.tech)}</p><span class="link">Voir l’offre et postuler</span>`,'card')
+export const jobsList=jobs=>jobs.length?`<div class="grid">${map(jobs,jobCard)}</div>`:empty('Aucune offre ouverte pour le moment','Consultez cette page prochainement pour découvrir les postes disponibles.')
+export function getRoutes(data={}){
+ const r={...routes}
+ for(const [key,title,,desc,,,locked] of services)if(!locked||data.flags?.includes(key))r['/services/'+key]=[title,desc]
+ for(const j of data.jobs||[])r['/offres-emploi/'+j.slug]=[j.title,j.description]
+ for(const j of data.posts||[])r['/blog/'+j.slug]=[j.title,j.summary]
+ for(const [p,v] of Object.entries(data.pages||{}))if(r[p])r[p]=[v.title,v.description,v.meta||v.title+' | Digitalio Maroc']
+ return r
+}
+export function render(path,data={}){
+ const pages=getRoutes(data), jobs=data.jobs||[], posts=data.posts||[]
+ if(!Object.hasOwn(pages,path))path='/404'
+ const [title,desc,meta]=pages[path], current=path.split('/').pop()
+ const active=services.filter(([s])=>pages['/services/'+s])
+ const nav=(a,t)=>`<a href="${a}"${a===path?' aria-current="page"':''}>${t}</a>`
+ const menu=(t,s)=>`<details><summary>${t}${icon('down',15)}</summary><div class="drop">${s}</div></details>`
+ const serviceLinks=map(active,([key])=>nav('/services/'+key,esc(pages['/services/'+key][0])))
+ const ui=data.ui||{},ctaText=(k,t)=>esc(ui[k]||t)
+ const header=`<header><div class="bar wrap">${logo}<nav id="nav" aria-label="Navigation principale">${nav('/','Accueil')}${menu(ctaText('services','Nos services'),serviceLinks)}${nav('/expertises',ctaText('expertises','Expertises'))}${nav('/entreprises',ctaText('entreprises','Entreprises'))}${nav('/candidats',ctaText('candidats','Candidats'))}${menu('À propos',nav('/a-propos','Digitalio')+nav('/notre-methode','Notre méthode')+nav('/blog','Blog')+nav('/ressources','Ressources')+nav('/faq','FAQ'))}</nav>${btn('/contact',ctaText('contact','Contact'),'chat')}<button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false">${icon('menu',27)}</button></div></header>`
+ const footer=`<footer><div class="wrap"><div><div>${logo}<p>Conseil IT, talents et transformation digitale au Maroc.</p>${ui.coord?'<p>'+esc(ui.coord)+'</p>':''}</div>${map([['Digitalio','/a-propos','/notre-methode','/expertises','/blog','/contact'],['Accès rapide','/entreprises','/candidats','/offres-emploi','/ressources','/faq'],['Informations','/mentions-legales','/confidentialite','/cookies','/cgu','/protection-candidats']],([label,...links])=>`<div><h3>${label}</h3>${map(links,a=>link(a,esc(pages[a][0])))}</div>`)}</div><div class="bottom"><span>© ${new Date().getFullYear()} Digitalio Maroc</span><span>Version de démonstration · Collecte réelle désactivée</span></div></div></footer>`
+ const cta=section(`<h2>Construisons ensemble votre prochain projet.</h2><div class="actions">${btn('/entreprises/deposer-un-besoin','Transmettre mon besoin','case')}${btn('/deposer-cv','Déposer mon CV','file',true)}${btn('/contact','Échanger avec Digitalio','chat',true)}</div>`,'ink')
+ const serv=section(`<div class="row section-head"><div><div class="eyebrow">Nos services</div><h2>Des solutions IT pour vos projets</h2></div><p>Nous partons de vos enjeux métiers pour identifier les compétences nécessaires et vous accompagner jusqu’à la mise en œuvre.</p></div><div class="grid">${map(active,([s,,i])=>{const [t,p]=pages['/services/'+s];return link('/services/'+s,`${tile(i)}<h3>${esc(t)}</h3><p>${esc(p)}</p><span class="link">Découvrir le service</span>`,'card')})}</div>`)
+ const pathsBlock=section(head('Entreprises et candidats','Quel est votre objectif ?')+`<div class="grid two">${map(tracks,(l,i)=>`<div class="sheet"><h3>${i?'Trouver une opportunité IT':'Réaliser un projet informatique'}</h3>${list(l)}${i?btn('/candidats','Espace candidats','users',true):btn('/entreprises','Espace entreprises','case')}</div>`)}</div>`,'soft')
+ const jobBlock=section(`<div class="row section-head"><div><div class="eyebrow">Carrières</div><h2>Offres d’emploi récentes</h2></div>${link('/offres-emploi','Toutes les offres','link')}</div>`+jobsList(jobs.slice(0,3)),'soft')
+ const commitment=section(head('Nos engagements','Pourquoi Digitalio ?')+cards(promises))
+ const locations=section(`<div class="split"><div>${head('Présence au Maroc','Casablanca et Marrakech','Nos deux zones d’intervention prioritaires pour les projets informatiques et les rencontres avec les équipes métiers.')}${link('/contact','Parler de mon projet','link')}</div><div class="grid two">${map(['Casablanca','Marrakech'],t=>`<div class="card">${tile('pin')}<h3>${t}</h3></div>`)}</div></div>`,'city')
+ const crumbs=path.startsWith('/entreprises/')?['/entreprises']:path.startsWith('/offres-emploi/')?['/offres-emploi']:path.startsWith('/blog/')?['/blog']:[]
+ const trail=['/',...crumbs,path]
+ const intro=section(`<div class="crumb">${map(trail.slice(0,-1),p=>link(p,p==='/'?'Accueil':esc(pages[p][0]))+' / ')}${esc(title)}</div><h1>${esc(title)}</h1><p>${esc(desc)}</p>`,'intro')
+ let body=intro,schema=[]
+ if(path==='/'){
+ const headline=data.pages?.['/']?esc(title):'Connectons les<br><em>talents</em> aux <em>ambitions</em><br>des entreprises<b>.</b>'
+ body=section(`<div><div class="eyebrow">Talents <i></i> Technologie <i></i> Performance</div><h1>${headline}</h1><p>${data.pages?.['/']?esc(desc):'Digitalio accompagne les entreprises marocaines dans leurs enjeux de compétences, d’expertise technologique et de transformation digitale.'}</p><div class="actions">${btn('/entreprises',ctaText('company','Je suis une entreprise'),'case')}${btn('/candidats',ctaText('candidate','Je suis un candidat'),'users',true)}</div>${link('/expertises',icon('compass',19)+ctaText('domains','Découvrir nos expertises'),'link')}</div><div class="photo"><img src="${esc(data.hero||'/equipe.webp')}" width="1536" height="1024" fetchpriority="high" alt="Deux professionnels échangent autour d’un projet informatique"><span class="location">${icon('pin')} Casablanca · Marrakech</span></div>`,'hero')+serv+pathsBlock+section(head('Technologies et métiers','Nos domaines d’expertise','Nos spécialités cibles, sous réserve de disponibilité des compétences pour chaque projet.')+cards(data.domains||domains))+jobBlock+commitment+section(`<h2>Nos secteurs d’intervention</h2><div class="pills">${map(sectors,z=>`<span class="pill">${z}</span>`)}</div>`,'soft')+locations+cta
+ schema=[{'@type':'Organization',name:'Digitalio',url:base,areaServed:'MA'},{'@type':'WebSite',url:base,name:'Digitalio Maroc',inLanguage:'fr-MA'}]
+ }else if(path==='/a-propos')body+=section(head('Notre approche','Les métiers au cœur de chaque décision','Nous réunissons les personnes qui utilisent l’outil et celles qui le développent. Ensemble, elles identifient les blocages, testent les solutions et choisissent ce qui mérite d’être déployé.')+btn('/notre-methode','Notre méthode'),'','narrow')+commitment+locations+cta
+ else if(path==='/notre-methode')body+=section(cards([['Cadrage','Nous réunissons les parties prenantes pour définir le problème, le périmètre et les critères de réussite.','compass'],['Conception','Nous traduisons les besoins en parcours, en architecture et en priorités de réalisation.','layers'],['Prototype','Un premier scénario est testé sur des données de démonstration avant les développements complets.','code'],['Réalisation','Chaque lot est présenté aux utilisateurs et ajusté à partir de leurs retours.','tools'],['Recette','Nous vérifions les parcours, les accès et les cas d’erreur avec vos équipes.','shield'],['Transmission','Documentation, formation et bilan vous permettent de reprendre la main.','users']]))+cta
+ else if(path==='/expertises')body+=section(cards(data.domains||domains))+serv+cta
+ else if(path==='/entreprises'||path==='/contact'||path==='/candidats'){
+ let cand=path==='/candidats'
+ let opts=cand?['/offres-emploi','/candidature-spontanee','/deposer-cv']:path==='/contact'?['/contact/message','/entreprises/rendez-vous','/candidats']:['/entreprises/deposer-un-besoin','/entreprises/rendez-vous','/entreprises/partenariat',...(data.flags?.includes('recrutement-it')?['/entreprises/deposer-une-offre']:[])]
+ body+=section(`<div class="grid">${map(opts,(p,i)=>link(p,tile(['case','chat','file','users'][i])+`<h3>${esc(pages[p][0])}</h3><p>${esc(pages[p][1])}</p><span class="link">${forms[p]?'Découvrir le formulaire':'Découvrir'}</span>`,'card'))}</div>`)
+ if(cand)body+=jobBlock+section(head('Se préparer','Un CV qui montre vos réalisations')+list(['Décrivez le contexte de chaque mission.','Nommez les technologies réellement utilisées.','Distinguez votre contribution de celle de l’équipe.'])+link('/ressources','Consulter le guide','link'),'','narrow')
+ else if(path==='/entreprises')body+=section(head('Collaboration','Comment avancer ensemble ?')+list(tracks[0])+link('/notre-methode','Notre méthodologie','link'),'soft','narrow')+serv
+ else body+=locations
+ }else if(path.startsWith('/services/')){
+ const item=active.find(a=>a[0]===current)
+ body+=section(`<div class="split"><div>${tile(item[2])}<h2>Votre objectif</h2><p class="big">${item[4]}</p><div class="actions">${btn('/entreprises/deposer-un-besoin','Transmettre mon besoin')}</div></div><div class="sheet"><h3>Notre intervention</h3>${list(item[5].split('|'))}${link('/notre-methode','Découvrir notre méthode','link')}</div></div>`)+cta
+ schema.push({'@type':'Service',name:title,description:desc,areaServed:'MA',provider:{'@type':'Organization',name:'Digitalio'}})
+ }else if(path==='/faq')body+=section(map(data.faq||faq,([q,a])=>`<details class="faq"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`),'','narrow')+cta
+ else if(path==='/ressources')body+=section(`<div class="grid two"><article class="sheet"><h2>Cadrer un projet IT</h2>${list(['Décrivez une difficulté avec un exemple de terrain.','Identifiez les utilisateurs et leurs outils.','Définissez un résultat observable et une échéance.','Listez les contraintes de sécurité et les dépendances.'])}${link('/entreprises','Parcours entreprise','link')}</article><article class="sheet"><h2>Relire son CV</h2>${list(['Indiquez le métier visé et votre disponibilité.','Décrivez chaque mission et le rôle que vous avez joué.','Retirez les données sensibles ou confidentielles.','Vérifiez les liens, le format et la taille du fichier.'])}${link('/candidats','Parcours candidat','link')}</article></div><button class="btn out" id="print" style="margin-top:22px">Imprimer les fiches</button>`)
+ else if(path==='/blog')body+=section(posts.length?`<div class="grid">${map(posts,a=>link('/blog/'+esc(a.slug),`<strong>${esc(a.category)}</strong><h3>${esc(a.title)}</h3><p>${esc(a.summary)}</p>`,'card'))}</div>`:empty('Les premiers articles sont en préparation.','En attendant, consultez nos fiches pratiques.','file')+`<div class="actions">${btn('/ressources','Voir les guides')}</div>`)
+ else if(path.startsWith('/blog/')){
+ let post=posts.find(p=>p.slug===current)
+ body+=section(map(post.body.split('\n'),l=>`<p>${esc(l)}</p>`),'','narrow prose')
+ schema.push({'@type':'Article',headline:title,datePublished:post.published,author:{'@type':'Organization',name:'Digitalio'}})
+ }else if(path==='/offres-emploi'){
+ body+=section(`<form id="filters" class="sheet filters"><label>Recherche par mot-clé<input type="search" name="q" placeholder="Poste, référence, compétence…"></label><div class="grid">${map(Object.entries({city:'Ville',field:'Métier',tech:'Technologie',experience:'Expérience',contract:'Contrat',mode:'Mode de travail'}),([key,t])=>`<label>${t}<select name="${key}"><option value="">Tous les choix</option>${map([...new Set(jobs.flatMap(j=>j[key].split(',').map(z=>z.trim())))],z=>`<option>${esc(z)}</option>`)}</select></label>`)}<label>Trier par date<select name="order"><option value="desc">Plus récentes</option><option value="asc">Plus anciennes</option></select></label></div><button class="btn out" type="reset">Effacer les filtres</button></form><div id="results" aria-live="polite">${jobsList(jobs.slice(0,6))}</div><div id="pager" class="actions"></div>`)
+ }else if(path.startsWith('/offres-emploi/')){
+ let j=jobs.find(j=>j.slug===current)
+ body+=section(`<h2>${esc(j.city)} · ${esc(j.contract)}</h2>${list(['Référence '+j.ref,j.company||'Digitalio',j.mode,j.experience,j.tech,j.salary||'Salaire non communiqué','Publication '+j.published.slice(0,10),'Clôture '+j.expires])}${map([['Missions',j.missions],['Compétences',j.skills],['Formation',j.training]],([k,v])=>`<h3>${k}</h3><p>${esc(v)}</p>`)}<div class="actions">${btn('/deposer-cv?offre='+esc(current),'Postuler')}<button class="btn out" id="share">Partager</button></div>`,'','narrow prose')
+ if(data.production&&j.verified&&!j.demo)schema.push({'@type':'JobPosting',title,description:[desc,j.missions,j.skills].join(' '),datePosted:j.published,validThrough:j.expires,hiringOrganization:{'@type':'Organization',name:j.company||'Digitalio'},jobLocation:{'@type':'Place',address:{'@type':'PostalAddress',addressCountry:'MA',addressLocality:j.city}}})
+ }else if(path==='/candidature-confirmation'){
+ const ok=!!data.receipt
+ body=section(`<div class="eyebrow">Espace candidats · Démonstration</div><h1>${ok?'Candidature de test enregistrée':'Suivi de candidature'}</h1><p>${ok?'Votre référence de démonstration est <strong>'+esc(data.receipt)+'</strong>. Le dossier fictif est disponible dans le tableau de bord RH. Aucune candidature réelle et aucun e-mail n’ont été envoyés.':'Aucune confirmation récente dans ce navigateur. Une référence apparaît ici pendant dix minutes après un dépôt de test réussi.'}</p><div class="actions">${btn('/candidats','Espace candidats','users')}${btn('/offres-emploi','Consulter les offres','case',true)}</div>`,'intro')
+ }else if(forms[path])body+=section(formHTML(forms[path][1],data),'','narrow')
+ else if(path==='/confidentialite'||path==='/protection-candidats')body+=section(`<h2>Vos données et vos droits</h2><p>Digitalio prévoit de traiter les informations utiles à votre demande pour y répondre et en suivre l’avancement. Vous pourrez demander l’accès à vos données, leur rectification et exercer votre droit d’opposition dans les conditions applicables.</p><p>Avant toute collecte, Digitalio devra préciser l’identité juridique du responsable, le canal d’exercice des droits, la durée de conservation, l’hébergement, les destinataires et les formalités applicables auprès de la CNDP. Aucun récépissé n’est revendiqué.</p>`,'','narrow prose')
+ else body+=section(btn('/','Retour à l’accueil'))
+ if(path!=='/'&&path!=='/404')schema.push({'@type':'BreadcrumbList',itemListElement:trail.map((p,i)=>({'@type':'ListItem',position:i+1,name:i?pages[p][0]:'Accueil',item:base+p}))})
+ return {html:header+'<main>'+body+'</main>'+footer,title:meta||title+' | Digitalio Maroc',desc,schema,path}
+}

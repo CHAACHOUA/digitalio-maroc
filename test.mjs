@@ -1,0 +1,172 @@
+import {strict as assert} from 'node:assert'
+import {fixture as demoFile} from './fixtures.mjs'
+import {templates,renderMail} from './emails.mjs'
+import {readFileSync as read,mkdtempSync,rmSync} from 'node:fs'
+import {tmpdir} from 'node:os'
+import {join} from 'node:path'
+import {open} from './database.mjs'
+import {application} from './app.mjs'
+import {random,otp,checkUpload,fakePDF} from './security.mjs'
+import {getRoutes} from './view.mjs'
+import {jobStates,ats,crm} from './catalog.mjs'
+const folder=mkdtempSync(join(tmpdir(),'digitalio-test-')),file=join(folder,'test.db'),key=random(),origin='http://127.0.0.1:4173'
+let d=open(file,key),app=application(d,origin),count=0
+async function req(path,body,cookie='',status=200,extra={}){
+ let r=await app(new Request(origin+path,{method:body?'POST':'GET',headers:{origin,'content-type':'application/json','x-digitalio':'1',cookie,...extra},body:body?JSON.stringify(body):undefined}))
+ assert.equal(r.status,status,path+' '+r.status+' / '+status);count++;return r
+}
+async function api(url,body,cookie,status,extra){return (await req('/api/'+url,body,cookie,status,extra)).json()}
+const list=async (k,c,s)=>(await api('list/'+k,null,c,s)).rows
+const send=(module,fields,c,s)=>api('manage',{module,...fields},c,s)
+async function login(email,password,code){
+ const res=await req('/api/login',{email,password,code})
+ const cookie=res.headers.get('set-cookie');assert.match(cookie,/HttpOnly; SameSite=Strict/)
+ return cookie.split(';')[0]
+}
+const fixture=()=>({key:crypto.randomUUID(),type:'cv',ack:true,pool:false})
+try{
+ const seen=new Set()
+ for(const path of Object.keys(getRoutes())){
+ let r=await req(path,null,'',path==='/404'?404:200),html=await r.text()
+ assert.equal(html.match(/<h1>/g)?.length,1,path)
+ const title=html.match(/<title>(.+?)<\/title>/)[1];assert(!seen.has(title),title);seen.add(title)
+ assert(html.includes('name="viewport"'));assert(html.includes('rel="canonical"'))
+ for(const m of html.matchAll(/href="(\/[^"]*)"/g))assert(Object.hasOwn(getRoutes(),m[1]),path+' vers '+m[1])
+ const ld=JSON.parse(html.match(/application\/ld\+json">([^<]+)<\/script>/)[1]);assert(!JSON.stringify(ld).includes('JobPosting'))
+ for(const m of html.matchAll(/<script[^>]*>(.*?)<\/script>/gs))if(!m[1].startsWith('{'))new Function(m[1])
+ }
+ const offline=read(new URL('../outputs/Accueil.html',import.meta.url),'utf8')
+ new Function(offline.match(/<script>window.live=(.*?)<\/script>/s)[1].replace(/^false;/,''))
+ assert(offline.includes('data:image/webp;base64,'))
+ console.log('OK · pages, métadonnées, JSON-LD, scripts et liens internes')
+ for(const p of ['/services/staffing-it','/services/recrutement-it','/services/portage-salarial','/private/demo.db','/server.mjs','/uploads/a.pdf'])await req(p,null,'',404)
+ assert(!(await (await req('/sitemap.xml')).text()).includes('portage-salarial'))
+ await req('/admin',null,'',303);await req('/admin/login')
+ await req('/api/document/non',null,'',401)
+ await api('demo',{...fixture(),type:'poste'},'',403)
+ await api('demo',{...fixture(),email:'exemple@example.invalid'},'',400)
+ await api('demo',fixture(),'',403,{origin:'https://example.invalid'})
+ await api('demo',fixture(),'',403,{'x-digitalio':''})
+ await api('demo',{...fixture(),ack:false},'',400)
+ await api('demo',{...fixture(),job:'absente'},'',409)
+ assert.throws(()=>checkUpload(Buffer.from('refus'),'x.docx'))
+ assert.throws(()=>checkUpload(Buffer.from('refus'),'x.pdf'))
+ assert.throws(()=>checkUpload(fakePDF('cv'),'x.pdf',30))
+ assert.throws(()=>checkUpload(fakePDF('cv'),'x.exe'))
+ assert.equal(checkUpload(fakePDF('cv'),'x.pdf'),'application/pdf')
+ console.log('OK · refus hors périmètre, contrôles de requête et de fichier')
+ const pass=random(),email='admin@example.invalid',secret=d.createAdmin(email,pass),code=otp(secret)
+ await api('login',{email,password:pass,code:'non'},'',401)
+ const admin=await login(email,pass,code)
+ await api('login',{email,password:pass,code},'',401)
+ await req('/admin',null,admin)
+ const users={}
+ for(const role of ['rh','sales','editor']){
+ const email=role+'@example.invalid',password=random()
+ let {invite}=await send('users',{action:'invite',email,role},admin)
+ const token=invite.split('#')[1],{secret}=await api('enrol',{token})
+ await api('enrol',{token,password,code:otp(secret,Math.floor(Date.now()/30000)-1)})
+ await api('enrol',{token},'',403)
+ users[role]={email,password,secret,cookie:await login(email,password,otp(secret))}
+ }
+ const sales=users.sales.cookie,rh=users.rh.cookie,editor=users.editor.cookie
+ await list('candidates',sales,403);await list('users',rh,403);await list('applications',editor,403)
+ await list('requests',rh,403);await list('logs',editor,403)
+ await send('settings',{id:'staffing-it',enabled:true},admin,403)
+ await send('settings',{id:'staffing-it',enabled:true},rh,403)
+ await send('users',{action:'invite'},sales,403)
+ console.log('OK · MFA, anti-rejeu, invitations à usage unique et limites de rôles')
+ let sample=fixture()
+ const ack=await req('/api/demo',sample,'',201)
+ const receipt=ack.headers.get('set-cookie').split(';')[0]
+ const a=await ack.json();assert.equal(a.ref,(await api('demo',sample,'',201)).ref)
+ assert((await (await req('/candidature-confirmation',null,receipt)).text()).includes(a.ref))
+ assert(!(await (await req('/candidature-confirmation?ref='+a.ref,null,'digitalio_receipt=abc')).text()).includes(a.ref))
+ await api('demo',{...sample,type:'besoin'},'',409)
+ let apps=await list('applications',rh);assert.equal(apps.length,1)
+ let item=apps[0],ticket={kind:'cv',id:item.document}
+ await api('ticket',ticket,sales,403);await api('ticket',ticket,rh,403)
+ const {url}=await api('ticket',ticket,admin)
+ await req(url,null,sales,403);const doc=await req(url,null,admin);assert.deepEqual(Buffer.from(await doc.arrayBuffer()),fakePDF('cv'))
+ await req(url,null,admin,403)
+ const expired=await api('ticket',ticket,admin)
+ d.run('UPDATE tickets SET expires=0')
+ await req(expired.url,null,admin,403)
+ await send('applications',{id:item.id,stage:ats[3],note:'Démonstration',starts:'2027-01-01T10:00',interview:'RH'},rh)
+ assert.equal((await list('applications',admin))[0].interviews.length,1)
+ const word=demoFile('besoin','docx')
+ await api('demo',{...fixture(),type:'besoin',file:{ext:'docx',content:word.toString('base64')}},'',201)
+ await api('demo',{...fixture(),file:{ext:'docx',content:word.toString('base64')}},'',415)
+ await api('demo',{...fixture(),file:{ext:'pdf',content:'JVBERi0xLjQ='}},'',415)
+ const opp=(await list('deals',sales))[0]
+ await send('deals',{id:opp.id,stage:crm[5],next_action:'Essai'},sales)
+ const need=(await list('requests',sales))[0]
+ const companyTicket=await api('ticket',{kind:'company',id:need.document},sales)
+ const downloaded=await req(companyTicket.url,null,sales)
+ assert.match(downloaded.headers.get('content-disposition'),/docx/)
+ assert.deepEqual(Buffer.from(await downloaded.arrayBuffer()),word)
+ assert.equal(Object.keys(templates).length,7)
+ for(const t of Object.keys(templates))assert.equal(renderMail(t,{prenom:'Exemple',ref:'TEST',admin:origin,politique:origin,date:'lundi',heure:'10h',lien:origin}).length,2)
+ await api('ticket',{kind:'company',id:item.document},sales,403)
+ await req('/api/export',null,rh,403)
+ await req('/api/export',null,admin)
+ assert.equal((await list('companies',rh))[0].contacts,undefined)
+ const uid=(await list('users',admin)).find(v=>v.role==='rh').id
+ await send('users',{action:'update',role:'rh',cv:true,id:uid},admin)
+ await list('applications',rh,401)
+ const rh2=await login(users.rh.email,users.rh.password,otp(users.rh.secret,Math.floor(Date.now()/30000)+1))
+ const temp=await api('ticket',ticket,rh2)
+ await req(temp.url,null,rh2)
+ await req('/api/export',null,rh2,403)
+ console.log('OK · persistance ATS et CRM, doublons, notes, entretiens, accès et révocation')
+ const job={title:'Test local',field:'IT',description:'Test',scope:'interne',mode:'Hybride',city:'Casablanca',tech:'JS',experience:'2 ans',training:'Test',contract:'CDI',missions:'Exemple',skills:'JS',expires:'2099-12-30',status:jobStates[0]}
+ await send('jobs',{...job,status:jobStates[2],verified:true},admin,400)
+ const {id}=await send('jobs',job,admin)
+ await send('jobs',{...job,id,status:jobStates[2]},admin,400)
+ await send('jobs',{...job,id,status:jobStates[2],verified:true},admin)
+ const slug=d.publicData().jobs[0].slug
+ await req('/offres-emploi/'+slug)
+ await api('demo',{...fixture(),job:slug},'',201)
+ assert.equal(d.one('SELECT count(*) n FROM applications WHERE job_id=?',id).n,1)
+ d.run("UPDATE jobs SET expires='2000-01-01' WHERE id=?",id)
+ await req('/offres-emploi/'+slug,null,'',404)
+ await api('demo',{...fixture(),job:slug},'',409)
+ assert.equal(d.publicData().jobs.length,0)
+ const edit={id:'/a-propos',title:'Nouvelle page',description:'<script>test</script>'}
+ await send('content',edit,editor);assert(!d.publicData().pages[edit.id])
+ await send('content',{...edit,action:'publish'},editor,403)
+ await send('content',{...edit,action:'publish'},admin)
+ assert((await (await req('/a-propos')).text()).includes('&lt;script&gt;test'))
+ await send('content',{id:'faq',body:'[["Question",""]]'},editor,400)
+ await send('content',{id:'faq',body:'[["Question de test","Réponse de test"]]'},editor)
+ assert(!(await (await req('/faq')).text()).includes('Question de test'))
+ await send('content',{id:'faq',action:'publish'},admin)
+ assert((await (await req('/faq')).text()).includes('Réponse de test'))
+ const ui=JSON.parse((await list('content',admin)).find(x=>x.id==='interface').draft)
+ await send('content',{id:'interface',...ui,photo:'../demo.db'},admin,400)
+ await send('content',{id:'interface',...ui,contact:'Discuter'},editor)
+ await send('content',{id:'interface',action:'publish'},admin)
+ assert((await (await req('/')).text()).includes('Discuter'))
+ d.validated.push('staffing-it')
+ await send('settings',{id:'staffing-it',enabled:true},admin)
+ await req('/services/staffing-it')
+ assert((await (await req('/sitemap.xml')).text()).includes('staffing-it'))
+ await send('settings',{id:'staffing-it',enabled:false},admin)
+ await req('/services/staffing-it',null,'',404)
+ assert(!(await (await req('/sitemap.xml')).text()).includes('staffing-it'))
+ const posts=await list('posts',editor);assert.equal(posts.length,8)
+ await send('posts',{action:'publish',id:posts[0].id,verified:true},admin,403)
+ await send('posts',{action:'publish',id:posts[2].id,verified:true},admin)
+ await req('/blog/'+posts[2].slug)
+ await send('users',{action:'revoke',id:uid},admin)
+ await list('applications',rh2,401)
+ assert.equal(d.one('SELECT active FROM profiles WHERE id=?',uid).active,0)
+ assert.equal(d.all('PRAGMA foreign_key_check').length,0)
+ d.db.close();d=open(file,key);app=application(d,origin)
+ assert.equal((await list('deals',sales))[0].stage,crm[5])
+ assert.equal((await list('applications',admin)).length,2)
+ await api('logout',{},admin)
+ await list('logs',admin,401)
+ console.log('OK · validation, clôture, CMS, protection HTML, redémarrage, déconnexion')
+ console.log(count+' requêtes vérifiées en mémoire, base de test isolée.')
+}finally{d.db.close();rmSync(folder,{recursive:true,force:true})}
