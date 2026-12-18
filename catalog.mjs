@@ -53,7 +53,7 @@ export const routes={
 '/candidats':['Espace candidats','Découvrez les métiers qui nous intéressent, préparez votre CV et consultez les postes ouverts chez Digitalio au Maroc.','Opportunités et carrières IT au Maroc | Digitalio'],
 '/offres-emploi':['Offres d’emploi IT','Recherchez une opportunité informatique au Maroc selon votre métier, votre expérience et votre mode de travail.','Offres d’emploi informatique au Maroc | Digitalio'],
 '/blog':["Le blog de Digitalio","Des guides pour choisir un prestataire informatique au Maroc, préparer son CV et vérifier les chiffres d’un tableau de bord Power BI.","Blog IT Maroc | Conseil informatique, carrières et data"],
-'/ressources':["Guides et ressources","Préparez votre prochain projet ou votre candidature avec deux fiches imprimables et les guides pratiques de Digitalio."],
+'/ressources':["Guides et ressources","Retrouvez les simulateurs, les guides et trois fiches à imprimer pour cadrer un projet IT, préparer une mission ou réussir votre entretien."],
 '/faq':['Questions fréquentes','Retrouvez les réponses aux questions des entreprises et des candidats.'],
 '/contact':["Échanger avec Digitalio","Retrouvez notre adresse à Marrakech et découvrez les parcours prévus pour un projet IT ou une candidature. Les formulaires sont en démonstration et aucun message n’est envoyé."],
 '/candidature-confirmation':['Suivi de candidature','Une confirmation est affichée uniquement après enregistrement de votre dossier.'],

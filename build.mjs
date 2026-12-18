@@ -1,3 +1,4 @@
+import {compute,attachCalculators} from './simulateurs.mjs'
 import {guides,captions} from './editorial.mjs'
 import {render,esc,getRoutes,base,jobCard} from './view.mjs'
 import {readFileSync as read,writeFileSync as write,mkdirSync,existsSync,unlinkSync} from 'node:fs'
@@ -6,9 +7,9 @@ import path from 'node:path'
 export const dir=fileURLToPath(new URL('.',import.meta.url))
 const load=f=>read(path.join(dir,f),'utf8')
 export const fonts=['Montserrat','Inter'].map(f=>{let file=path.join(dir,'media',f+'.woff2');return existsSync(file)?"@font-face{font-family:'"+f+"';font-style:normal;font-weight:100 900;font-display:swap;src:url(data:font/woff2;base64,"+read(file).toString('base64')+") format('woff2') }":''}).join('')
-const style=fonts+load('style.css'),client=load('client.js')
+const style=fonts+load('style.css'),client=load('client.js').replace('/*CALCULATORS*/',()=>`(${attachCalculators.toString()})(${compute.toString()});`)
 export const safeJson=x=>JSON.stringify(x).replaceAll('<','\\u003c')
-const editorial=p=>p==='/blog'||guides.some(a=>'/blog/'+a.slug===p)
+const editorial=p=>p==='/services'||p==='/consultants'||p==='/simulateurs'||p.startsWith('/simulateurs/')||p==='/secteurs'||p==='/ressources'||p.startsWith('/ressources/')||p==='/blog'||guides.some(a=>'/blog/'+a.slug===p)
 const noindex=p=>/^\/(404|admin|deposer-cv|candidature-|contact\/message|entreprises\/)/.test(p)
 export const robots='User-agent: *\nDisallow: /admin\nDisallow: /api/\nSitemap: '+base+'/sitemap.xml\n'
 export const sitemap=data=>'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+Object.keys(getRoutes(data)).filter(p=>!noindex(p)&&(data.server||data.production||editorial(p))).map(p=>'<url><loc>'+esc(base+p)+'</loc></url>').join('')+'</urlset>'

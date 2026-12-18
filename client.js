@@ -10,6 +10,7 @@
  all('a[href^="/"]').forEach(a=>a.setAttribute('href','#'+a.getAttribute('href')))
  scrollTo({top:0,behavior:'instant'})
  }
+ ;/*CALCULATORS*/
  const nav=$('#nav'),toggle=$('#menu')
  toggle.onclick=()=>{toggle.setAttribute('aria-expanded',nav.classList.toggle('open'))}
  all('nav summary').forEach(s=>s.onclick=()=>all('nav details').forEach(d=>{if(d!==s.parentElement)d.open=false}))

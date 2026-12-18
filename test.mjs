@@ -193,3 +193,20 @@ for(const key of Object.keys(captions)){
 const legal=staticPage('/mentions-legales')
 for(const fact of [...Object.values(company),'Vercel Inc.'])assert(legal.includes(fact))
 console.log('OK · guides, données structurées, sélection du sitemap, WebP et mentions légales')
+
+import {tools,compute,portals} from './simulateurs.mjs'
+const value=(s,arr)=>compute(s,arr)[0].replace(/\s/g,'')
+assert.equal(value('revenu-mission',[2200,18,0,1200,0]),'38400DH')
+assert.equal(value('revenu-mission',[1000,10,5,500,2500]),'6500DH')
+assert.equal(value('tjm',[24000,12,1600,0,0]),'2134DH/jour')
+assert.equal(value('tjm',[16000,20,0,2000,10]),'1000DH/jour')
+assert.equal(value('budget-projet',[2400,40,8000,10]),'114400DH')
+assert.equal(value('rentabilite',[60000,80,150,2000]),'6mois')
+assert.equal(value('rentabilite',[60000,0,150,2000]),'Nonatteint')
+for(const p of Object.keys(portals)){
+ const rendered=staticPage(p)
+ assert(mapXML.includes(p),p)
+ assert(rendered.includes('window.live=false'))
+ if(p.startsWith('/simulateurs/'))assert(rendered.includes('data-calc=')&&rendered.includes('data-total'))
+}
+console.log('OK · calculateurs, cas sans retour, fiches et liens du plan de site')
