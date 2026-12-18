@@ -1,4 +1,4 @@
 User-agent: *
 Disallow: /admin
 Disallow: /api/
-Sitemap: https://e-digitalio.com/sitemap.xml
+Sitemap: https://digitalio-maroc.vercel.app/sitemap.xml

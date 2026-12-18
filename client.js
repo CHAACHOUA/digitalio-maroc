@@ -5,7 +5,7 @@
  function init(){
  if(routes){
  const page=routes[locationPath().split('?')[0]]||routes['/404']
- $('#app').innerHTML=page.html
+ $('#app').innerHTML=page.html.replace(/src="\/(cv|pilotage|marrakech|data)\.webp"/g,(_,key)=>'src="'+window.illustrations[key]+'"')
  document.title=page.title
  all('a[href^="/"]').forEach(a=>a.setAttribute('href','#'+a.getAttribute('href')))
  scrollTo({top:0,behavior:'instant'})
@@ -37,7 +37,7 @@
  button.disabled=true
  try{
  const file=await approvedSample()
- if(!window.live){out.textContent='Formulaire de test vérifié. Cet aperçu hors ligne ne transmet et ne sauvegarde aucune donnée.';button.disabled=false;out.focus();return}
+ if(!window.live){out.textContent='Formulaire de test vérifié. Ce formulaire de démonstration ne transmet et ne sauvegarde aucune donnée.';button.disabled=false;out.focus();return}
  const r=await fetch('/api/demo',{method:'POST',headers:{'Content-Type':'application/json','X-Digitalio':'1'},body:JSON.stringify({type:ex.dataset.kind,job:new URLSearchParams(location.search).get('offre'),ack:ex.elements.ack.checked,pool:!!ex.elements.pool?.checked,file,key:ex.dataset.key||=crypto.randomUUID()})})
  const v=await r.json()
  if(!r.ok)throw Error(v.error)

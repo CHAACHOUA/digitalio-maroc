@@ -170,3 +170,26 @@ try{
  console.log('OK · validation, clôture, CMS, protection HTML, redémarrage, déconnexion')
  console.log(count+' requêtes vérifiées en mémoire, base de test isolée.')
 }finally{d.db.close();rmSync(folder,{recursive:true,force:true})}
+
+import {guides,captions,company} from './editorial.mjs'
+import {page as staticPage,sitemap as staticMap} from './build.mjs'
+const mapXML=staticMap({})
+for(const {slug,title,image} of guides){
+ const path='/blog/'+slug,html=staticPage(path)
+ assert(html.includes('<h1>'+title+'</h1>'))
+ assert(html.includes('index,follow')&&!html.includes('noindex,nofollow'))
+ assert(html.includes('window.live=false'))
+ assert(html.includes('src="/'+image+'.webp"'))
+ assert(mapXML.includes(path))
+ assert(html.includes('"@type":"Article"'))
+ assert(html.includes('content="article"'))
+}
+assert(!mapXML.includes('/deposer-cv')&&!mapXML.includes('/admin'))
+for(const key of Object.keys(captions)){
+ const photo=read(new URL('./media/'+key+'.webp',import.meta.url))
+ assert.equal(photo.subarray(8,12).toString(),'WEBP')
+ assert(photo.length<200000)
+}
+const legal=staticPage('/mentions-legales')
+for(const fact of [...Object.values(company),'Vercel Inc.'])assert(legal.includes(fact))
+console.log('OK · guides, données structurées, sélection du sitemap, WebP et mentions légales')

@@ -2,6 +2,14 @@
 
 **Version locale de démonstration.** Ne saisir aucune donnée personnelle, aucun CV réel ni document confidentiel. Le projet est conçu pour tester les parcours et les droits avec des données fictives. Aucun courriel ne part de cette version.
 
+## Site public sur Vercel
+
+[Digitalio Maroc](https://digitalio-maroc.vercel.app/) publie uniquement le contenu statique de `dist`. Le serveur local, la base, les documents et les écrans de gestion restent hors ligne. Les boutons de démonstration vérifient un exemple dans le navigateur sans envoyer de demande. La publication sur Vercel reste manuelle tant que son application GitHub n’a pas accès au dépôt.
+
+Depuis la racine du dépôt, lancer `node build.mjs`, puis `node test.mjs` avant tout déploiement. Le fichier `vercel.json` indique le dossier public. Pour vérifier une évolution, déployer un aperçu, contrôler les pages et les restrictions d’accès, puis publier la même version. Conserver les fichiers WebP source dans `media` et la photo principale dans `dist/equipe.webp`. La construction produit également une copie autonome dans `../outputs/Accueil.html`.
+
+Le module `editorial.mjs` regroupe les trois guides publiés, les exemples de projets, les légendes et les coordonnées fournies. Le RC et l’ICE restent à renseigner sur justificatif. Les huit brouillons du CMS local sont séparés. Le blog et ses trois guides sont indexables sur le domaine Vercel. Les autres pages de démonstration portent une directive noindex. Lors du changement de domaine, remplacer la constante `base` dans `view.mjs`, reconstruire le site et vérifier les liens canoniques, le sitemap et les redirections.
+
 ## Démarrer en cinq minutes
 
 1. Extraire entièrement le ZIP dans un dossier privé accessible en écriture. Pour une visite sans installation, ouvrir le fichier Accueil.html dans le dossier outputs. Les formulaires de cette version hors ligne ne sont pas connectés à la base.
@@ -20,12 +28,12 @@ La base est dans le répertoire digitalio-prive, à côté du dossier site. Gard
 - Dans Espace entreprises, transmettre un besoin fictif. Le CRM crée la demande et une opportunité. Dans Pipeline commercial, renseigner la qualification, le responsable et la prochaine action. Aucun besoin ne devient automatiquement une offre.
 - Dans Utilisateurs et droits, inviter une adresse fictive puis ouvrir le lien dans une session de navigation distincte. Il dure une heure et ne déclenche aucun e-mail. Configurer la MFA, puis attendre le prochain code pour se connecter. Changer les droits, réinitialiser ou révoquer un compte invalide ses sessions.
 - Dans Contenus du site, sauvegarder un brouillon puis le relire avant de publier la version enregistrée. La rubrique interface gère les libellés, les boutons, les coordonnées vérifiées et la photo parmi les médias locaux approuvés. La rubrique specialites gère les domaines techniques. Les sections structurantes restent dans le code.
-- Les huit articles sont des brouillons. Leur édition les remet en brouillon. Une publication requiert la validation du Super Admin. Contrôler tous les faits, sources et sujets réglementés avant validation. Les offres exigent un brouillon, une validation explicite et une échéance valide. L’expiration prend en compte le jour au Maroc. Ne jamais publier de poste fictif.
+- Les huit articles du CMS local commencent en brouillon. Leur édition les remet en brouillon. Une publication requiert la validation du Super Admin. Contrôler tous les faits, sources et sujets réglementés avant validation. Les offres exigent un brouillon, une validation explicite et une échéance valide. L’expiration prend en compte le jour au Maroc. Ne jamais publier de poste fictif.
 - Les scénarios enregistrés génèrent des notifications suspendues. Les documents de démonstration sont fournis pour l’essai du circuit de stockage et de lecture. Il n’existe pas de point de collecte de documents personnels ouvert.
 
 ## Architecture et exploitation
 
-Le site utilise des modules JavaScript, du CSS adaptatif et un serveur Node.js sans dépendances à installer. Les fichiers catalog.mjs, view.mjs et forms.mjs sont communs au rendu HTML côté serveur et à la construction statique. La photo WebP générée illustre une situation de travail. Elle ne représente pas des salariés identifiés. Le symbole vectoriel et le lettrage reprennent ceux de digitalio.fr. Le dossier media contient les instructions d’intégration de Montserrat, Inter et des images. Sans les fichiers de polices, les styles utilisent les fontes locales disponibles.
+Le site utilise des modules JavaScript, du CSS adaptatif et un serveur Node.js sans dépendances à installer. Les fichiers catalog.mjs, view.mjs et forms.mjs sont communs au rendu HTML côté serveur et à la construction statique. Les images WebP générées illustrent les sujets des pages. Elles ne présentent pas les salariés ou les locaux de Digitalio. Le symbole vectoriel et le lettrage reprennent ceux de digitalio.fr. Le dossier media contient les instructions d’intégration de Montserrat, Inter et des images. Sans les fichiers de polices, les styles utilisent les fontes locales disponibles.
 
 Depuis le dossier site, exécuter les commandes suivantes selon le besoin.
 
