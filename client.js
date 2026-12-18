@@ -11,12 +11,24 @@
  scrollTo({top:0,behavior:'instant'})
  }
  ;/*CALCULATORS*/
+ const skip=$('.skip-main')
+ if(skip)skip.onclick=e=>{e.preventDefault();$('#contenu').focus({preventScroll:true});$('#contenu').scrollIntoView()}
+ for(const book of all('.casebook')){
+  const controls=Array.from(book.querySelectorAll('button'))
+  for(const button of controls)button.onclick=()=>{
+   for(const option of controls){
+    const active=option===button
+    option.setAttribute('aria-pressed',String(active))
+    document.getElementById(option.getAttribute('aria-controls')).hidden=!active
+   }
+  }
+ }
  const directory=$('#directory'),toggle=$('#menu'),search=directory.querySelector('input')
  const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim()
  const matches=(text,term)=>norm(term).split(/\s+/).every(w=>norm(text).includes(w))
  const filterPages=()=>{
   let found=0
-  for(const g of all('.dir-group')){
+  for(const g of all('#directory .dir-group')){
    let count=0
    for(const a of g.querySelectorAll('a')){
     a.hidden=!matches(a.textContent+' '+a.dataset.keys,search.value)
@@ -101,6 +113,21 @@
    else if(field.name==='phone'&&value&&(!/^\+?[\d ().-]+$/.test(value)||!/^\d{7,15}$/.test(value.replace(/\D/g,''))))error='Indiquez un numéro de téléphone valide ou laissez ce champ vide.'
    else if(field.name==='email'&&field.validity.typeMismatch)error='Vérifiez votre adresse e-mail.'
    field.setCustomValidity(error)
+   if(field.hasAttribute('aria-invalid')||field.validity.valid)showError(field)
+  }
+  const showError=field=>{
+   const note=document.getElementById('issue-'+field.name)
+   if(!note)return
+   note.textContent=field.validationMessage
+   field.setAttribute('aria-invalid',String(!field.validity.valid))
+  }
+  for(const field of fields)if(field.name){
+    const message=document.createElement('span')
+    message.id='issue-'+field.name;message.className='issue'
+    message.setAttribute('role','alert')
+    field.setAttribute('aria-describedby',message.id)
+    field.after(message)
+    field.oninvalid=()=>showError(field)
   }
   contact.oninput=e=>{status.textContent='';verify(e.target)}
   contact.onchange=e=>{status.textContent='';verify(e.target)}

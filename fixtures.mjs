@@ -37,7 +37,7 @@ export function fileExample(type){
  const file=fixture(type,ext),format=checkUpload(file,'demo.'+ext)
  return `<a class="link" data-example="${ext}" href="data:${format};base64,${file.toString('base64')}" download="digitalio-${type}.${ext}">Exemple ${ext.toUpperCase()}</a>`
  }).join('')
- return `<div class="full demo-doc"><h3>${type==='cv'?'CV':'Pièce jointe'} de démonstration</h3><p>Un PDF fictif est déjà joint. Pour tester un autre format, téléchargez l’un des exemples et sélectionnez-le sans le modifier.</p><div class="examples">${buttons}</div><label>Remplacer le PDF de test<input type="file" id="fixture" accept=".pdf,.docx"></label><p id="fileStatus" role="note">Seuls ces deux documents fictifs sont acceptés. Ne choisissez aucun document personnel.</p></div>`
+ return `<div class="full demo-doc"><h2>${type==='cv'?'CV':'Pièce jointe'} de démonstration</h2><p>Un PDF fictif est déjà joint. Pour tester un autre format, téléchargez l’un des exemples et sélectionnez-le sans le modifier.</p><div class="examples">${buttons}</div><label>Remplacer le PDF de test<input type="file" id="fixture" accept=".pdf,.docx"></label><p id="fileStatus" role="note">Seuls ces deux documents fictifs sont acceptés. Ne choisissez aucun document personnel.</p></div>`
 }
 export function checkedFixture(type,file){
  if(file==null)return fixture(type,'pdf')

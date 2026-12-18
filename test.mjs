@@ -49,7 +49,7 @@ try{
  const ld=JSON.parse(html.match(/application\/ld\+json">([^<]+)<\/script>/)[1]);assert(!JSON.stringify(ld).includes('JobPosting'))
  for(const m of html.matchAll(/<script[^>]*>(.*?)<\/script>/gs))if(!m[1].startsWith('{'))new Function(m[1])
  }
- const contact=read(new URL('./dist/contact/index.html',import.meta.url),'utf8').split('<main>')[1].split('</main>')[0]
+ const contact=read(new URL('./dist/contact/index.html',import.meta.url),'utf8').split(/<main[^>]*>/)[1].split('</main>')[0]
  assert.equal(contact.match(/<form /g)?.length,1)
  assert.equal(contact.match(/<select /g)?.length,1)
  assert.deepEqual([...contact.matchAll(/<option>([^<]+)<\/option>/g)].map(m=>m[1]),['Consultant','Entreprise','Partenaire','Autre'])
@@ -62,6 +62,10 @@ try{
   assert(config.redirects.some(r=>r.source===old&&r.destination==='/contact'&&r.permanent))
  }
  console.log('OK · contact unique, 4 profils et 3 redirections')
+ for(const path of ['/llms.txt','/llms-full.txt','/robots.txt']){
+  const res=await req(path)
+  assert.equal(await res.text(),read(new URL('./dist'+path,import.meta.url),'utf8'))
+ }
  const offline=read(new URL('../outputs/Accueil.html',import.meta.url),'utf8')
  new Function(offline.match(/<script>window.live=(.*?)<\/script>/s)[1].replace(/^false;/,''))
  assert(offline.includes('data:image/webp;base64,'))
@@ -206,7 +210,7 @@ for(const {slug,title,image} of guides){
  assert(html.includes('<h1>'+title+'</h1>'))
  assert(html.includes('index,follow')&&!html.includes('noindex,nofollow'))
  assert(html.includes('window.live=false'))
- assert(html.includes('src="/'+image+'.webp"'))
+ assert(html.includes('class="work-sample"')&&html.includes('property="og:image"'))
  assert(mapXML.includes(path))
  assert(html.includes('"@type":"Article"'))
  assert(html.includes('content="article"'))
@@ -237,3 +241,39 @@ for(const p of Object.keys(portals)){
  if(p.startsWith('/simulateurs/'))assert(rendered.includes('data-calc=')&&rendered.includes('data-total'))
 }
 console.log('OK · calculateurs, cas sans retour, fiches et liens du plan de site')
+
+import {base as originSEO} from './view.mjs'
+const publishedPaths=Object.keys(getRoutes())
+const listed=[...mapXML.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1])
+const readDist=p=>read(new URL('./dist/'+p,import.meta.url),'utf8')
+const canonicalTitles=new Set(),descriptions=new Set()
+for(const path of publishedPaths){
+ const pageHTML=readDist(path==='/404'?'404.html':path.slice(1)+(path==='/'?'':'/')+'index.html')
+ const title=pageHTML.match(/<title>(.+?)<\/title>/)[1],desc=pageHTML.match(/<meta name="description" content="(.*?)"/)[1]
+ const canonical=pageHTML.match(/rel="canonical" href="([^"]+)"/)[1]
+ assert.equal(canonical,originSEO+path,path)
+ const inMap=listed.includes(canonical)
+ const headings=[...pageHTML.split('<main')[1].split('</main>')[0].matchAll(/<h([1-6])\b/g)].map(m=>Number(m[1]))
+ assert(!headings.some((h,i)=>i>0&&h>headings[i-1]+1),path+' '+headings.join(' '))
+ assert.equal(inMap,pageHTML.includes('name="robots" content="index,follow'),path)
+ if(!inMap)continue
+ assert(!canonicalTitles.has(title)&&!descriptions.has(desc),path)
+ canonicalTitles.add(title);descriptions.add(desc)
+ const structured=JSON.parse(pageHTML.match(/application\/ld\+json">([^<]+)<\/script>/)[1])['@graph']
+ assert(structured.some(n=>n['@type']==='Organization'&&n.address.addressLocality==='Marrakech'))
+ if(path!=='/')assert(structured.some(n=>n['@type']==='BreadcrumbList'&&n.itemListElement.at(-1).item===canonical))
+ if(path==='/faq')assert(structured.some(n=>n['@type']==='FAQPage'&&n.mainEntity.length>4))
+ if(path.startsWith('/services/'))assert(structured.some(n=>n['@type']==='Service'))
+ assert(pageHTML.includes('og:locale')&&pageHTML.includes('twitter:card'))
+}
+assert.equal(canonicalTitles.size,listed.length)
+assert(readDist('robots.txt').includes('Sitemap: '+originSEO+'/sitemap.xml'))
+for(const p of ['/faq','/contact','/services/conseil-it','/expertises','/plan-du-site'])assert(listed.includes(originSEO+p))
+for(const f of ['llms.txt','llms-full.txt']){
+ const raw=readDist(f)
+ assert(!/\/(admin|api|deposer-cv|candidature-|services\/(staffing-it|portage-salarial|recrutement-it))/.test(raw))
+ for(const m of raw.matchAll(/\]\((https?:[^)]+)\)/g))assert(m[1]===originSEO+'/llms-full.txt'||listed.includes(m[1]),m[1])
+}
+assert(readDist('llms-full.txt').length>readDist('llms.txt').length)
+new Function(readDist('assets/site.js'))
+console.log('SEO · '+listed.length+' URL canoniques uniques, balises, schémas, robots et références vérifiés')

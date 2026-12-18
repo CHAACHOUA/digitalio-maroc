@@ -10,22 +10,29 @@ const load=f=>read(path.join(dir,f),'utf8')
 export const fonts=['Montserrat','Inter'].map(f=>{let file=path.join(dir,'media',f+'.woff2');return existsSync(file)?"@font-face{font-family:'"+f+"';font-style:normal;font-weight:100 900;font-display:swap;src:url(data:font/woff2;base64,"+read(file).toString('base64')+") format('woff2') }":''}).join('')
 const style=fonts+load('style.css'),client=load('client.js').replace('/*CALCULATORS*/',()=>`(${attachCalculators.toString()})(${compute.toString()});`)
 export const safeJson=x=>JSON.stringify(x).replaceAll('<','\\u003c')
-const editorial=p=>p.startsWith('/profils/')||['/','/expertises','/entreprises','/a-propos','/notre-methode'].includes(p)||p==='/services'||p==='/consultants'||p==='/simulateurs'||p.startsWith('/simulateurs/')||p==='/secteurs'||p==='/ressources'||p.startsWith('/ressources/')||p==='/blog'||guides.some(a=>'/blog/'+a.slug===p)
-const noindex=p=>/^\/(404|admin|deposer-cv|candidature-|contact\/message|entreprises\/)/.test(p)
-export const robots='User-agent: *\nDisallow: /admin\nDisallow: /api/\nSitemap: '+base+'/sitemap.xml\n'
-export const sitemap=data=>'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+Object.keys(getRoutes(data)).filter(p=>!noindex(p)&&(data.server||data.production||editorial(p))).map(p=>'<url><loc>'+esc(base+p)+'</loc></url>').join('')+'</urlset>'
+import {metadata,indexable,robots,sitemap,references} from './referencement.mjs'
+export {robots,sitemap,references}
+import {createHash} from 'node:crypto'
+const version=x=>createHash('sha256').update(x).digest('hex').slice(0,12)
 export function page(p,data={},snapshot=null,nonce=''){
  const a=render(p,data),url=base+a.path,n=nonce?' nonce="'+nonce+'"':''
+ const {title,description,graph}=metadata(a,data),publicURL=indexable(a.path,data)
+ const external=!snapshot&&!nonce&&!data.server
  const offers=p==='/offres-emploi'?(data.jobs||[]).map(j=>({city:j.city,field:j.field,tech:j.tech,experience:j.experience,mode:j.mode,contract:j.contract,text:Object.values(j).join(' '),html:jobCard(j)})):[]
- return `<!doctype html><html lang="fr-MA" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(a.title)}</title>
- <meta name="description" content="${esc(a.desc)}"><link rel="canonical" href="${esc(url)}"><meta name="robots" content="${noindex(a.path)||(!data.production&&!editorial(a.path))?'noindex,nofollow':'index,follow'}">
- <meta property="og:title" content="${esc(a.title)}"><meta property="og:description" content="${esc(a.desc)}"><meta property="og:url" content="${esc(url)}"><meta property="og:image" content="${base}/${guides.find(g=>'/blog/'+g.slug===p)?.image||({'/a-propos':'marrakech','/contact':'marrakech','/entreprises':'pilotage','/candidats':'cv','/blog':'pilotage','/services/data-ia':'data'})[p]||'equipe'}.webp"><meta property="og:type" content="${p.startsWith('/blog/')?'article':'website'}">
+ return `<!doctype html><html lang="fr-MA" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title>
+ <meta name="description" content="${esc(description)}"><link rel="canonical" href="${esc(url)}"><meta name="robots" content="${publicURL?'index,follow,max-image-preview:large':'noindex,nofollow'}">
+ <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${esc(url)}"><meta property="og:image" content="${base}/marrakech.webp"><meta property="og:image:alt" content="${esc(captions.marrakech)}"><meta property="og:locale" content="fr_MA"><meta property="og:site_name" content="Digitalio Maroc"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(description)}"><meta name="twitter:image" content="${base}/marrakech.webp">${publicURL?'<link rel="describedby" type="text/plain" href="'+base+'/llms.txt">':''}<meta property="og:type" content="${p.startsWith('/blog/')?'article':'website'}">
  <meta name="theme-color" content="#102b46"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 26'%3E%3Cpath stroke='%232478cf' stroke-width='5' d='M3 26V15M11 26V10M18 26V5M25 26V0'/%3E%3C/svg%3E">
- <script${n} type="application/ld+json">${safeJson({'@context':'https://schema.org','@graph':a.schema})}</script>
- <style>${style}</style></head><body><div id="app">${snapshot?snapshot['/'].html.replaceAll('href="/','href="#/'):a.html}</div><script${n}>window.live=${!!data.server};window.offers=${safeJson(offers)};window.snapshot=${safeJson(snapshot)};${client}</script></body></html>`
+ <script${n} type="application/ld+json">${safeJson({'@context':'https://schema.org','@graph':graph})}</script>
+ ${external?'<link rel="stylesheet" href="/assets/site.css?v='+version(style)+'">':'<style>'+style+'</style>'}</head><body><div id="app">${snapshot?snapshot['/'].html.replaceAll('href="/','href="#/'):a.html}</div><script${n}>window.live=${!!data.server};window.offers=${safeJson(offers)};window.snapshot=${safeJson(snapshot)};</script>${external?'<script defer src="/assets/site.js?v='+version(client)+'"></script>':'<script'+n+'>'+client+'</script>'}</body></html>`
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===path.join(dir,'build.mjs')){
  process.chdir(dir)
+ mkdirSync('dist/assets',{recursive:true})
+ write('dist/assets/site.css',style)
+ write('dist/assets/site.js',client)
+ write('dist/llms.txt',references())
+ write('dist/llms-full.txt',references(true))
  const snap={}
  for(const legacy of contactAliases){
   mkdirSync('dist'+legacy,{recursive:true})

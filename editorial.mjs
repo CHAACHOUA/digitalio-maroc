@@ -120,6 +120,44 @@ export const guides=[
     "published": "2026-12-18"
   }
 ]
+guides.push({
+  "slug": "data-engineer-ou-consultant-bi",
+  "title": "Data engineer ou consultant BI, qui choisir ?",
+  "summary": "Les chiffres du lundi sont contestés. Voici comment remonter à la première erreur et choisir le profil à faire intervenir dans votre équipe data.",
+  "category": "Métiers IT",
+  "image": "data",
+  "sample": "diagnostic",
+  "next": "/profils/data-engineer",
+  "cta": "Lire la fiche data engineer",
+  "published": "2026-12-18",
+  "sections": [
+    [
+      "Commencez par une seule vente",
+      "Un data engineer s’occupe de la circulation des données entre les outils. Un consultant BI définit avec les métiers ce qu’il faut mesurer et comment le restituer. Pour choisir entre les deux, suivez une vente depuis le ticket de caisse jusqu’au rapport du lundi.",
+      "Prenons un magasin de Marrakech dont le siège est à Casablanca. La fermeture a lieu à 21 h. L’extraction du soir passe à 20 h 30. La direction compare les deux totaux à 9 h le lendemain et voit un écart. Qui doit intervenir ?"
+    ],
+    [
+      "Le ticket manque dans l’entrepôt de données",
+      "Retrouvez l’identifiant d’une vente passée à 20 h 45 dans le journal de caisse. Cherchez ensuite ce même identifiant dans les données reçues au siège. Si la ligne manque, vérifiez l’heure de la dernière extraction et ce que le traitement du lendemain reprend réellement.",
+      "Dans ce cas, le premier travail relève du data engineer. Demandez-lui de récupérer les ventes tardives, puis de relancer le chargement deux fois. Chaque vente doit apparaître une seule fois. L’équipe doit aussi savoir repérer un magasin qui n’a rien envoyé."
+    ],
+    [
+      "Le ticket est présent, mais son montant disparaît du rapport",
+      "Le ticket figure bien dans l’entrepôt. Retirez les filtres de date et de magasin du tableau de bord. Si la somme redevient juste, vérifiez quel calendrier pilote le rapport. La vente peut tomber un dimanche dans le journal de caisse et un lundi dans le rapport, qui utilise la date du chargement.",
+      "Le consultant BI peut reproduire cet écart avec le responsable de magasin, faire préciser la règle de gestion et corriger la mesure. Demandez-lui de montrer la même vente dans le détail du jour puis dans le cumul de la semaine."
+    ],
+    [
+      "Que mettre dans la fiche de mission ?",
+      "Évitez de demander un expert de tous les outils de la chaîne. Décrivez le premier écart que vous avez constaté, le contrôle que le responsable doit pouvoir refaire et les personnes disponibles pour l’accompagner.",
+      "Si les fichiers arrivent en retard et que le calendrier du rapport est ambigu, prévoyez deux interventions. Le data engineer garantit la présence des lignes. Le consultant BI reprend ensuite les indicateurs sur ce jeu de données vérifié. Le même ticket servira de test aux deux personnes."
+    ]
+  ],
+  "check": [
+    "Une vente témoin suffit-elle à reproduire l’écart ?",
+    "À quelle étape son montant ou sa date change-t-il ?",
+    "Qui validera le total du lundi matin ?"
+  ]
+})
 export const examples={
   "conseil-it": [
     "Faut-il remplacer votre logiciel de gestion ?",

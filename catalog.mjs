@@ -48,16 +48,17 @@ export const jobStates=['Brouillon','En attente de validation','Publiée','Suspe
 export const ats=['Nouvelle candidature','À analyser','Présélection','Entretien RH','Entretien technique','Profil qualifié','En attente','Processus finalisé','Non retenu','Archivé']
 export const crm=['Nouveau prospect','Contact à établir','Premier échange','Besoin identifié','Rendez-vous','Opportunité qualifiée','Proposition commerciale','Négociation','Gagné','Perdu','En veille']
 export const routes={
-'/':['Digitalio Maroc','Digitalio accompagne les entreprises à Casablanca et Marrakech pour définir les profils IT dont elles ont besoin et préparer les missions des consultants.','Digitalio Maroc | Profils IT et missions de conseil'],
+'/plan-du-site':['Plan du site','Accès direct aux fiches métiers, aux domaines de conseil, aux outils de calcul, aux articles et aux informations de Digitalio au Maroc.'],
+'/':['Digitalio Maroc','Digitalio accompagne les entreprises à Casablanca et Marrakech pour définir les profils IT dont elles ont besoin et préparer les missions des consultants.','Profils et consultants IT au Maroc | Digitalio'],
 '/a-propos':['À propos de Digitalio','Basée à Marrakech, Digitalio accompagne les entreprises marocaines dans le choix des compétences IT qui complètent leurs équipes.'],
-'/expertises':['Profils IT au Maroc','Recherchez un métier par compétence, comparez les responsabilités et préparez une fiche de mission pour votre équipe.','Profils IT au Maroc | Développement, cloud, data et ERP · Digitalio'],
+'/expertises':['Profils IT au Maroc','Comparez 15 métiers informatiques, les compétences techniques et les questions à poser en entretien. Recherchez un profil par outil ou par langage.','Profils IT au Maroc | Développement, cloud, data et ERP · Digitalio'],
 '/notre-methode':['Notre méthode','Du premier échange à la fin de mission, voici comment préciser le rôle d’un consultant et préparer son arrivée dans votre équipe.'],
-'/entreprises':['Renforcer votre équipe IT','Préparez votre besoin en compétences pour une mission à Casablanca, à Marrakech ou à distance.','Profils IT pour les entreprises au Maroc | Digitalio'],
-'/candidats':['Espace candidats','Découvrez les métiers qui nous intéressent, préparez votre CV et consultez les postes ouverts chez Digitalio au Maroc.','Opportunités et carrières IT au Maroc | Digitalio'],
+'/entreprises':['Renforcer votre équipe IT','Précisez le niveau, la durée et les conditions de travail pour une mission à Casablanca, à Marrakech ou à distance. Téléchargez votre fiche de besoin.','Profils IT pour les entreprises au Maroc | Digitalio'],
+'/candidats':['Espace candidats','Choisissez un exemple de projet pour votre CV, préparez vos réponses en entretien et consultez les offres IT ouvertes chez Digitalio au Maroc.','Opportunités et carrières IT au Maroc | Digitalio'],
 '/offres-emploi':['Offres d’emploi IT','Recherchez une opportunité informatique au Maroc selon votre métier, votre expérience et votre mode de travail.','Offres d’emploi informatique au Maroc | Digitalio'],
 '/blog':["Le blog de Digitalio","Des guides pour choisir un prestataire informatique au Maroc, préparer son CV et vérifier les chiffres d’un tableau de bord Power BI.","Blog IT Maroc | Conseil informatique, carrières et data"],
 '/ressources':["Guides et ressources","Retrouvez les simulateurs, les guides et trois fiches à imprimer pour cadrer un projet IT, préparer une mission ou réussir votre entretien."],
-'/faq':['Questions fréquentes','Retrouvez les réponses aux questions des entreprises et des candidats.'],
+'/faq':['Questions fréquentes','Quelle compétence chercher, comment chiffrer une mission au Maroc et que devient une fiche téléchargée ? Les réponses de Digitalio.'],
 '/contact':['Contactez-nous','Une mission à préparer, un profil à rechercher ou un partenariat à proposer ?','Contact | Digitalio Maroc'],
 '/candidature-confirmation':['Suivi de candidature','Une confirmation est affichée uniquement après enregistrement de votre dossier.'],
 '/mentions-legales':["Mentions légales","Informations sur Digitalio, société à responsabilité limitée établie à Marrakech, et sur l’hébergement du site par Vercel."],

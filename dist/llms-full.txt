@@ -1,0 +1,520 @@
+# Digitalio Maroc
+
+> Digitalio SARL, société de services numériques basée à Marrakech, accompagne les entreprises dans la définition de profils et de missions IT à Marrakech et Casablanca.
+
+Les fiches décrivent des métiers types. Elles ne constituent ni un vivier de candidats disponibles ni des offres d’emploi. Les simulations en dirhams reposent sur les hypothèses saisies. Les formulaires publics sont en démonstration.
+
+## Digitalio
+
+- [Digitalio Maroc](https://digitalio-maroc.vercel.app/): Digitalio accompagne les entreprises à Casablanca et Marrakech pour définir les profils IT dont elles ont besoin et préparer les missions des consultants.
+- [À propos de Digitalio](https://digitalio-maroc.vercel.app/a-propos): Basée à Marrakech, Digitalio accompagne les entreprises marocaines dans le choix des compétences IT qui complètent leurs équipes.
+- [Contactez-nous](https://digitalio-maroc.vercel.app/contact): Une mission à préparer, un profil à rechercher ou un partenariat à proposer ?
+- [Notre méthode](https://digitalio-maroc.vercel.app/notre-methode): Du premier échange à la fin de mission, voici comment préciser le rôle d’un consultant et préparer son arrivée dans votre équipe.
+- [Questions fréquentes](https://digitalio-maroc.vercel.app/faq): Quelle compétence chercher, comment chiffrer une mission au Maroc et que devient une fiche téléchargée ? Les réponses de Digitalio.
+
+## Entreprises et professionnels
+
+- [Renforcer votre équipe IT](https://digitalio-maroc.vercel.app/entreprises): Précisez le niveau, la durée et les conditions de travail pour une mission à Casablanca, à Marrakech ou à distance. Téléchargez votre fiche de besoin.
+- [Espace consultants IT](https://digitalio-maroc.vercel.app/consultants): Préparez une mission au Maroc, estimez votre tarif journalier et clarifiez les conditions de livraison avec votre interlocuteur.
+- [Espace candidats](https://digitalio-maroc.vercel.app/candidats): Choisissez un exemple de projet pour votre CV, préparez vos réponses en entretien et consultez les offres IT ouvertes chez Digitalio au Maroc.
+- [Profils IT au Maroc](https://digitalio-maroc.vercel.app/expertises): Comparez 15 métiers informatiques, les compétences techniques et les questions à poser en entretien. Recherchez un profil par outil ou par langage.
+- [Quel profil IT pour votre secteur ?](https://digitalio-maroc.vercel.app/secteurs): Huit situations de travail pour identifier le rôle utile à votre équipe. Ces exemples sont illustratifs et ne désignent aucun client de Digitalio.
+- [Nos domaines d’intervention](https://digitalio-maroc.vercel.app/services): Identifiez les métiers qui correspondent à votre besoin, les compétences à examiner et les questions à poser en entretien.
+
+## Calculs de mission
+
+- [Du TJM au revenu de mission](https://digitalio-maroc.vercel.app/simulateurs/revenu-mission): Estimez votre facturation mensuelle et ce qu’il reste après les frais et retenues que vous indiquez.
+- [Quel TJM demander pour une mission au Maroc ?](https://digitalio-maroc.vercel.app/simulateurs/tjm): Partez de votre objectif mensuel et de vos jours réellement facturables pour obtenir un tarif journalier de référence.
+- [Quel budget prévoir pour un projet IT ?](https://digitalio-maroc.vercel.app/simulateurs/budget-projet): Estimez le coût d’une prestation informatique en dirhams à partir de la charge, du tarif et des dépenses ponctuelles.
+- [Quand votre automatisation devient-elle rentable ?](https://digitalio-maroc.vercel.app/simulateurs/rentabilite): Comparez le coût de mise en place, le temps libéré chaque mois et les frais récurrents sur une période de douze mois.
+
+## Guides
+
+- [Comment choisir un prestataire informatique au Maroc ?](https://digitalio-maroc.vercel.app/blog/choisir-prestataire-informatique-maroc): Deux devis, deux périmètres différents. Voici comment comparer les livrables, les coûts et le support à partir d’un même cas pratique.
+- [Comment présenter ses projets sur un CV informatique au Maroc ?](https://digitalio-maroc.vercel.app/blog/cv-informatique-maroc-projets): Un exemple avant et après pour expliquer votre contribution, choisir les bonnes compétences et préparer un CV qu’on peut défendre en entretien.
+- [Comment fiabiliser un tableau de bord des ventes dans Power BI ?](https://digitalio-maroc.vercel.app/blog/tableau-de-bord-power-bi-ventes): Une commande, deux lignes de produit et un retour suffisent à expliquer un écart de ventes. Suivez cet exemple chiffré étape par étape.
+- [Data engineer ou consultant BI, qui choisir ?](https://digitalio-maroc.vercel.app/blog/data-engineer-ou-consultant-bi): Les chiffres du lundi sont contestés. Voici comment remonter à la première erreur et choisir le profil à faire intervenir dans votre équipe data.
+
+## Fiches de travail
+
+- [Fiche de préparation de mission IT](https://digitalio-maroc.vercel.app/ressources/fiche-mission): Une trame à imprimer pour cadrer une mission entre un consultant et une entreprise avant le démarrage.
+- [Fiche de besoin IT](https://digitalio-maroc.vercel.app/ressources/brief-projet): Préparez le rôle, les compétences et les conditions de la mission avec le responsable de l’équipe.
+- [Préparer un entretien technique](https://digitalio-maroc.vercel.app/ressources/fiche-entretien): Préparez une présentation courte de votre expérience et gardez une trace des points à vérifier pendant l’entretien.
+
+## Métiers IT
+
+- [Développeur full stack](https://digitalio-maroc.vercel.app/profils/full-stack): Prendre en charge une fonctionnalité de l’écran jusqu’à la base de données.
+- [Développeur back-end](https://digitalio-maroc.vercel.app/profils/back-end): Fiabiliser les services utilisés par vos applications et leurs échanges de données.
+- [Développeur front-end](https://digitalio-maroc.vercel.app/profils/front-end): Améliorer les parcours web, leur accessibilité et leur comportement sur mobile.
+- [Data engineer](https://digitalio-maroc.vercel.app/profils/data-engineer): Rendre les données de plusieurs applications exploitables par les équipes métier.
+- [Data analyst et consultant BI](https://digitalio-maroc.vercel.app/profils/analyste-bi): Définir les indicateurs avec les métiers et expliquer les écarts entre les rapports.
+- [Ingénieur IA et machine learning](https://digitalio-maroc.vercel.app/profils/ia): Évaluer un usage de l’IA sur des exemples représentatifs et mesurer ses limites.
+- [Ingénieur cloud et DevOps](https://digitalio-maroc.vercel.app/profils/cloud-devops): Accompagner les équipes applicatives dans leurs déploiements et la gestion du cloud.
+- [Consultant cybersécurité](https://digitalio-maroc.vercel.app/profils/cybersecurite): Clarifier les droits d’accès et aider les équipes à traiter les alertes prioritaires.
+- [Ingénieur systèmes et réseaux](https://digitalio-maroc.vercel.app/profils/systemes-reseaux): Assurer la continuité des services et la visibilité sur les incidents des différents sites.
+- [Architecte solutions](https://digitalio-maroc.vercel.app/profils/architecte-si): Définir les responsabilités et les échanges entre les applications du système d’information.
+- [Consultant ERP et CRM](https://digitalio-maroc.vercel.app/profils/erp): Traduire les attentes des utilisateurs en règles de gestion et accompagner la prise en main.
+- [Chef de projet IT](https://digitalio-maroc.vercel.app/profils/chef-projet): Coordonner les équipes et obtenir les arbitrages nécessaires au bon moment.
+- [Product Owner et Business Analyst](https://digitalio-maroc.vercel.app/profils/product-owner): Transformer un besoin métier en priorités compréhensibles par les équipes produit.
+- [Ingénieur QA et tests](https://digitalio-maroc.vercel.app/profils/qa): Préparer la recette et automatiser les contrôles des parcours critiques.
+- [Technicien support IT](https://digitalio-maroc.vercel.app/profils/support): Traiter les demandes des utilisateurs et orienter les incidents complexes vers la bonne équipe.
+
+## Domaines
+
+- [Pilotage IT et AMOA](https://digitalio-maroc.vercel.app/services/conseil-it): Chefs de projet, Business Analysts et architectes SI pour aider vos équipes à prendre des décisions techniques.
+- [Consultants en transformation digitale](https://digitalio-maroc.vercel.app/services/transformation-digitale): Consultants ERP et CRM, responsables produit et chefs de projet pour accompagner vos équipes dans l’évolution de leurs pratiques.
+- [Métiers de la data et de l’IA](https://digitalio-maroc.vercel.app/services/data-ia): Data engineers, analystes BI et ingénieurs IA pour renforcer les compétences de votre équipe data.
+- [Développeurs et ingénieurs QA](https://digitalio-maroc.vercel.app/services/developpement): Profils front-end, back-end, full stack et qualité pour rejoindre une équipe produit existante.
+- [Experts cloud et cybersécurité](https://digitalio-maroc.vercel.app/services/cloud-cybersecurite): Ingénieurs DevOps, spécialistes réseaux et consultants sécurité pour vos équipes infrastructure et exploitation.
+- [Assistance technique et support](https://digitalio-maroc.vercel.app/services/assistance-technique): Techniciens support, ingénieurs systèmes et spécialistes QA pour épauler les utilisateurs et les équipes techniques.
+
+## Coordonnées
+
+Digitalio SARL, Résidence Anas Majorelle, n° 34 B, 4ᵉ étage, Marrakech, Maroc.
+
+## Développeur full stack
+
+https://digitalio-maroc.vercel.app/profils/full-stack
+
+Prendre en charge une fonctionnalité de l’écran jusqu’à la base de données.
+
+Votre équipe produit a besoin d’une personne qui puisse faire évoluer à la fois le parcours utilisateur et les services métier.
+
+Java, Spring Boot, React, Angular, SQL
+
+En entretien — Décrire une fonctionnalité livrée de bout en bout et expliquer comment une erreur renvoyée par le serveur apparaît à l’écran.
+
+Une démonstration du parcours, ses tests et une revue de code.
+
+## Développeur back-end
+
+https://digitalio-maroc.vercel.app/profils/back-end
+
+Fiabiliser les services utilisés par vos applications et leurs échanges de données.
+
+Le volume de commandes augmente et l’équipe doit gérer les erreurs, les doublons et les traitements différés.
+
+Java, .NET, Python, Node.js, API
+
+En entretien — Comment empêcher une même commande reçue deux fois de créer deux factures ?
+
+Un contrat d’API, des tests d’intégration et des règles de reprise.
+
+## Développeur front-end
+
+https://digitalio-maroc.vercel.app/profils/front-end
+
+Améliorer les parcours web, leur accessibilité et leur comportement sur mobile.
+
+Vos designers ont préparé un nouveau parcours et cherchent un relais technique pour le rendre utilisable sur tous les écrans.
+
+React, Angular, Vue.js, TypeScript, Next.js
+
+En entretien — Montrer comment tester un formulaire au clavier et comment annoncer une erreur de saisie.
+
+Des composants documentés et un parcours testé sur plusieurs tailles d’écran.
+
+## Data engineer
+
+https://digitalio-maroc.vercel.app/profils/data-engineer
+
+Rendre les données de plusieurs applications exploitables par les équipes métier.
+
+Le reporting dépend encore d’exports manuels. Les données arrivent en retard ou comportent des doublons.
+
+Python, SQL, Spark, ETL, Airflow
+
+En entretien — Que se passe-t-il si le fichier de ventes de lundi arrive après celui de mardi ?
+
+Un flux rejouable, des contrôles de qualité et un suivi des rejets.
+
+## Data analyst et consultant BI
+
+https://digitalio-maroc.vercel.app/profils/analyste-bi
+
+Définir les indicateurs avec les métiers et expliquer les écarts entre les rapports.
+
+La direction commerciale et les agences obtiennent des chiffres différents sur la même période.
+
+Power BI, DAX, SQL, Excel
+
+En entretien — Comment rapprocher deux totaux si les retours ne sont pas enregistrés le jour de la vente ?
+
+Des définitions validées, un rapport et une vérification sur un échantillon.
+
+## Ingénieur IA et machine learning
+
+https://digitalio-maroc.vercel.app/profils/ia
+
+Évaluer un usage de l’IA sur des exemples représentatifs et mesurer ses limites.
+
+Le support souhaite classer des demandes par thème en gardant la possibilité de corriger les suggestions.
+
+Python, ML, NLP, MLOps
+
+En entretien — Comment comparer un modèle à des règles simples lorsque certaines catégories sont rares ?
+
+Un protocole de test, une analyse des erreurs et des critères de revue humaine.
+
+## Ingénieur cloud et DevOps
+
+https://digitalio-maroc.vercel.app/profils/cloud-devops
+
+Accompagner les équipes applicatives dans leurs déploiements et la gestion du cloud.
+
+Les mises en production dépendent de quelques personnes et les environnements divergent.
+
+AWS, Azure, GCP, Kubernetes, CI/CD, Terraform
+
+En entretien — Comment l’équipe vérifie-t-elle qu’elle pourra revenir à la version précédente ?
+
+Une chaîne de déploiement, des alertes utiles et un exercice de reprise.
+
+## Consultant cybersécurité
+
+https://digitalio-maroc.vercel.app/profils/cybersecurite
+
+Clarifier les droits d’accès et aider les équipes à traiter les alertes prioritaires.
+
+Une réorganisation impose de revoir les habilitations sur plusieurs applications.
+
+IAM, SOC, SIEM, ISO 27001
+
+En entretien — Comment organiser une revue des accès avec les responsables métier ?
+
+Une matrice des habilitations et un plan de correction suivi.
+
+## Ingénieur systèmes et réseaux
+
+https://digitalio-maroc.vercel.app/profils/systemes-reseaux
+
+Assurer la continuité des services et la visibilité sur les incidents des différents sites.
+
+Les équipes de plusieurs agences signalent des interruptions intermittentes difficiles à localiser.
+
+Linux, Windows Server, Réseaux, Supervision
+
+En entretien — Quels éléments recueillir pour distinguer une panne locale d’une indisponibilité générale ?
+
+Une cartographie, des contrôles de disponibilité et une procédure de diagnostic.
+
+## Architecte solutions
+
+https://digitalio-maroc.vercel.app/profils/architecte-si
+
+Définir les responsabilités et les échanges entre les applications du système d’information.
+
+Un nouvel outil de gestion doit cohabiter avec les applications historiques sans interrompre les ventes.
+
+Architecture SI, API, Microservices, Intégration
+
+En entretien — Quelle application doit faire référence lorsque deux outils modifient la même information ?
+
+Un dossier de décision, une cartographie des flux et une trajectoire de transition.
+
+## Consultant ERP et CRM
+
+https://digitalio-maroc.vercel.app/profils/erp
+
+Traduire les attentes des utilisateurs en règles de gestion et accompagner la prise en main.
+
+Votre entreprise harmonise les achats entre sites tout en gardant des circuits de validation distincts.
+
+SAP, Odoo, Dynamics 365, CRM
+
+En entretien — Comment vérifier qu’une commande est approuvée par la bonne personne dans chaque agence ?
+
+Des scénarios métier, une recette tracée et des supports de formation.
+
+## Chef de projet IT
+
+https://digitalio-maroc.vercel.app/profils/chef-projet
+
+Coordonner les équipes et obtenir les arbitrages nécessaires au bon moment.
+
+Plusieurs équipes partagent une échéance, avec des dépendances difficiles à suivre.
+
+PMO, AMOA, Agile, Scrum Master
+
+En entretien — Comment rendre visible un retard qui menace une autre équipe et préparer un arbitrage ?
+
+Un planning partagé, un suivi des risques et des décisions consignées.
+
+## Product Owner et Business Analyst
+
+https://digitalio-maroc.vercel.app/profils/product-owner
+
+Transformer un besoin métier en priorités compréhensibles par les équipes produit.
+
+Le portefeuille de demandes augmente mais les critères d’acceptation restent flous.
+
+Backlog, Agile, Analyse métier, Jira
+
+En entretien — Comment découper un besoin trop large en une première version utile aux utilisateurs ?
+
+Des priorités argumentées et des critères de validation illustrés.
+
+## Ingénieur QA et tests
+
+https://digitalio-maroc.vercel.app/profils/qa
+
+Préparer la recette et automatiser les contrôles des parcours critiques.
+
+Les versions se succèdent et les mêmes anomalies reviennent régulièrement.
+
+Playwright, Selenium, Cypress, Tests API
+
+En entretien — Quels cas automatiser en premier lorsque le temps de recette est limité ?
+
+Un plan de test, des scénarios automatisés et un suivi des anomalies.
+
+## Technicien support IT
+
+https://digitalio-maroc.vercel.app/profils/support
+
+Traiter les demandes des utilisateurs et orienter les incidents complexes vers la bonne équipe.
+
+Le volume de tickets augmente et les demandes urgentes se mélangent aux questions courantes.
+
+ITSM, Help desk, N1 à N3, Microsoft 365
+
+En entretien — Quels éléments transmettre à l’équipe de niveau supérieur pour éviter un nouvel aller-retour ?
+
+Une file de demandes priorisées et des procédures de résolution à jour.
+
+## Du TJM au revenu de mission
+
+https://digitalio-maroc.vercel.app/simulateurs/revenu-mission
+
+Multipliez le tarif hors taxes par les jours facturés. Retirez les frais de gestion calculés sur ce montant, puis les dépenses et les retenues saisies.
+
+Les retenues sont à zéro par défaut. Utilisez les montants de votre propre décompte. Ce solde ne constitue ni une fiche de paie ni un calcul fiscal.
+
+Avec 18 jours à 2 200 DH, la facture atteint 39 600 DH HT. Après 1 200 DH de dépenses, il reste 38 400 DH avant toute autre retenue. Un jour de moins réduit la facture de 2 200 DH.
+
+## Quel TJM demander pour une mission au Maroc ?
+
+https://digitalio-maroc.vercel.app/simulateurs/tjm
+
+Additionnez votre objectif, les frais fixes et vos retenues. Divisez par la fraction de facturation conservée puis par le nombre de jours facturés. Le tarif est arrondi au dirham supérieur.
+
+Prévoyez du temps pour les devis, la formation et les congés. Le montant proposé dépend de vos hypothèses et ne représente pas un tarif de marché.
+
+Un objectif de 24 000 DH et 1 600 DH de frais sur 16 jours donnent 1 600 DH par jour, sans autre retenue. Sur 12 jours, il faut arrondir le tarif à 2 134 DH.
+
+## Quel budget prévoir pour un projet IT ?
+
+https://digitalio-maroc.vercel.app/simulateurs/budget-projet
+
+Multipliez les jours de travail cumulés par le tarif moyen. Ajoutez les dépenses ponctuelles, puis appliquez la marge pour imprévus sur le sous-total.
+
+Deux personnes mobilisées dix jours représentent vingt jours de charge. Ne multipliez pas une deuxième fois le total par l’effectif. Cette estimation ne vaut pas devis.
+
+Une intégration de 40 jours à 2 400 DH représente 96 000 DH. Avec 8 000 DH de coûts fixes et une réserve de 10 %, l’enveloppe est de 114 400 DH HT.
+
+## Quand votre automatisation devient-elle rentable ?
+
+https://digitalio-maroc.vercel.app/simulateurs/rentabilite
+
+Multipliez les heures libérées par leur valeur, puis retirez les frais mensuels. Divisez le coût initial par le gain mensuel positif pour estimer le délai de retour.
+
+Le temps libéré ne devient une économie que s’il peut être réutilisé. Le calcul suppose des gains constants dès le premier mois et ignore les effets de financement et de fiscalité.
+
+Avec 80 heures à 150 DH et 2 000 DH de frais par mois, le gain valorisé est de 10 000 DH par mois. Il faut six mois pour compenser les 60 000 DH investis.
+
+## Comment choisir un prestataire informatique au Maroc ?
+
+https://digitalio-maroc.vercel.app/blog/choisir-prestataire-informatique-maroc
+
+Deux devis, deux périmètres différents. Voici comment comparer les livrables, les coûts et le support à partir d’un même cas pratique.
+
+### Un même scénario pour tous les prestataires
+
+Imaginez un distributeur qui gère les commandes à Casablanca et prépare les expéditions à Marrakech. Chaque matin, une personne rapproche les ventes de la veille avec un fichier de stock. Des commandes arrivent parfois en double. Faut-il acheter un nouvel outil ou relier ceux qui existent déjà ?
+
+Avant de demander des devis, décrivez une commande du début à la fin. Indiquez où elle est saisie, qui la vérifie et comment l’équipe sait que le colis peut partir. Joignez un exemple fictif avec une référence produit, une quantité et un identifiant de commande. Les prestataires pourront alors chiffrer le même travail.
+
+### Demandez à voir une erreur en direct
+
+Une démonstration réussie sur une commande normale vous apprend peu sur le travail du lendemain. Demandez à l’équipe de transmettre la même commande deux fois, puis d’interrompre l’échange pendant une mise à jour. Une personne du dépôt doit pouvoir retrouver ce qui a été traité et relancer ce qui manque.
+
+Faites participer la personne qui corrige les erreurs aujourd’hui. Elle repérera plus facilement qu’un intitulé est ambigu ou qu’une référence manque à l’écran. Notez les réponses que l’équipe a pu montrer et les points qui restent à développer.
+
+### Comparez les coûts sur la même durée
+
+Un devis peut inclure la reprise de l’historique, la formation et six mois de maintenance. Un autre peut couvrir uniquement la connexion entre deux outils. Demandez une ligne par poste et distinguez les coûts de départ des frais récurrents.
+
+Pour un budget sur douze mois, additionnez le paramétrage, les licences sur la période, l’hébergement, la maintenance et le temps de mobilisation interne. Vérifiez que les montants sont exprimés dans la même devise, par exemple en dirhams, et sur la même base de taxes. Si une ligne est absente, faites-la préciser avant de comparer.
+
+### Décidez qui fera quoi après la livraison
+
+Qui reçoit l’alerte si le stock ne remonte plus le samedi matin ? Quel délai est prévu pour une première réponse ? Qui peut rétablir les échanges ? Faites préciser le canal de contact et les horaires couverts pour chaque site.
+
+Avant la réception finale, demandez à un membre de votre équipe de rejouer le scénario avec la documentation fournie. Si la personne doit appeler le développeur pour comprendre la marche à suivre, complétez le guide pendant que le projet est encore ouvert.
+
+- Un exemple de commande avec le résultat attendu
+- Un devis qui sépare le lancement du fonctionnement courant
+- Une démonstration du traitement des doublons
+- Un responsable et une procédure de reprise identifiés
+
+## Comment présenter ses projets sur un CV informatique au Maroc ?
+
+https://digitalio-maroc.vercel.app/blog/cv-informatique-maroc-projets
+
+Un exemple avant et après pour expliquer votre contribution, choisir les bonnes compétences et préparer un CV qu’on peut défendre en entretien.
+
+### Donnez un cap dès le premier écran
+
+Si vous visez un poste de développeur Java à Casablanca, indiquez le rôle visé et le type de projet qui vous intéresse. Une ligne comme « Développeur Java et Spring Boot, applications de gestion » permet de situer votre profil. Précisez votre mobilité ou votre disponibilité si elles comptent pour le poste.
+
+Vous hésitez entre un poste en développement et un poste en data ? Gardez la même chronologie dans les deux versions de votre CV. Modifiez l’accroche et l’ordre des réalisations pour que le lecteur retrouve en premier celles qui répondent à son besoin.
+
+### Passez d’une liste d’outils à une réalisation
+
+Prenons une ligne de CV fictive. « Projet e-commerce, Java, Spring Boot, PostgreSQL, Git » nomme les outils. Le lecteur ne sait toujours pas quelle partie de l’application vous avez construite ni comment vous en avez vérifié le fonctionnement.
+
+Une formulation plus précise serait « Lorsqu’un client validait deux fois son panier, la boutique pouvait créer deux commandes. J’ai ajouté un contrôle de l’identifiant de commande dans l’API Spring Boot et écrit un test qui reproduit le double clic. »
+
+Cette phrase donne un point de départ à l’entretien. Préparez-vous à expliquer comment vous avez reproduit le problème et ce que vous avez appris. Remplacez l’exemple par votre expérience réelle, même si elle porte sur un projet plus modeste.
+
+### Comment faire avec peu d’expérience ?
+
+Un projet de fin d’études, une mission associative ou une application personnelle peuvent illustrer une compétence. Indiquez clairement le cadre, la durée et la taille de l’équipe. Séparez la tâche collective de la partie que vous avez réalisée.
+
+Si le code peut être partagé, accompagnez le lien d’un mode d’emploi court et de données fictives. Si le projet est confidentiel, décrivez la décision technique et ses limites sans citer le client, reproduire ses écrans ou révéler ses données.
+
+### Faites relire le fichier que vous allez envoyer
+
+Ouvrez le PDF sur votre téléphone. Le métier, le dernier projet et la façon de vous contacter doivent rester faciles à trouver. Copiez le texte dans un document vierge pour vérifier que les colonnes ne mélangent pas les dates et les missions.
+
+Demandez à une personne de vous raconter votre dernier projet après une lecture rapide. Si elle retient les noms des outils mais peine à expliquer votre contribution, réécrivez la première phrase de la mission.
+
+- Un intitulé adapté à l’offre
+- Une contribution vérifiable pour chaque projet
+- Des liens accessibles qui ne contiennent aucune donnée privée
+- Un fichier lisible sur mobile et nommé clairement
+
+## Comment fiabiliser un tableau de bord des ventes dans Power BI ?
+
+https://digitalio-maroc.vercel.app/blog/tableau-de-bord-power-bi-ventes
+
+Une commande, deux lignes de produit et un retour suffisent à expliquer un écart de ventes. Suivez cet exemple chiffré étape par étape.
+
+### Quelle décision doit éclairer le tableau de bord ?
+
+Une enseigne présente à Marrakech et à Casablanca veut comprendre pourquoi les ventes du mois diffèrent entre son logiciel de caisse et Power BI. La première question à poser à la direction commerciale est simple. Souhaite-t-elle suivre les commandes prises, les ventes livrées ou les encaissements ?
+
+Une commande de vendredi livrée lundi peut appartenir à deux semaines selon la date choisie. Donnez à chaque indicateur un nom précis, la date utilisée, les statuts retenus et la personne chargée de valider la définition. Pour cet exemple, nous suivons les ventes livrées, diminuées des retours enregistrés sur la période.
+
+### Reconstituez une vente à la main
+
+Prenons des montants fictifs. Une commande comporte un article à 600 DH et un autre à 400 DH. Le total de la commande est de 1 000 DH. Si l’export répète le total sur les deux lignes, additionner cette colonne affiche 2 000 DH. Additionner les montants des articles donne bien 1 000 DH.
+
+Supposons maintenant que le second article revienne en magasin le même mois. Le montant net attendu est de 600 DH. Si le retour est enregistré le mois suivant, notre règle conserve 1 000 DH le premier mois et déduit 400 DH le suivant. Faites valider cette lecture avec la personne qui suit les retours.
+
+### Définissez ce que représente chaque ligne
+
+Dans Power BI, préparez une table de ventes où chaque ligne correspond à un article d’une commande. Gardez une référence de ligne pour rattacher le bon retour. Les tables des magasins, des produits et des dates servent à filtrer les résultats. Vérifiez que chaque magasin a une clé unique, y compris si deux points de vente portent le même nom.
+
+Pour les retours partiels, conservez la quantité et le montant réellement retournés. Évitez de recopier le montant total du retour sur chaque article de la commande. Contrôlez séparément la somme des ventes et celle des retours avant de calculer leur différence.
+
+### Testez les filtres avant de diffuser le rapport
+
+Repartez de la commande fictive. Affichez les deux articles, puis filtrez sur celui à 400 DH. Si son retour a lieu le même mois, le montant net de cet article doit être nul. Changez de magasin et vérifiez que la commande disparaît. Retirez les filtres et retrouvez le total initial.
+
+Ajoutez enfin la date de dernière mise à jour et une courte définition du montant net sur le rapport. Si un écart revient, l’équipe pourra déterminer si elle compare deux périodes différentes, un import incomplet ou deux règles de calcul.
+
+- Une date de référence par indicateur
+- Un identifiant unique pour chaque ligne de commande
+- Un test avec retour partiel et changement de mois
+- Un rapprochement avec la source avant diffusion
+
+## Data engineer ou consultant BI, qui choisir ?
+
+https://digitalio-maroc.vercel.app/blog/data-engineer-ou-consultant-bi
+
+Les chiffres du lundi sont contestés. Voici comment remonter à la première erreur et choisir le profil à faire intervenir dans votre équipe data.
+
+### Commencez par une seule vente
+
+Un data engineer s’occupe de la circulation des données entre les outils. Un consultant BI définit avec les métiers ce qu’il faut mesurer et comment le restituer. Pour choisir entre les deux, suivez une vente depuis le ticket de caisse jusqu’au rapport du lundi.
+
+Prenons un magasin de Marrakech dont le siège est à Casablanca. La fermeture a lieu à 21 h. L’extraction du soir passe à 20 h 30. La direction compare les deux totaux à 9 h le lendemain et voit un écart. Qui doit intervenir ?
+
+### Le ticket manque dans l’entrepôt de données
+
+Retrouvez l’identifiant d’une vente passée à 20 h 45 dans le journal de caisse. Cherchez ensuite ce même identifiant dans les données reçues au siège. Si la ligne manque, vérifiez l’heure de la dernière extraction et ce que le traitement du lendemain reprend réellement.
+
+Dans ce cas, le premier travail relève du data engineer. Demandez-lui de récupérer les ventes tardives, puis de relancer le chargement deux fois. Chaque vente doit apparaître une seule fois. L’équipe doit aussi savoir repérer un magasin qui n’a rien envoyé.
+
+### Le ticket est présent, mais son montant disparaît du rapport
+
+Le ticket figure bien dans l’entrepôt. Retirez les filtres de date et de magasin du tableau de bord. Si la somme redevient juste, vérifiez quel calendrier pilote le rapport. La vente peut tomber un dimanche dans le journal de caisse et un lundi dans le rapport, qui utilise la date du chargement.
+
+Le consultant BI peut reproduire cet écart avec le responsable de magasin, faire préciser la règle de gestion et corriger la mesure. Demandez-lui de montrer la même vente dans le détail du jour puis dans le cumul de la semaine.
+
+### Que mettre dans la fiche de mission ?
+
+Évitez de demander un expert de tous les outils de la chaîne. Décrivez le premier écart que vous avez constaté, le contrôle que le responsable doit pouvoir refaire et les personnes disponibles pour l’accompagner.
+
+Si les fichiers arrivent en retard et que le calendrier du rapport est ambigu, prévoyez deux interventions. Le data engineer garantit la présence des lignes. Le consultant BI reprend ensuite les indicateurs sur ce jeu de données vérifié. Le même ticket servira de test aux deux personnes.
+
+- Une vente témoin suffit-elle à reproduire l’écart ?
+- À quelle étape son montant ou sa date change-t-il ?
+- Qui validera le total du lundi matin ?
+
+## Comment choisir un profil IT ?
+
+Décrivez la première tâche à réaliser en autonomie. Les fiches métiers précisent les responsabilités, les compétences et un exemple à examiner en entretien.
+
+## Les profils présentés sont-ils disponibles ?
+
+Les fiches décrivent des métiers. Elles ne correspondent pas à des personnes identifiées. Une disponibilité, une date de démarrage et un tarif doivent être confirmés individuellement.
+
+## Comment estimer le budget d’une mission ?
+
+Pour une mission au temps passé, multipliez les jours prévus par le tarif journalier de chaque intervenant. Ajoutez les frais convenus et testez une variation du nombre de jours.
+
+## Que devient ma fiche de mission ?
+
+Vous pouvez la copier ou la télécharger sur votre appareil. Le site ne l’envoie pas à Digitalio.
+
+## Comment préparer un premier échange ?
+
+Précisez le problème que vous souhaitez résoudre, les outils en place, le calendrier et le résultat attendu. Gardez les documents confidentiels pour un échange sécurisé.
+
+## Où intervient Digitalio au Maroc ?
+
+Casablanca et Marrakech sont les deux zones prioritaires. Le lieu et le mode de collaboration sont définis selon le projet.
+
+## Comment savoir si un poste est ouvert ?
+
+Seules les offres validées et encore ouvertes figurent dans la rubrique Offres d’emploi. Si elle est vide, aucune offre active n’est publiée.
+
+## Puis-je déjà envoyer mon CV ?
+
+La collecte de CV réels est fermée sur cette version. Vous pouvez découvrir le formulaire avec un profil fictif, sans créer de compte.
+
+## Le TJM correspond-il à un salaire ?
+
+Le taux journalier moyen indique ce que vous facturez pour une journée. Pour estimer ce qu’il reste à la fin du mois, il faut aussi connaître les jours facturés, les frais et les retenues.
+
+## Les simulateurs calculent-ils les cotisations et l’impôt au Maroc ?
+
+Non. Vous renseignez les retenues à partir de vos propres documents. Les exemples n’appliquent aucun taux légal ou commercial de Digitalio.
+
+## Puis-je comparer deux missions ?
+
+Dans un simulateur, saisissez la première hypothèse puis choisissez « Comparer un scénario ». Modifiez les valeurs pour lire le nouveau résultat avec la référence. Vous pouvez imprimer la comparaison.
+
+## Où sont conservés mes chiffres ?
+
+Les calculs ont lieu dans cette page. Vos chiffres ne sont pas transmis à Digitalio. Réinitialisez les paramètres pour supprimer la comparaison.
+
+## Comment estimer le coût d’une équipe ?
+
+Additionnez les jours de chaque intervenant. Pour trouver le tarif moyen, divisez le coût total des interventions par cette charge cumulée. Ajoutez les licences et la formation une seule fois.
+
+## Que préparer avant une mission informatique ?
+
+Précisez le livrable, le calendrier, le nombre de jours, les critères de validation et le mode de facturation. Une fiche imprimable est disponible dans les ressources.

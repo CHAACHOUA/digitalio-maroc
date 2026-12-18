@@ -1,6 +1,6 @@
 import {contactAliases} from './catalog.mjs'
 import {readFileSync as read,readdirSync} from 'node:fs'
-import {page,sitemap,robots,safeJson,fonts} from './build.mjs'
+import {page,sitemap,robots,safeJson,fonts,references} from './build.mjs'
 import {getRoutes} from './view.mjs'
 import {perms,roles,allowed} from './database.mjs'
 import {jobStates,ats,crm,categories} from './catalog.mjs'
@@ -119,6 +119,7 @@ export function application(d,origin){
  fail(404,'Module inconnu.')
  }
  if(photos.has(p.slice(1)))return reply(photos.get(p.slice(1)),'image/webp')
+ if(p==='/llms.txt'||p==='/llms-full.txt')return reply(references(p==='/llms-full.txt'),'text/plain; charset=utf-8')
  if(p==='/robots.txt')return reply(robots,'text/plain')
  if(!post&&contactAliases.includes(p.replace(/\/$/,'')))return redirect('/contact',301)
  const data=d.publicData()
