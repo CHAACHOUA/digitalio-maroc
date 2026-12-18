@@ -49,6 +49,19 @@ try{
  const ld=JSON.parse(html.match(/application\/ld\+json">([^<]+)<\/script>/)[1]);assert(!JSON.stringify(ld).includes('JobPosting'))
  for(const m of html.matchAll(/<script[^>]*>(.*?)<\/script>/gs))if(!m[1].startsWith('{'))new Function(m[1])
  }
+ const contact=read(new URL('./dist/contact/index.html',import.meta.url),'utf8').split('<main>')[1].split('</main>')[0]
+ assert.equal(contact.match(/<form /g)?.length,1)
+ assert.equal(contact.match(/<select /g)?.length,1)
+ assert.deepEqual([...contact.matchAll(/<option>([^<]+)<\/option>/g)].map(m=>m[1]),['Consultant','Entreprise','Partenaire','Autre'])
+ assert.deepEqual([...contact.matchAll(/name="(\w+)"/g)].map(m=>m[1]),['profile','first','last','email','phone','company','message'])
+ assert(contact.includes('method="dialog"')&&contact.includes('Aucun message ne sera envoyé.'))
+ for(const old of ['/contact/message','/entreprises/rendez-vous','/entreprises/partenariat']){
+  assert(!publicPaths.includes(old))
+  assert.equal((await req(old,null,'',301)).headers.get('location'),'/contact')
+  const config=JSON.parse(read(new URL('./vercel.json',import.meta.url),'utf8'))
+  assert(config.redirects.some(r=>r.source===old&&r.destination==='/contact'&&r.permanent))
+ }
+ console.log('OK · contact unique, 4 profils et 3 redirections')
  const offline=read(new URL('../outputs/Accueil.html',import.meta.url),'utf8')
  new Function(offline.match(/<script>window.live=(.*?)<\/script>/s)[1].replace(/^false;/,''))
  assert(offline.includes('data:image/webp;base64,'))

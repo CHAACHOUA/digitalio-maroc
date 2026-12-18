@@ -1,3 +1,4 @@
+import {contactAliases} from './catalog.mjs'
 import {compute,attachCalculators} from './simulateurs.mjs'
 import {guides,captions} from './editorial.mjs'
 import {render,esc,getRoutes,base,jobCard} from './view.mjs'
@@ -26,6 +27,10 @@ export function page(p,data={},snapshot=null,nonce=''){
 if(process.argv[1]&&path.resolve(process.argv[1])===path.join(dir,'build.mjs')){
  process.chdir(dir)
  const snap={}
+ for(const legacy of contactAliases){
+  mkdirSync('dist'+legacy,{recursive:true})
+  write('dist'+legacy+'/index.html',`<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=/contact"><link rel="canonical" href="${base}/contact"><title>Contact Digitalio</title></head><body><a href="/contact">Contacter Digitalio</a></body></html>`)
+ }
  for(const name of Object.keys(captions))write('dist/'+name+'.webp',read('media/'+name+'.webp'))
  for(const p of Object.keys(getRoutes())){
  const a=render(p)

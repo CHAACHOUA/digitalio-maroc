@@ -21,5 +21,22 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/contact/message",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/entreprises/rendez-vous",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/entreprises/partenariat",
+      "destination": "/contact",
+      "permanent": true
+    }
   ]
 }

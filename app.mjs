@@ -1,3 +1,4 @@
+import {contactAliases} from './catalog.mjs'
 import {readFileSync as read,readdirSync} from 'node:fs'
 import {page,sitemap,robots,safeJson,fonts} from './build.mjs'
 import {getRoutes} from './view.mjs'
@@ -119,6 +120,7 @@ export function application(d,origin){
  }
  if(photos.has(p.slice(1)))return reply(photos.get(p.slice(1)),'image/webp')
  if(p==='/robots.txt')return reply(robots,'text/plain')
+ if(!post&&contactAliases.includes(p.replace(/\/$/,'')))return redirect('/contact',301)
  const data=d.publicData()
  if(p==='/candidature-confirmation'){
  const raw=request.headers.get('cookie')?.match(/(?:^|; *)digitalio_receipt=([a-zA-Z0-9+/=]{1,512})(?:;|$)/)?.[1]

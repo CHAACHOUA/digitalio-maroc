@@ -58,7 +58,7 @@ export const routes={
 '/blog':["Le blog de Digitalio","Des guides pour choisir un prestataire informatique au Maroc, préparer son CV et vérifier les chiffres d’un tableau de bord Power BI.","Blog IT Maroc | Conseil informatique, carrières et data"],
 '/ressources':["Guides et ressources","Retrouvez les simulateurs, les guides et trois fiches à imprimer pour cadrer un projet IT, préparer une mission ou réussir votre entretien."],
 '/faq':['Questions fréquentes','Retrouvez les réponses aux questions des entreprises et des candidats.'],
-'/contact':["Échanger avec Digitalio","Retrouvez notre adresse à Marrakech et découvrez les parcours prévus pour un projet IT ou une candidature. Les formulaires sont en démonstration et aucun message n’est envoyé."],
+'/contact':['Contactez-nous','Une mission à préparer, un profil à rechercher ou un partenariat à proposer ?','Contact | Digitalio Maroc'],
 '/candidature-confirmation':['Suivi de candidature','Une confirmation est affichée uniquement après enregistrement de votre dossier.'],
 '/mentions-legales':["Mentions légales","Informations sur Digitalio, société à responsabilité limitée établie à Marrakech, et sur l’hébergement du site par Vercel."],
 '/confidentialite':["Politique de confidentialité","Les formulaires de démonstration utilisent des données fictives. Ils ne transmettent ni CV, ni coordonnées, ni demandes commerciales sur la version publique hébergée par Vercel."],
@@ -70,8 +70,7 @@ export const forms={
 '/deposer-cv':['Déposer mon CV','cv'],
 '/candidature-spontanee':['Candidature spontanée','cv'],
 '/entreprises/deposer-un-besoin':['Décrire mon besoin en profils IT','besoin'],
-'/entreprises/deposer-une-offre':['Déposer une fiche de poste','poste'],
-'/entreprises/rendez-vous':['Demander un rendez-vous','rdv'],
-'/entreprises/partenariat':['Devenir partenaire','partenaire'],
-'/contact/message':['Écrire à Digitalio','contact']}
+'/entreprises/deposer-une-offre':['Déposer une fiche de poste','poste']}
 for(const [path,[title,type]] of Object.entries(forms))routes[path]=[title,type==='besoin'?'Créez une fiche de mission à télécharger en précisant le métier, la durée et les conditions de travail.':type==='cv'?'Préparez votre candidature auprès de Digitalio Maroc.':'Précisez votre demande pour permettre à l’équipe de préparer un premier échange.']
+
+export const contactAliases=["/contact/message","/entreprises/rendez-vous","/entreprises/partenariat"]

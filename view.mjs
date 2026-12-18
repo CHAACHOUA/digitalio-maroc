@@ -27,14 +27,43 @@ const section=(s,c='',x='')=>`<section class="${c}"><div class="wrap ${x}">${s}<
 const head=(k,h,p='')=>`<div class="section-head"><div class="eyebrow">${k}</div><h2>${h}</h2>${p?`<p>${p}</p>`:''}</div>`
 const cards=l=>`<div class="grid">${map(l,([t,p,i])=>`<article class="card">${tile(i)}<h3>${esc(t)}</h3><p>${esc(p)}</p></article>`)}</div>`
 const empty=(t,p,i='case')=>`<div class="empty">${tile(i)}<h3>${t}</h3><p>${p}</p></div>`
-export const base='https://digitalio-maroc.vercel.app'
+export const base=process.env.DIGITALIO_SITE_ORIGIN==='https://e-digitalio.com'?'https://e-digitalio.com':'https://digitalio-maroc.vercel.app'
 import {guides,examples,captions,company} from './editorial.mjs'
 const address=[company.street,company.city,company.country].join(', ')
 const allPosts=data=>[...(data.posts||[]),...guides.filter(a=>!(data.posts||[]).some(b=>b.slug===a.slug))]
 const photo=(key,lazy=true)=>'<img class="story-image" src="/'+key+'.webp" width="1280" height="720" alt="'+esc(captions[key])+'" '+(lazy?'loading="lazy"':'fetchpriority="high"')+' decoding="async">'
 const storyCards=posts=>'<div class="grid stories">'+map(posts,a=>link('/blog/'+esc(a.slug),(a.image?photo(a.image):'')+'<div class="story-copy"><div class="eyebrow">'+esc(a.category)+'</div><h3>'+esc(a.title)+'</h3><p>'+esc(a.summary)+'</p><span class="link">Lire le guide →</span></div>','card story'))+'</div>'
 const reading=(all,title='Conseils et guides pratiques')=>section('<div class="row section-head"><div><div class="eyebrow">Le blog de Digitalio</div><h2>'+title+'</h2></div>'+link('/blog','Tous les articles','link')+'</div>'+storyCards(all.slice(0,3)),'soft')
-const locationInfo=section('<div class="split"><div>'+head('Digitalio au Maroc','Notre adresse à Marrakech')+'<address>Digitalio SARL<br>'+company.street+'<br>Marrakech, Maroc</address><p>Nous intervenons en priorité à Marrakech et à Casablanca. Cette adresse est celle de la société. Les modalités de rencontre sont à convenir avant tout déplacement.</p>'+link('/mentions-legales','Mentions légales','link')+'</div>'+photo('marrakech')+'</div>','city')
+const contactPage=(title,desc)=>section(`
+ <div class="contact-heading">
+  <div class="crumb">${link('/','Accueil')} / Contact</div>
+  <h1>${esc(title)}<b>.</b></h1>
+  <p>${esc(desc)}</p>
+ </div>
+ <form id="contact-form" autocomplete="off" method="dialog" aria-label="Contacter Digitalio" aria-describedby="contact-demo">
+  <p id="contact-demo"><strong>Mode démo</strong> Utilisez des données fictives. Aucun message ne sera envoyé.</p>
+  <div class="contact-fields">
+   <label class="wide">Vous êtes
+    <select required name="profile">
+     <option value="" selected disabled>Choisissez votre profil</option>
+     <option>Consultant</option><option>Entreprise</option><option>Partenaire</option><option>Autre</option>
+    </select>
+   </label>
+   <label>Prénom<input required type="text" name="first" maxlength="80"></label>
+   <label>Nom<input required type="text" name="last" maxlength="80"></label>
+   <label>E-mail<input required type="email" name="email" maxlength="254" inputmode="email" autocapitalize="off" spellcheck="false"></label>
+   <label><span>Téléphone <small>(facultatif)</small></span><input type="tel" name="phone" maxlength="26" inputmode="tel"></label>
+   <label class="wide"><span>Nom de l’entreprise <small>(facultatif)</small></span><input type="text" name="company" maxlength="150"></label>
+   <label class="wide">Message<textarea required name="message" rows="3" maxlength="2000" placeholder="Décrivez votre demande en quelques mots…"></textarea></label>
+  </div>
+  <button type="submit" class="btn" disabled>${icon('chat',19)}Tester le formulaire</button>
+  <noscript>Activez JavaScript pour vérifier le formulaire.</noscript>
+  <p class="contact-status" role="status" tabindex="-1"></p>
+ </form>
+ <div class="contact-place">
+  ${photo('marrakech',false)}
+  <address>${icon('pin',22)}<div><strong>Digitalio SARL</strong><br>${esc(company.street)}<br>Marrakech, Maroc</div></address>
+ </div>`,'contact-page','contact-layout')
 const hostDetails='<h2>Hébergement du site</h2><p>Vercel Inc. héberge les pages publiques de Digitalio. Lors de la consultation, Vercel peut traiter des informations techniques comme l’adresse IP, le type d’appareil et la page demandée pour acheminer les requêtes et protéger le service.</p><p><a class="link" href="https://vercel.com/legal/privacy-notice">Consulter la politique de confidentialité de Vercel</a></p>'
 const legalInfo=section('<div class="legalgrid"><div><div class="eyebrow">Éditeur du site</div><h2>Digitalio SARL</h2><dl>'+map([['Dénomination',company.name],['Forme juridique',company.legal],['Capital social',company.capital],['Adresse',address],['Propriétaire du site',company.owner]],([a,b])=>'<dt>'+a+'</dt><dd>'+b+'</dd>')+'</dl></div><div>'+hostDetails+'<h2>Contenus et illustrations</h2><p>Les guides sont publiés par Digitalio. Les situations présentées sont des exemples pédagogiques. Les images générées illustrent les sujets abordés et ne représentent ni les locaux ni les membres de l’équipe.</p>'+link('/confidentialite','Protection des données','link')+'</div></div>','','legal')
 const articleBody=a=>section('<article class="reader"><div class="byline"><span>'+esc(a.category)+'</span> · Digitalio · <time datetime="'+a.published+'">18 décembre 2026</time></div>'+photo(a.image,false)+map(a.sections,([h,...paragraphs])=>'<h2>'+esc(h)+'</h2>'+map(paragraphs,p=>'<p>'+esc(p)+'</p>'))+'<aside class="recap"><h2>À vérifier</h2>'+list(a.check)+'</aside>'+(a.reference?'<p>'+link(a.reference[1],esc(a.reference[0]),'link')+'</p>':'')+'<div class="actions">'+btn(a.next,a.cta)+link('/blog','Retour au blog','link')+'</div></article>','article')
@@ -100,16 +129,16 @@ const formats=()=>section(head('Organisation de la mission','De quel type de ren
 ])+link('/simulateurs/budget-projet','Estimer le budget de la mission →','link formats-link'),'soft')
 
 const directLabels={
- '/':'Accueil','/expertises':'Toutes les fiches métiers','/services':'Domaines d’intervention','/secteurs':'Secteurs d’activité','/entreprises':'Espace entreprises','/candidats':'Espace candidats','/consultants':'Espace consultants','/a-propos':'Qui sommes-nous ?','/notre-methode':'Notre méthode','/simulateurs':'Tous les simulateurs','/blog':'Le blog','/ressources':'Toutes les ressources','/contact':'Contact et adresse','/faq':'Questions fréquentes','/entreprises/deposer-un-besoin':'Décrire mon besoin','/entreprises/deposer-une-offre':'Fiche de poste · démo','/contact/message':'Écrire à Digitalio','/entreprises/rendez-vous':'Rendez-vous','/entreprises/partenariat':'Partenariat','/deposer-cv':'Dépôt de CV · démo','/candidature-confirmation':'Suivi de candidature','/ressources/brief-projet':'Fiche de besoin IT','/ressources/fiche-mission':'Fiche de mission','/ressources/fiche-entretien':'Préparer un entretien',
+ '/':'Accueil','/expertises':'Toutes les fiches métiers','/services':'Domaines d’intervention','/secteurs':'Secteurs d’activité','/entreprises':'Espace entreprises','/candidats':'Espace candidats','/consultants':'Espace consultants','/a-propos':'Qui sommes-nous ?','/notre-methode':'Notre méthode','/simulateurs':'Tous les simulateurs','/blog':'Le blog','/ressources':'Toutes les ressources','/contact':'Contact','/faq':'Questions fréquentes','/entreprises/deposer-un-besoin':'Décrire mon besoin','/entreprises/deposer-une-offre':'Fiche de poste · démo','/deposer-cv':'Dépôt de CV · démo','/candidature-confirmation':'Suivi de candidature','/ressources/brief-projet':'Fiche de besoin IT','/ressources/fiche-mission':'Fiche de mission','/ressources/fiche-entretien':'Préparer un entretien',
  ...Object.fromEntries(tools.map(t=>[toolLink(t),t[1]]))
 }
 function fullMenu(pages,path){
  const available=Object.keys(pages).filter(p=>p!=='/404')
  const shortcuts=[
-  ['Entreprises',['/entreprises','/entreprises/deposer-un-besoin','/entreprises/deposer-une-offre','/entreprises/rendez-vous','/entreprises/partenariat','/ressources/brief-projet']],
+  ['Entreprises',['/entreprises','/entreprises/deposer-un-besoin','/entreprises/deposer-une-offre','/ressources/brief-projet']],
   ['Talents',['/consultants','/candidats','/offres-emploi','/candidature-spontanee','/deposer-cv','/candidature-confirmation','/ressources/fiche-mission','/ressources/fiche-entretien']],
   ['Simulateurs',available.filter(p=>p.startsWith('/simulateurs'))],
-  ['Digitalio',['/','/a-propos','/notre-methode','/secteurs','/contact','/contact/message','/faq']],
+  ['Digitalio',['/','/a-propos','/notre-methode','/secteurs','/contact','/faq']],
   ['Profils IT',['/expertises',...available.filter(p=>p.startsWith('/profils/'))]],
   ['Expertises',available.filter(p=>p.startsWith('/services'))],
   ['Guides et articles',['/ressources','/blog',...available.filter(p=>p.startsWith('/blog/'))]],
@@ -175,15 +204,12 @@ export function render(path,data={}){
  else if(path.startsWith('/profils/'))body+=profilePage(roles.find(r=>r.slug===current))
  else if(path==='/entreprises/deposer-un-besoin')body+=brief()+(data.server?section(formHTML(forms[path][1],data),'','narrow'):'')+quickTools()
  else if(path==='/entreprises')body+=brief()+quickTools()+formats()+explore()+section('<div class="split">'+photo('pilotage')+'<div>'+head('Budget et calendrier','Que faut-il comparer entre deux propositions ?')+list(['Le niveau d’autonomie et les tâches confiées.','Les jours prévus par profil et les déplacements.','Le temps réservé à la transmission des connaissances.'])+link('/blog/'+guides[0].slug,'Comparer les propositions IT →','link')+'</div></div>')
- else if(path==='/contact'||path==='/candidats'){
- let cand=path==='/candidats'
- const opts=['/contact/message','/entreprises/rendez-vous','/entreprises/partenariat']
+ else if(path==='/contact')body=contactPage(title,desc)
+ else if(path==='/candidats'){
 
- if(cand)body+=section('<div class="grid">'+map([['/offres-emploi','Explorer les offres','Consultez les postes ouverts et leurs critères de sélection.','case'],['/blog/'+guides[1].slug,'Préparer mon CV','Présentez une réalisation technique avec un exemple avant et après.','file'],['/ressources/fiche-entretien','Préparer un entretien','Imprimez les six questions à travailler avant votre rendez-vous.','chat']],([a,t,p,i])=>link(a,tile(i)+'<h3>'+t+'</h3><p>'+p+'</p><span class="link">Découvrir →</span>','card'))+'</div>')
- if(!cand)body+=section(`<div class="grid">${map(opts,(p,i)=>link(p,tile(['case','chat','file','users'][i])+`<h3>${esc(pages[p][0])}</h3><p>${esc(pages[p][1])}</p><span class="link">${forms[p]?'Découvrir le formulaire':'Découvrir'}</span>`,'card'))}</div>`)
- if(cand)body+=jobBlock+section(head('Travail indépendant','Vous préparez une mission de conseil ?','Retrouvez les simulateurs de revenu et de tarif journalier ainsi que la fiche de préparation de mission.')+link('/consultants','Espace consultants →','link'),'','narrow')+section('<div class="split">'+photo('cv')+'<div>'+head('Se préparer','Un CV qui montre vos réalisations')+list(['Décrivez le contexte de chaque mission.','Nommez les technologies réellement utilisées.','Distinguez votre contribution de celle de l’équipe.'])+link('/blog/'+guides[1].slug,'Consulter le guide CV','link')+'</div></div>')
+ body+=section('<div class="grid">'+map([['/offres-emploi','Explorer les offres','Consultez les postes ouverts et leurs critères de sélection.','case'],['/blog/'+guides[1].slug,'Préparer mon CV','Présentez une réalisation technique avec un exemple avant et après.','file'],['/ressources/fiche-entretien','Préparer un entretien','Imprimez les six questions à travailler avant votre rendez-vous.','chat']],([a,t,p,i])=>link(a,tile(i)+'<h3>'+t+'</h3><p>'+p+'</p><span class="link">Découvrir →</span>','card'))+'</div>')
+ body+=jobBlock+section(head('Travail indépendant','Vous préparez une mission de conseil ?','Retrouvez les simulateurs de revenu et de tarif journalier ainsi que la fiche de préparation de mission.')+link('/consultants','Espace consultants →','link'),'','narrow')+section('<div class="split">'+photo('cv')+'<div>'+head('Se préparer','Un CV qui montre vos réalisations')+list(['Décrivez le contexte de chaque mission.','Nommez les technologies réellement utilisées.','Distinguez votre contribution de celle de l’équipe.'])+link('/blog/'+guides[1].slug,'Consulter le guide CV','link')+'</div></div>')
 
- else body+=locationInfo+section(head('Avant de nous contacter','Questions fréquentes')+questions((data.faq||faq).slice(0,3)),'','narrow')
  }else if(path.startsWith('/services/')){
  const item=active.find(a=>a[0]===current)
  body+=section(`<div class="split"><div>${tile(item[2])}<h2>Le rôle à préciser</h2><p class="big">${item[4]}</p><div class="actions">${btn('/entreprises/deposer-un-besoin','Préparer ma fiche de mission')}</div></div><div class="sheet"><h3>Points à clarifier</h3>${list(item[5].split('|'))}${link('/notre-methode','Découvrir notre méthode','link')}</div></div>`)+ (specialties[current]?explore(roles.filter(r=>specialties[current].includes(r.slug))):'')+section(head('Préparer la mission','Par où commencer ?')+questions((data.faq||faq).slice(0,3))+link('/simulateurs/budget-projet','Calculer un budget prévisionnel →','link'),'','narrow')+cta

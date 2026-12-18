@@ -91,6 +91,28 @@
 
  if($('#print'))$('#print').onclick=()=>window.print()
  if($('#share'))$('#share').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);$('#share').textContent='Lien copié'}catch{prompt('Copiez ce lien',location.href)}}
+ const contact=$('#contact-form')
+ if(contact){
+  const status=contact.querySelector('[role=status]'),fields=contact.elements
+  const verify=field=>{
+   const value=field.value.trim()
+   let error=''
+   if(field.required&&!value)error=field.name==='profile'?'Choisissez votre profil.':'Renseignez ce champ.'
+   else if(field.name==='phone'&&value&&(!/^\+?[\d ().-]+$/.test(value)||!/^\d{7,15}$/.test(value.replace(/\D/g,''))))error='Indiquez un numéro de téléphone valide ou laissez ce champ vide.'
+   else if(field.name==='email'&&field.validity.typeMismatch)error='Vérifiez votre adresse e-mail.'
+   field.setCustomValidity(error)
+  }
+  contact.oninput=e=>{status.textContent='';verify(e.target)}
+  contact.onchange=e=>{status.textContent='';verify(e.target)}
+  contact.onsubmit=e=>{
+   e.preventDefault()
+   for(const field of fields)if(field.name)verify(field)
+   if(!contact.reportValidity())return
+   status.textContent='Formulaire valide. Ce test n’a envoyé ni enregistré votre message.'
+   status.focus()
+  }
+  contact.querySelector('button').disabled=false
+ }
  let ex=$('#example')
  async function approvedSample(){
  const f=$('#fixture')?.files?.[0]
