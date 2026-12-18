@@ -365,16 +365,16 @@ export const toolQuestions=[
 ]
 export const portals={
  '/consultants':['Espace consultants IT','Préparez une mission au Maroc, estimez votre tarif journalier et clarifiez les conditions de livraison avec votre interlocuteur.','Consultants IT au Maroc | TJM et préparation de mission'],
- '/services':['Nos services informatiques','Choisissez votre point de départ selon le problème à résoudre, les outils en place et les compétences dont vous avez besoin.','Services informatiques au Maroc | Digitalio'],
- '/secteurs':['L’informatique au quotidien dans votre secteur','Huit situations de travail pour passer d’une difficulté métier à un projet IT vérifiable. Ces exemples sont illustratifs et ne désignent aucun client de Digitalio.','Projets IT par secteur au Maroc | Digitalio'],
+ '/services':['Nos domaines d’intervention','Identifiez les métiers qui correspondent à votre besoin, les compétences à examiner et les questions à poser en entretien.','Domaines d’expertise et profils informatiques au Maroc | Digitalio'],
+ '/secteurs':['Quel profil IT pour votre secteur ?','Huit situations de travail pour identifier le rôle utile à votre équipe. Ces exemples sont illustratifs et ne désignent aucun client de Digitalio.','Métiers IT par secteur au Maroc | Digitalio'],
  '/simulateurs':['Simulateurs IT en dirhams','Préparez une mission ou chiffrez un projet au Maroc avec vos propres hypothèses. Les calculs sont immédiats, sans inscription et sans envoi de vos chiffres.','Simulateurs de TJM, de revenu et de budget IT au Maroc'],
  '/ressources/fiche-mission':['Fiche de préparation de mission IT','Une trame à imprimer pour cadrer une mission entre un consultant et une entreprise avant le démarrage.'],
- '/ressources/brief-projet':['Cahier des charges simplifié','Une fiche de cadrage à imprimer pour comparer des propositions informatiques sur des bases communes.'],
+ '/ressources/brief-projet':['Fiche de besoin IT','Préparez le rôle, les compétences et les conditions de la mission avec le responsable de l’équipe.'],
  '/ressources/fiche-entretien':['Préparer un entretien technique','Préparez une présentation courte de votre expérience et gardez une trace des points à vérifier pendant l’entretien.'],
  ...toolRoutes
 }
 export const templates=[
  ['fiche-mission','Consultants','Préciser le livrable et la facturation',['Objectif et interlocuteur métier','Livrables inclus et limites de la mission','Dates, lieu et jours de présence','Tarif HT, frais prévus et calendrier de paiement','Accès à prévoir et conditions de confidentialité','Qui valide le travail et comment organiser la passation ?']],
- ['brief-projet','Entreprises','Donner le même périmètre à chaque prestataire',['Quel problème faut-il résoudre et pour qui ?','Un exemple de parcours réussi et un cas d’erreur','Outils existants et données à échanger','Périmètre du premier lot et exclusions','Budget, jalons et personne chargée des arbitrages','Tests de réception, support et documentation attendus']],
+ ['brief-projet','Entreprises','Décrire le profil recherché',['Quel rôle manque dans votre équipe ?','Première tâche et résultat attendu','Compétences indispensables et compétences à acquérir','Niveau d’autonomie et interlocuteurs','Lieu, rythme sur site et date de démarrage','Durée, nombre de jours et budget envisagé']],
  ['fiche-entretien','Candidats','Présenter ses choix techniques',['Poste visé et compétences demandées','Contexte du projet et rôle dans l’équipe','Problème concret à résoudre','Solutions étudiées et raison du choix','Comment le résultat a-t-il été vérifié ?','Questions à poser sur le poste et les prochaines étapes']]
 ]

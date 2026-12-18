@@ -26,8 +26,22 @@ async function login(email,password,code){
 const fixture=()=>({key:crypto.randomUUID(),type:'cv',ack:true,pool:false})
 try{
  const seen=new Set()
+ const publicPaths=Object.keys(getRoutes()).filter(p=>p!=='/404')
+ const auditMenu=(html,path)=>{
+  const menu=html.match(/<dialog id="directory"[\s\S]*?<\/dialog>/)?.[0]
+  assert(menu&&html.includes('aria-controls="directory"'),path)
+  const links=new Set([...menu.matchAll(/href="([^"]+)"/g)].map(m=>m[1]))
+  assert.deepEqual(links,new Set(publicPaths),path)
+  assert(!menu.includes('<details'))
+  if(path.startsWith('/profils/')){
+    assert(html.includes('data-brief')&&html.includes('selected value="'+path.split('/').pop()+'"'),path)
+  }
+ }
+ for(const p of publicPaths)auditMenu(read(new URL('./dist'+p+'/index.html',import.meta.url),'utf8'),p)
+ console.log('Navigation directe vérifiée sur '+publicPaths.length+' pages, versions statique et serveur')
  for(const path of Object.keys(getRoutes())){
  let r=await req(path,null,'',path==='/404'?404:200),html=await r.text()
+ auditMenu(html,path)
  assert.equal(html.match(/<h1>/g)?.length,1,path)
  const title=html.match(/<title>(.+?)<\/title>/)[1];assert(!seen.has(title),title);seen.add(title)
  assert(html.includes('name="viewport"'));assert(html.includes('rel="canonical"'))

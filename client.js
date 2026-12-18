@@ -11,9 +11,84 @@
  scrollTo({top:0,behavior:'instant'})
  }
  ;/*CALCULATORS*/
- const nav=$('#nav'),toggle=$('#menu')
- toggle.onclick=()=>{toggle.setAttribute('aria-expanded',nav.classList.toggle('open'))}
- all('nav summary').forEach(s=>s.onclick=()=>all('nav details').forEach(d=>{if(d!==s.parentElement)d.open=false}))
+ const directory=$('#directory'),toggle=$('#menu'),search=directory.querySelector('input')
+ const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim()
+ const matches=(text,term)=>norm(term).split(/\s+/).every(w=>norm(text).includes(w))
+ const filterPages=()=>{
+  let found=0
+  for(const g of all('.dir-group')){
+   let count=0
+   for(const a of g.querySelectorAll('a')){
+    a.hidden=!matches(a.textContent+' '+a.dataset.keys,search.value)
+    if(!a.hidden) count++
+   }
+   g.hidden=!count
+   found+=count
+  }
+  $('#no-page').hidden=found>0
+ }
+ const close=()=>directory.close()
+ toggle.onclick=()=>{
+  search.value='';filterPages();directory.showModal();directory.scrollTop=0
+  toggle.setAttribute('aria-expanded','true')
+  if(matchMedia('(pointer:fine)').matches)search.focus({preventScroll:true})
+ }
+ directory.onclose=()=>toggle.setAttribute('aria-expanded','false')
+ $('#close-dir').onclick=close
+ directory.onclick=e=>{
+  if(e.target.closest('a')){close();return}
+  if(e.target!==directory)return
+  const b=directory.getBoundingClientRect()
+  if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)close()
+ }
+ search.oninput=filterPages
+ search.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();directory.querySelector('.dir-group a:not([hidden])')?.click()}}
+
+ for(const finder of all('.role-finder')){
+  const input=finder.querySelector('input'),filters=Array.from(finder.querySelectorAll('.role-filter button')),cards=Array.from(finder.querySelectorAll('.role-card')),clear=finder.querySelector('.clear-search')
+  let selected=filters[0]
+  const refresh=()=>{
+   let count=0
+   for(const c of cards){
+    c.hidden=(selected!==filters[0]&&c.dataset.family!==selected.textContent)||!matches(c.dataset.match,input.value)
+    if(!c.hidden)count++
+   }
+   for(const b of filters)b.setAttribute('aria-pressed',String(b===selected))
+   finder.querySelector('.role-count').textContent=count?(count+' fiche'+(count>1?'s métiers':' métier')):'Aucun métier ne correspond à ces critères.'
+   clear.hidden=!input.value&&selected===filters[0]
+  }
+  input.oninput=refresh
+  input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();cards.find(c=>!c.hidden)?.click()}}
+  for(const b of filters)b.onclick=()=>{selected=b;refresh()}
+  clear.onclick=()=>{selected=filters[0];input.value='';refresh();input.focus()}
+  refresh()
+ }
+ for(const root of all('[data-brief]')){
+  const [role,level,city,mode,duration,start,count]=root.querySelectorAll('select')
+  const box=root.querySelector('.brief-text'),state=root.querySelector('.copy-state')
+  let plain=''
+  const update=()=>{
+   const r=role.selectedOptions[0]
+   if(city.value==='À distance')mode.value='Télétravail'
+   mode.disabled=city.value==='À distance'
+   const rows=[['Profil',level.value+' · '+count.value+' poste'+(count.value==='1'?'':'s')],['Organisation',city.value==='À distance'?'Télétravail':city.value+' · '+mode.value],['Durée',duration.value],['Démarrage',start.value],['Compétences à préciser',r.dataset.tools]]
+   const node=(tag,t)=>{const a=document.createElement(tag);a.textContent=t;return a}
+   const details=document.createElement('dl')
+   for(const [k,v] of rows)details.append(node('dt',k),node('dd',v))
+   box.replaceChildren(node('h3',r.textContent),node('p',r.dataset.what),details)
+   plain=['Fiche de mission · '+r.textContent,r.dataset.what,...rows.map(([k,v])=>k+' — '+v)].join('\n\n')
+   state.textContent=''
+  }
+  root.onchange=update;update()
+  root.querySelector('.copy-brief').onclick=async()=>{try{await navigator.clipboard.writeText(plain);state.textContent='Fiche copiée.'}catch{const sel=getSelection(),range=document.createRange();range.selectNodeContents(box);sel.removeAllRanges();sel.addRange(range);state.textContent='Texte sélectionné. Utilisez la commande Copier.'}}
+  root.querySelector('[data-download]').onclick=()=>{
+   const a=document.createElement('a'),url=URL.createObjectURL(new Blob(['\ufeff'+plain],{type:'text/plain;charset=utf-8'}))
+   a.href=url;a.download='Digitalio-mission-'+role.value+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)
+  }
+ }
+
+
+
  if($('#print'))$('#print').onclick=()=>window.print()
  if($('#share'))$('#share').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);$('#share').textContent='Lien copié'}catch{prompt('Copiez ce lien',location.href)}}
  let ex=$('#example')
@@ -64,8 +139,6 @@
  f.oninput=()=>{page=1;draw()};f.onsubmit=e=>e.preventDefault();f.onreset=()=>setTimeout(f.oninput,0);draw()
  }
  }
- document.addEventListener('click',e=>{if(!e.target.closest('nav details'))all('nav details').forEach(d=>d.open=false);if(!e.target.closest('header')){$('#nav').classList.remove('open');$('#menu').setAttribute('aria-expanded','false')}})
- document.addEventListener('keydown',e=>{if(e.key==='Escape'){all('nav details').forEach(d=>d.open=false);$('#nav').classList.remove('open');$('#menu').setAttribute('aria-expanded','false')}})
  if(routes)addEventListener('hashchange',init)
  init()
 })()
