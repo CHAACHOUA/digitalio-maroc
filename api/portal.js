@@ -6,7 +6,7 @@ import {deliver} from './contact.js'
 const project='https://vtnchsjrrwkbunketenm.supabase.co'
 const origins=new Set(['https://www.e-digitalio.com','https://e-digitalio.com','https://digitalio-maroc.vercel.app'])
 const sessionCookie='__Host-digitalio-session',pkceCookie='__Host-digitalio-pkce'
-const operations=new Set(['access','register','candidate_home','candidate_save','company_home','company_request','admin_home','notifications','read_notification','candidate_status','request_status','invite_staff','revoke_invite','disable_user'])
+const operations=new Set(['access','register','candidate_home','candidate_save','company_home','company_save','company_request','admin_home','notifications','read_notification','candidate_status','request_status','invite_staff','revoke_invite','disable_user'])
 const emailOk=e=>typeof e==='string'&&e.length<=254&&/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)
 const uuid=v=>typeof v==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v)
 export function readCookie(raw,name){

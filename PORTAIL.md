@@ -1,0 +1,21 @@
+# Espaces privés Digitalio Maroc
+
+Le site Vercel utilise Supabase Auth et le schéma PostgreSQL privé `digitalio`.
+Il ne partage pas les dossiers du site Digitalio Talents hébergé dans ChatGPT.
+
+## Déploiement et configuration
+
+- Appliquer les migrations 002 à 006 dans l'ordre sur une nouvelle base (001 concerne la démo SQLite). Exécuter les scripts `*_test.sql` dans une transaction qui se termine par ROLLBACK.
+- Configurer `SUPABASE_URL` et `SUPABASE_PUBLISHABLE_KEY` côté Vercel.
+- Dans Supabase Auth > URL Configuration, définir Site URL sur https://www.e-digitalio.com et autoriser https://www.e-digitalio.com/connexion. Ne pas utiliser de wildcard en production.
+- Dans Supabase Auth > Emails > SMTP, configurer un expéditeur Google Workspace autorisé. Ne pas recopier le secret dans le dépôt. Conserver la vérification des adresses et la MFA du personnel.
+- Le premier administrateur est autorisé via la table `digitalio.portal_invites`. Il doit ouvrir son lien de connexion et configurer son authentificateur. Les invitations suivantes sont créées dans son espace.
+- Ouvrir `real_collection`, `candidate_accounts`, `company_accounts` seulement après vérification réelle du parcours de messagerie, validation des données et des mentions. Conserver `cv_upload` fermé jusqu'à l'intégration et au test de l'analyse antivirus. Les services réglementés restent verrouillés en l'absence de validation dédiée.
+
+## Fonctions
+
+Le candidat ou le consultant peut modifier son profil, ses années d'expérience, ses compétences, sa disponibilité et ses préférences. L'entreprise peut modifier ses coordonnées, créer une demande structurée et consulter son historique. Seuls les comptes membres actifs voient leurs propres demandes. L'espace RH et l'espace commercial ont des périmètres distincts. Le Super Admin peut gérer les autorisations et consulter le journal d'activité. Les filtres des listes portent sur les 100 derniers dossiers autorisés.
+
+Les notifications internes sont enregistrées en base. Le serveur tente un envoi SMTP de notification lors de la création de comptes ou de besoins, sans CV ni données détaillées ; si SMTP échoue, l'enregistrement en base reste valide.
+
+Les comptes clients ne constituent pas une publication d'offres, un recrutement pour tiers ou une autorisation de portage salarial. Un ATS complet et la migration de données depuis Digitalio Talents seront traités séparément.
