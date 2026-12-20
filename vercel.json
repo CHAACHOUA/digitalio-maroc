@@ -1,6 +1,6 @@
 {
   "framework": null,
-  "installCommand": "",
+  "installCommand": "npm install --omit=dev --ignore-scripts --no-audit --no-fund",
   "buildCommand": "node build.mjs",
   "outputDirectory": "dist",
   "headers": [
@@ -17,7 +17,7 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; img-src 'self' data:; font-src 'self' data:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"
+          "value": "default-src 'self'; img-src 'self' data:; font-src 'self' data:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self'; form-action 'none'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"
         }
       ]
     },
@@ -46,6 +46,26 @@
       "source": "/entreprises/partenariat",
       "destination": "/contact",
       "permanent": true
+    },
+    {
+      "source": "/candidature-confirmation",
+      "destination": "/candidats",
+      "permanent": false
+    },
+    {
+      "source": "/deposer-cv",
+      "destination": "/candidats",
+      "permanent": false
+    },
+    {
+      "source": "/candidature-spontanee",
+      "destination": "/candidats",
+      "permanent": false
+    },
+    {
+      "source": "/entreprises/deposer-une-offre",
+      "destination": "/entreprises",
+      "permanent": false
     }
   ],
   "cleanUrls": true,

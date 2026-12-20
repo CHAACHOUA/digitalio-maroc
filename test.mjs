@@ -27,11 +27,11 @@ const fixture=()=>({key:crypto.randomUUID(),type:'cv',ack:true,pool:false})
 try{
  const seen=new Set()
  const publicPaths=Object.keys(getRoutes()).filter(p=>p!=='/404')
- const auditMenu=(html,path)=>{
+ const auditMenu=(html,path,server=false)=>{
   const menu=html.match(/<dialog id="directory"[\s\S]*?<\/dialog>/)?.[0]
   assert(menu&&html.includes('aria-controls="directory"'),path)
   const links=new Set([...menu.matchAll(/href="([^"]+)"/g)].map(m=>m[1]))
-  assert.deepEqual(links,new Set(publicPaths),path)
+  assert.deepEqual(links,new Set(server?Object.keys(getRoutes({server:true})).filter(p=>p!=='/404'):publicPaths),path)
   assert(!menu.includes('<details'))
   if(path.startsWith('/profils/')){
     assert(html.includes('data-brief')&&html.includes('selected value="'+path.split('/').pop()+'"'),path)
@@ -41,11 +41,11 @@ try{
  console.log('Navigation directe vérifiée sur '+publicPaths.length+' pages, versions statique et serveur')
  for(const path of Object.keys(getRoutes())){
  let r=await req(path,null,'',path==='/404'?404:200),html=await r.text()
- auditMenu(html,path)
+ auditMenu(html,path,true)
  assert.equal(html.match(/<h1>/g)?.length,1,path)
  const title=html.match(/<title>(.+?)<\/title>/)[1];assert(!seen.has(title),title);seen.add(title)
  assert(html.includes('name="viewport"'));assert(html.includes('rel="canonical"'))
- for(const m of html.matchAll(/href="(\/[^"]*)"/g))assert(Object.hasOwn(getRoutes(),m[1]),path+' vers '+m[1])
+ for(const m of html.matchAll(/href="(\/[^"]*)"/g))assert(Object.hasOwn(getRoutes({server:true}),m[1]),path+' vers '+m[1])
  const ld=JSON.parse(html.match(/application\/ld\+json">([^<]+)<\/script>/)[1]);assert(!JSON.stringify(ld).includes('JobPosting'))
  for(const m of html.matchAll(/<script[^>]*>(.*?)<\/script>/gs))if(!m[1].startsWith('{'))new Function(m[1])
  }
@@ -54,7 +54,7 @@ try{
  assert.equal(contact.match(/<select /g)?.length,1)
  assert.deepEqual([...contact.matchAll(/<option>([^<]+)<\/option>/g)].map(m=>m[1]),['Consultant','Entreprise','Partenaire','Autre'])
  assert.deepEqual([...contact.matchAll(/name="(\w+)"/g)].map(m=>m[1]),['profile','first','last','email','phone','company','message'])
- assert(contact.includes('method="dialog"')&&contact.includes('Aucun message ne sera envoyé.'))
+ assert(contact.includes('method="dialog"')&&contact.includes('data-to="contact@digitalio.fr"')&&contact.includes('data-subject="[DIGITALIO MAROC]"'))
  for(const old of ['/contact/message','/entreprises/rendez-vous','/entreprises/partenariat']){
   assert(!publicPaths.includes(old))
   assert.equal((await req(old,null,'',301)).headers.get('location'),'/contact')
@@ -277,3 +277,43 @@ for(const f of ['llms.txt','llms-full.txt']){
 assert(readDist('llms-full.txt').length>readDist('llms.txt').length)
 new Function(readDist('assets/site.js'))
 console.log('SEO · '+listed.length+' URL canoniques uniques, balises, schémas, robots et références vérifiés')
+
+import {contactReady} from './contact-config.mjs'
+import handler,{mailFor,deliver} from './api/contact.js'
+import {retiredForms} from './catalog.mjs'
+const cfg={VERCEL_ENV:'production',SMTP_HOST:'smtp.example.invalid',SMTP_FROM:'contact@digitalio.fr',SMTP_PORT:'587',SMTP_USER:'example',SMTP_PASS:'example'}
+assert.equal(contactReady(cfg),false)
+assert.equal(contactReady({...cfg,CONTACT_APPROVED:'true'}),true)
+assert.equal(contactReady({...cfg,CONTACT_APPROVED:'true',VERCEL_ENV:'preview'}),false)
+if(!contactReady()){
+ let code=0
+ await handler({method:'POST'},{setHeader(){},status(s){code=s;return this},json(){}})
+ assert.equal(code,503)
+}
+const sampleContact={profile:'Entreprise',first:'Test',last:'Exemple',email:'test@example.invalid',company:'Exemple',phone:'+212 600000000',message:'Question fictive'}
+for(const fields of [{to:'other@example.invalid'},{email:'test@example.invalid\r\nBcc: other@example.invalid'},{profile:'x'},{message:' '},{message:'x'.repeat(2001)}])assert.equal(mailFor({...sampleContact,...fields}),null)
+for(const profile of ['Entreprise','Consultant','Partenaire','Autre']){
+ const mail=mailFor({...sampleContact,profile})
+ assert(mail.text.includes(profile))
+ assert.equal(mail.replyTo,sampleContact.email)
+ let delivered=false
+ await deliver(mail,cfg,{createTransport(options){assert(options.requireTLS);return {async sendMail(out){
+  assert.equal(out.subject,'[DIGITALIO MAROC]')
+  assert.equal(out.to,'contact@digitalio.fr')
+  delivered=true
+  return {accepted:[out.to]}
+ }}}})
+ assert(delivered)
+}
+for(const p of publishedPaths){
+ const source=readDist(p==='/404'?'404.html':p.slice(1)+(p==='/'?'':'/')+'index.html')
+ assert.equal(source.toLowerCase().includes(company.owner.toLowerCase()),p==='/mentions-legales',p)
+ assert(!/mode démo|· démo|formulaire de démonstration|version de démonstration|sont en démonstration|tester le formulaire|zones d’intervention prioritaires/i.test(source),p)
+ assert(source.includes('"areaServed":{"@type":"Country","name":"Maroc"}')||p==='/404')
+}
+for(const [old,to] of Object.entries(retiredForms)){
+ assert(!publishedPaths.includes(old))
+ assert(readDist(old.slice(1)+'/index.html').includes('url='+to))
+}
+for(const p of ['llms.txt','llms-full.txt','assets/site.js','sitemap.xml'])assert(!/chaachoua|mode démo|sont en démonstration|api\/demo/i.test(readDist(p)),p)
+console.log('OK · couverture nationale, mentions légales, envoi simulé isolé et verrouillage SMTP')

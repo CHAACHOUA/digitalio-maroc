@@ -31,9 +31,9 @@ export const faq=[
 ['Comment estimer le budget d’une mission ?','Pour une mission au temps passé, multipliez les jours prévus par le tarif journalier de chaque intervenant. Ajoutez les frais convenus et testez une variation du nombre de jours.'],
 ['Que devient ma fiche de mission ?','Vous pouvez la copier ou la télécharger sur votre appareil. Le site ne l’envoie pas à Digitalio.'],
 ['Comment préparer un premier échange ?','Précisez le problème que vous souhaitez résoudre, les outils en place, le calendrier et le résultat attendu. Gardez les documents confidentiels pour un échange sécurisé.'],
-['Où intervient Digitalio au Maroc ?','Casablanca et Marrakech sont les deux zones prioritaires. Le lieu et le mode de collaboration sont définis selon le projet.'],
+['Où intervient Digitalio au Maroc ?','Digitalio accompagne des entreprises dans tout le Maroc. Le lieu de travail, les jours sur site et les déplacements dépendent de la mission.'],
 ['Comment savoir si un poste est ouvert ?','Seules les offres validées et encore ouvertes figurent dans la rubrique Offres d’emploi. Si elle est vide, aucune offre active n’est publiée.'],
-['Puis-je déjà envoyer mon CV ?','La collecte de CV réels est fermée sur cette version. Vous pouvez découvrir le formulaire avec un profil fictif, sans créer de compte.']]
+['Comment proposer ma candidature ?','Consultez les offres ouvertes et suivez les indications de chaque annonce. Le formulaire de contact est réservé aux questions et ne reçoit pas de CV.']]
 export const categories=['Recrutement IT','Carrières informatiques','Marché de l’emploi au Maroc','Freelance et portage','Technologies','Data et IA','Transformation digitale','Conseils aux entreprises']
 export const drafts=[
 ['Comment recruter un développeur informatique au Maroc ?',0,'Commencez par décrire ce que la personne devra livrer dans les trois premiers mois. Maintenance d’une API, migration ou création d’un produit impliquent des attentes différentes.','Distinguez les compétences indispensables des outils qui peuvent s’apprendre. Une expérience de migration SQL peut compter davantage que la maîtrise préalable de votre framework.','Préparez un exercice court sur un exemple fictif. Utilisez la même grille pour tous les entretiens et expliquez les étapes de la décision.'],
@@ -49,11 +49,11 @@ export const ats=['Nouvelle candidature','À analyser','Présélection','Entreti
 export const crm=['Nouveau prospect','Contact à établir','Premier échange','Besoin identifié','Rendez-vous','Opportunité qualifiée','Proposition commerciale','Négociation','Gagné','Perdu','En veille']
 export const routes={
 '/plan-du-site':['Plan du site','Accès direct aux fiches métiers, aux domaines de conseil, aux outils de calcul, aux articles et aux informations de Digitalio au Maroc.'],
-'/':['Digitalio Maroc','Digitalio accompagne les entreprises à Casablanca et Marrakech pour définir les profils IT dont elles ont besoin et préparer les missions des consultants.','Profils et consultants IT au Maroc | Digitalio'],
+'/':['Digitalio Maroc','Digitalio accompagne les entreprises dans tout le Maroc pour définir les profils IT dont elles ont besoin et préparer les missions des consultants.','Profils et consultants IT au Maroc | Digitalio'],
 '/a-propos':['À propos de Digitalio','Basée à Marrakech, Digitalio accompagne les entreprises marocaines dans le choix des compétences IT qui complètent leurs équipes.'],
 '/expertises':['Profils IT au Maroc','Comparez 15 métiers informatiques, les compétences techniques et les questions à poser en entretien. Recherchez un profil par outil ou par langage.','Profils IT au Maroc | Développement, cloud, data et ERP · Digitalio'],
 '/notre-methode':['Notre méthode','Du premier échange à la fin de mission, voici comment préciser le rôle d’un consultant et préparer son arrivée dans votre équipe.'],
-'/entreprises':['Renforcer votre équipe IT','Précisez le niveau, la durée et les conditions de travail pour une mission à Casablanca, à Marrakech ou à distance. Téléchargez votre fiche de besoin.','Profils IT pour les entreprises au Maroc | Digitalio'],
+'/entreprises':['Renforcer votre équipe IT','Précisez le niveau, la durée et les conditions de travail pour une mission sur site, en hybride ou à distance, partout au Maroc. Téléchargez votre fiche de besoin.','Profils IT pour les entreprises au Maroc | Digitalio'],
 '/candidats':['Espace candidats','Choisissez un exemple de projet pour votre CV, préparez vos réponses en entretien et consultez les offres IT ouvertes chez Digitalio au Maroc.','Opportunités et carrières IT au Maroc | Digitalio'],
 '/offres-emploi':['Offres d’emploi IT','Recherchez une opportunité informatique au Maroc selon votre métier, votre expérience et votre mode de travail.','Offres d’emploi informatique au Maroc | Digitalio'],
 '/blog':["Le blog de Digitalio","Des guides pour choisir un prestataire informatique au Maroc, préparer son CV et vérifier les chiffres d’un tableau de bord Power BI.","Blog IT Maroc | Conseil informatique, carrières et data"],
@@ -62,10 +62,10 @@ export const routes={
 '/contact':['Contactez-nous','Une mission à préparer, un profil à rechercher ou un partenariat à proposer ?','Contact | Digitalio Maroc'],
 '/candidature-confirmation':['Suivi de candidature','Une confirmation est affichée uniquement après enregistrement de votre dossier.'],
 '/mentions-legales':["Mentions légales","Informations sur Digitalio, société à responsabilité limitée établie à Marrakech, et sur l’hébergement du site par Vercel."],
-'/confidentialite':["Politique de confidentialité","Les formulaires de démonstration utilisent des données fictives. Ils ne transmettent ni CV, ni coordonnées, ni demandes commerciales sur la version publique hébergée par Vercel."],
+'/confidentialite':['Politique de confidentialité','Comment Digitalio traite vos demandes de contact et comment exercer vos droits sur vos données personnelles.'],
 '/cookies':["Politique de cookies","Les pages publiques de Digitalio n’utilisent ni outil publicitaire ni mesure d’audience. Aucun compte n’est nécessaire pour lire les guides."],
-'/cgu':['Conditions générales d’utilisation','Cette version permet d’explorer les services et de tester les parcours avec des données fictives. Elle ne permet pas de conclure de contrat ni de postuler réellement. Ne transmettez aucun document confidentiel.'],
-'/protection-candidats':['Protection des données des candidats','Le traitement envisagé vise à examiner les candidatures internes. L’accès aux dossiers sera réservé aux personnes habilitées. Une conservation en vivier fera l’objet d’un choix séparé et facultatif.'],
+'/cgu':['Conditions générales d’utilisation','Les fiches métiers et les guides sont fournis à titre informatif. Les résultats des simulateurs dépendent de vos hypothèses et ne constituent ni un devis ni un engagement de Digitalio. Ne transmettez aucun document confidentiel.'],
+'/protection-candidats':['Protection des données des candidats','Le site ne recueille actuellement aucun CV. Pour une question sur les offres, utilisez le formulaire de contact sans joindre de document ni recopier votre CV.'],
 '/404':['Page introuvable','Cette page n’existe pas ou n’est plus disponible.']}
 export const forms={
 '/deposer-cv':['Déposer mon CV','cv'],
@@ -75,3 +75,5 @@ export const forms={
 for(const [path,[title,type]] of Object.entries(forms))routes[path]=[title,type==='besoin'?'Créez une fiche de mission à télécharger en précisant le métier, la durée et les conditions de travail.':type==='cv'?'Préparez votre candidature auprès de Digitalio Maroc.':'Précisez votre demande pour permettre à l’équipe de préparer un premier échange.']
 
 export const contactAliases=["/contact/message","/entreprises/rendez-vous","/entreprises/partenariat"]
+
+export const retiredForms={'/candidature-confirmation':'/candidats','/deposer-cv':'/candidats','/candidature-spontanee':'/candidats','/entreprises/deposer-une-offre':'/entreprises'}

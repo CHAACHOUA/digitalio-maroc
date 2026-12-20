@@ -1,12 +1,12 @@
 # Digitalio Maroc
 
-> Digitalio SARL, société de services numériques basée à Marrakech, accompagne les entreprises dans la définition de profils et de missions IT à Marrakech et Casablanca.
+> Digitalio SARL, société de services numériques basée à Marrakech, accompagne les entreprises dans la définition de profils et de missions IT dans tout le Maroc.
 
-Les fiches décrivent des métiers types. Elles ne constituent ni un vivier de candidats disponibles ni des offres d’emploi. Les simulations en dirhams reposent sur les hypothèses saisies. Les formulaires publics sont en démonstration.
+Les fiches décrivent des métiers types. Elles ne constituent ni un vivier de candidats disponibles ni des offres d’emploi. Les simulations en dirhams reposent sur les hypothèses saisies. Contact professionnel : contact@digitalio.fr. Le site ne recueille aucun CV.
 
 ## Digitalio
 
-- [Digitalio Maroc](https://digitalio-maroc.vercel.app/): Digitalio accompagne les entreprises à Casablanca et Marrakech pour définir les profils IT dont elles ont besoin et préparer les missions des consultants.
+- [Digitalio Maroc](https://digitalio-maroc.vercel.app/): Digitalio accompagne les entreprises dans tout le Maroc pour définir les profils IT dont elles ont besoin et préparer les missions des consultants.
 - [À propos de Digitalio](https://digitalio-maroc.vercel.app/a-propos): Basée à Marrakech, Digitalio accompagne les entreprises marocaines dans le choix des compétences IT qui complètent leurs équipes.
 - [Contactez-nous](https://digitalio-maroc.vercel.app/contact): Une mission à préparer, un profil à rechercher ou un partenariat à proposer ?
 - [Notre méthode](https://digitalio-maroc.vercel.app/notre-methode): Du premier échange à la fin de mission, voici comment préciser le rôle d’un consultant et préparer son arrivée dans votre équipe.
@@ -14,7 +14,7 @@ Les fiches décrivent des métiers types. Elles ne constituent ni un vivier de c
 
 ## Entreprises et professionnels
 
-- [Renforcer votre équipe IT](https://digitalio-maroc.vercel.app/entreprises): Précisez le niveau, la durée et les conditions de travail pour une mission à Casablanca, à Marrakech ou à distance. Téléchargez votre fiche de besoin.
+- [Renforcer votre équipe IT](https://digitalio-maroc.vercel.app/entreprises): Précisez le niveau, la durée et les conditions de travail pour une mission sur site, en hybride ou à distance, partout au Maroc. Téléchargez votre fiche de besoin.
 - [Espace consultants IT](https://digitalio-maroc.vercel.app/consultants): Préparez une mission au Maroc, estimez votre tarif journalier et clarifiez les conditions de livraison avec votre interlocuteur.
 - [Espace candidats](https://digitalio-maroc.vercel.app/candidats): Choisissez un exemple de projet pour votre CV, préparez vos réponses en entretien et consultez les offres IT ouvertes chez Digitalio au Maroc.
 - [Profils IT au Maroc](https://digitalio-maroc.vercel.app/expertises): Comparez 15 métiers informatiques, les compétences techniques et les questions à poser en entretien. Recherchez un profil par outil ou par langage.

@@ -30,7 +30,7 @@ const titles={
  '/plan-du-site':'Plan du site Digitalio Maroc | Profils, outils et guides'
 }
 const descriptions={
- '/contact':'Adresse de Digitalio SARL à Marrakech, au Maroc, et formulaire de démonstration pour consultants, entreprises et partenaires. Aucun envoi réel.',
+ '/contact':'Contactez Digitalio pour un besoin en compétences IT, une question sur une mission ou un partenariat, partout au Maroc.',
  '/ressources/brief-projet':'Imprimez la fiche de besoin IT et renseignez le métier, les tâches, les compétences, le budget et la date de démarrage de la mission.',
  '/ressources/fiche-mission':'Une trame de mission IT pour convenir du périmètre, du rythme de travail et des conditions de facturation avec votre client au Maroc.',
  '/ressources/fiche-entretien':'Préparez votre entretien informatique avec une fiche à imprimer pour décrire une mission, votre rôle et vos choix techniques.',
@@ -54,7 +54,7 @@ export function metadata(a,data){
  const detail=role?role.mission+' '+role.skills.slice(0,3).join(', ')+'. Mission et entretien technique.':service&&a.desc.length<112?a.desc+' Consultez les fiches métiers.':a.desc
  const description=data.pages?.[p]?a.desc:descriptions[p]||detail
  const companyRef={'@id':org}
- const organization={'@type':'Organization','@id':org,name:'Digitalio',legalName:'Digitalio SARL',url:base+'/',address:{'@type':'PostalAddress',streetAddress:company.street,addressLocality:company.city,addressCountry:'MA'},areaServed:['Marrakech','Casablanca'].map(name=>({'@type':'City',name,containedInPlace:{'@type':'Country',name:'Maroc'}}))}
+ const organization={'@type':'Organization','@id':org,name:'Digitalio',legalName:'Digitalio SARL',url:base+'/',address:{'@type':'PostalAddress',streetAddress:company.street,addressLocality:company.city,addressCountry:'MA'},areaServed:{'@type':'Country',name:'Maroc'}}
  const website={'@type':'WebSite','@id':site,name:'Digitalio Maroc',url:base+'/',inLanguage:'fr-MA',publisher:companyRef}
  const web={'@type':({'/a-propos':'AboutPage','/contact':'ContactPage','/faq':'FAQPage','/expertises':'CollectionPage','/blog':'CollectionPage','/plan-du-site':'CollectionPage'})[p]||'WebPage','@id':url+'#page',name:title,url,description,inLanguage:'fr-MA',isPartOf:{'@id':site},publisher:companyRef}
  if(p==='/faq')web.mainEntity=[...(data.faq||faq),...toolQuestions].map(([q,answer])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:answer}}))
@@ -77,7 +77,7 @@ export function metadata(a,data){
 export function references(full=false){
  const pages=getRoutes()
  const line=p=>'- ['+pages[p][0]+']('+base+p+'): '+pages[p][1]
- const parts=['# Digitalio Maroc','> Digitalio SARL, société de services numériques basée à Marrakech, accompagne les entreprises dans la définition de profils et de missions IT à Marrakech et Casablanca.','Les fiches décrivent des métiers types. Elles ne constituent ni un vivier de candidats disponibles ni des offres d’emploi. Les simulations en dirhams reposent sur les hypothèses saisies. Les formulaires publics sont en démonstration.']
+ const parts=['# Digitalio Maroc','> Digitalio SARL, société de services numériques basée à Marrakech, accompagne les entreprises dans la définition de profils et de missions IT dans tout le Maroc.','Les fiches décrivent des métiers types. Elles ne constituent ni un vivier de candidats disponibles ni des offres d’emploi. Les simulations en dirhams reposent sur les hypothèses saisies. Contact professionnel : contact@digitalio.fr. Le site ne recueille aucun CV.']
  const group=(title,paths)=>parts.push('## '+title,paths.filter(p=>pages[p]&&indexable(p)).map(line).join('\n'))
  group('Digitalio',['/','/a-propos','/contact','/notre-methode','/faq'])
  group('Entreprises et professionnels',['/entreprises','/consultants','/candidats','/expertises','/secteurs','/services'])

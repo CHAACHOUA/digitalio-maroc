@@ -134,14 +134,14 @@
   refresh()
  }
  for(const root of all('[data-brief]')){
-  const [role,level,city,mode,duration,start,count]=root.querySelectorAll('select')
+  const [role,level,city,mode,duration,start,count]=root.querySelectorAll('select,[data-place]')
   const box=root.querySelector('.brief-text'),state=root.querySelector('.copy-state')
   let plain=''
   const update=()=>{
    const r=role.selectedOptions[0]
    if(city.value==='À distance')mode.value='Télétravail'
    mode.disabled=city.value==='À distance'
-   const rows=[['Profil',level.value+' · '+count.value+' poste'+(count.value==='1'?'':'s')],['Organisation',city.value==='À distance'?'Télétravail':city.value+' · '+mode.value],['Durée',duration.value],['Démarrage',start.value],['Compétences à préciser',r.dataset.tools]]
+   const rows=[['Profil',level.value+' · '+count.value+' poste'+(count.value==='1'?'':'s')],['Organisation',city.value==='À distance'?'Télétravail':(city.value.trim()||'Maroc, ville à préciser')+' · '+mode.value],['Durée',duration.value],['Démarrage',start.value],['Compétences à préciser',r.dataset.tools]]
    const node=(tag,t)=>{const a=document.createElement(tag);a.textContent=t;return a}
    const details=document.createElement('dl')
    for(const [k,v] of rows)details.append(node('dt',k),node('dd',v))
@@ -149,7 +149,7 @@
    plain=['Fiche de mission · '+r.textContent,r.dataset.what,...rows.map(([k,v])=>k+' — '+v)].join('\n\n')
    state.textContent=''
   }
-  root.onchange=update;update()
+  root.oninput=root.onchange=update;update()
   root.querySelector('.copy-brief').onclick=async()=>{try{await navigator.clipboard.writeText(plain);state.textContent='Fiche copiée.'}catch{const sel=getSelection(),range=document.createRange();range.selectNodeContents(box);sel.removeAllRanges();sel.addRange(range);state.textContent='Texte sélectionné. Utilisez la commande Copier.'}}
   root.querySelector('[data-download]').onclick=()=>{
    const a=document.createElement('a'),url=URL.createObjectURL(new Blob(['\ufeff'+plain],{type:'text/plain;charset=utf-8'}))
@@ -187,48 +187,44 @@
     field.after(message)
     field.oninvalid=()=>showError(field)
   }
-  contact.oninput=e=>{status.textContent='';verify(e.target)}
-  contact.onchange=e=>{status.textContent='';verify(e.target)}
-  contact.onsubmit=e=>{
+  const backup=$('#mail-backup'),submit=contact.querySelector('button')
+  contact.oninput=contact.onchange=e=>{
+   if(!e.target.name)return
+   status.textContent='';backup.hidden=true;backup.querySelector('textarea').value='';verify(e.target)
+  }
+  contact.onsubmit=async e=>{
    e.preventDefault()
    for(const field of fields)if(field.name)verify(field)
    if(!contact.reportValidity())return
-   status.textContent='Formulaire valide. Ce test n’a envoyé ni enregistré votre message.'
-   status.focus()
+   if(submit.disabled||contact.querySelector('[data-trap]').value)return
+   const values=Object.fromEntries(new FormData(contact))
+   const body=['Profil — '+values.profile,'Prénom — '+values.first.trim(),'Nom — '+values.last.trim(),'E-mail — '+values.email.trim(),'Téléphone — '+(values.phone.trim()||'Non renseigné'),'Entreprise — '+(values.company.trim()||'Non renseignée'),'',values.message.trim()].join('\r\n')
+   const fallback=()=>{backup.querySelector('textarea').value=body;backup.hidden=false}
+   if(contact.dataset.delivery!=='server'||routes){
+    fallback()
+    const uri='mailto:'+contact.dataset.to+'?subject='+encodeURIComponent(contact.dataset.subject)+'&body='+encodeURIComponent(body)
+    if(uri.length>1900){
+     status.textContent='Ce message est long. Copiez le texte dans votre messagerie pour l’envoyer en entier.'
+    }else{
+     status.textContent='Confirmez l’envoi dans votre messagerie.'
+     window.location.href=uri
+    }
+    status.focus()
+    return
+   }
+   submit.disabled=true;status.textContent='Envoi en cours…'
+   try{
+    const response=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json','X-Digitalio':'contact'},body:JSON.stringify(values),signal:AbortSignal.timeout(26000)})
+    if(response.ok&&(await response.json()).ok===true){
+     contact.reset();backup.hidden=true;status.textContent='Merci. Notre serveur de messagerie a accepté votre message.'
+    }else{
+     fallback()
+     status.textContent=response.status===429?'Envois trop rapprochés. Patientez avant de réessayer.':'Envoi non confirmé. Vous pouvez nous écrire directement.'
+    }
+   }catch{fallback();status.textContent='Envoi non confirmé. Vérifiez votre connexion ou utilisez votre messagerie.'}
+   finally{submit.disabled=false;status.focus()}
   }
   contact.querySelector('button').disabled=false
- }
- let ex=$('#example')
- async function approvedSample(){
- const f=$('#fixture')?.files?.[0]
- if(!f)return undefined
- const ext=f.name.split('.').pop().toLowerCase()
- const sample=all('[data-example]').find(a=>a.dataset.example===ext)
- if(!sample||f.size>12000)throw Error('Sélectionnez le PDF ou le DOCX fictif proposé sur cette page.')
- const content=btoa(String.fromCharCode(...new Uint8Array(await f.arrayBuffer())))
- if(content!==sample.getAttribute('href').split(',')[1])throw Error('Ce document est différent des exemples. Aucun envoi effectué.')
- return {ext,content}
- }
- if($('#fixture'))$('#fixture').onchange=async()=>{
- const status=$('#fileStatus')
- try{const item=await approvedSample();status.textContent='Exemple '+(item?.ext||'pdf').toUpperCase()+' prêt pour le test.'}
- catch(err){status.textContent=err.message}
- }
- if(ex)ex.onsubmit=async e=>{
- e.preventDefault()
- const out=ex.querySelector('[role=status]'),button=ex.querySelector('button')
- button.disabled=true
- try{
- const file=await approvedSample()
- if(!window.live){out.textContent='Formulaire de test vérifié. Ce formulaire de démonstration ne transmet et ne sauvegarde aucune donnée.';button.disabled=false;out.focus();return}
- const r=await fetch('/api/demo',{method:'POST',headers:{'Content-Type':'application/json','X-Digitalio':'1'},body:JSON.stringify({type:ex.dataset.kind,job:new URLSearchParams(location.search).get('offre'),ack:ex.elements.ack.checked,pool:!!ex.elements.pool?.checked,file,key:ex.dataset.key||=crypto.randomUUID()})})
- const v=await r.json()
- if(!r.ok)throw Error(v.error)
- if(ex.dataset.kind==='cv'){location.assign('/candidature-confirmation');return}
- out.textContent='Test enregistré dans la base de démonstration. Référence '+v.ref+'. Aucun e-mail n’a été envoyé.';button.textContent='Test enregistré'
- for(const field of ex.elements)field.disabled=true
- }catch(err){out.textContent=err.message||'Connexion impossible. Réessayez.';button.disabled=false}
- out.focus()
  }
  const f=$('#filters')
  if(f){

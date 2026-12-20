@@ -1,4 +1,4 @@
-import {contactAliases} from './catalog.mjs'
+import {contactAliases,retiredForms} from './catalog.mjs'
 import {compute,attachCalculators} from './simulateurs.mjs'
 import {guides,captions} from './editorial.mjs'
 import {render,esc,getRoutes,base,jobCard} from './view.mjs'
@@ -9,6 +9,7 @@ export const dir=fileURLToPath(new URL('.',import.meta.url))
 const load=f=>read(path.join(dir,f),'utf8')
 export const fonts=['Montserrat','Inter'].map(f=>{let file=path.join(dir,'media',f+'.woff2');return existsSync(file)?"@font-face{font-family:'"+f+"';font-style:normal;font-weight:100 900;font-display:swap;src:url(data:font/woff2;base64,"+read(file).toString('base64')+") format('woff2') }":''}).join('')
 const style=fonts+load('style.css'),client=load('client.js').replace('/*CALCULATORS*/',()=>`(${attachCalculators.toString()})(${compute.toString()});`)
+const publicClient=client.slice(0,client.indexOf(" let ex=$('#example')"))+client.slice(client.indexOf(" const f=$('#filters')"))
 export const safeJson=x=>JSON.stringify(x).replaceAll('<','\\u003c')
 import {metadata,indexable,robots,sitemap,references} from './referencement.mjs'
 export {robots,sitemap,references}
@@ -24,19 +25,19 @@ export function page(p,data={},snapshot=null,nonce=''){
  <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${esc(url)}"><meta property="og:image" content="${base}/marrakech.webp"><meta property="og:image:alt" content="${esc(captions.marrakech)}"><meta property="og:locale" content="fr_MA"><meta property="og:site_name" content="Digitalio Maroc"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(description)}"><meta name="twitter:image" content="${base}/marrakech.webp">${publicURL?'<link rel="describedby" type="text/plain" href="'+base+'/llms.txt">':''}<meta property="og:type" content="${p.startsWith('/blog/')?'article':'website'}">
  <meta name="theme-color" content="#102b46"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 26'%3E%3Cpath stroke='%232478cf' stroke-width='5' d='M3 26V15M11 26V10M18 26V5M25 26V0'/%3E%3C/svg%3E">
  <script${n} type="application/ld+json">${safeJson({'@context':'https://schema.org','@graph':graph})}</script>
- ${external?'<link rel="stylesheet" href="/assets/site.css?v='+version(style)+'">':'<style>'+style+'</style>'}</head><body><div id="app">${snapshot?snapshot['/'].html.replaceAll('href="/','href="#/'):a.html}</div><script${n}>window.live=${!!data.server};window.offers=${safeJson(offers)};window.snapshot=${safeJson(snapshot)};</script>${external?'<script defer src="/assets/site.js?v='+version(client)+'"></script>':'<script'+n+'>'+client+'</script>'}</body></html>`
+ ${external?'<link rel="stylesheet" href="/assets/site.css?v='+version(style)+'">':'<style>'+style+'</style>'}</head><body><div id="app">${snapshot?snapshot['/'].html.replaceAll('href="/','href="#/'):a.html}</div><script${n}>window.live=${!!data.server};window.offers=${safeJson(offers)};window.snapshot=${safeJson(snapshot)};</script>${external?'<script defer src="/assets/site.js?v='+version(publicClient)+'"></script>':'<script'+n+'>'+client+'</script>'}</body></html>`
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===path.join(dir,'build.mjs')){
  process.chdir(dir)
  mkdirSync('dist/assets',{recursive:true})
  write('dist/assets/site.css',style)
- write('dist/assets/site.js',client)
+ write('dist/assets/site.js',publicClient)
  write('dist/llms.txt',references())
  write('dist/llms-full.txt',references(true))
  const snap={}
- for(const legacy of contactAliases){
+ for(const [legacy,destination] of Object.entries({...retiredForms,...Object.fromEntries(contactAliases.map(p=>[p,'/contact']))})){
   mkdirSync('dist'+legacy,{recursive:true})
-  write('dist'+legacy+'/index.html',`<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=/contact"><link rel="canonical" href="${base}/contact"><title>Contact Digitalio</title></head><body><a href="/contact">Contacter Digitalio</a></body></html>`)
+  write('dist'+legacy+'/index.html',`<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=${destination}"><link rel="canonical" href="${base}${destination}"><title>Digitalio Maroc</title></head><body><a href="${destination}">Continuer sur Digitalio</a></body></html>`)
  }
  for(const name of Object.keys(captions))write('dist/'+name+'.webp',read('media/'+name+'.webp'))
  for(const p of Object.keys(getRoutes())){

@@ -1,1 +1,17 @@
-{"name":"digitalio-maroc","private":true,"type":"module","engines":{"node":">=24.11.0"},"scripts":{"start":"node start.mjs","serve":"node server.mjs","build":"node build.mjs","test":"node test.mjs"}}
+{
+  "name": "digitalio-maroc",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.11.0"
+  },
+  "scripts": {
+    "start": "node start.mjs",
+    "serve": "node server.mjs",
+    "build": "node build.mjs",
+    "test": "node test.mjs"
+  },
+  "dependencies": {
+    "nodemailer": "10.6.8"
+  }
+}
