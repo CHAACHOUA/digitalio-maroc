@@ -5,12 +5,12 @@ Il ne partage pas les dossiers du site Digitalio Talents hébergé dans ChatGPT.
 
 ## Déploiement et configuration
 
-- Appliquer les migrations 002 à 006 dans l'ordre sur une nouvelle base (001 concerne la démo SQLite). Exécuter les scripts `*_test.sql` dans une transaction qui se termine par ROLLBACK.
+- Appliquer les migrations 002 à 007 dans l'ordre sur une nouvelle base (001 concerne la démo SQLite). Exécuter les scripts `*_test.sql` dans une transaction qui se termine par ROLLBACK.
 - Configurer `SUPABASE_URL` et `SUPABASE_PUBLISHABLE_KEY` côté Vercel.
 - Dans Supabase Auth > URL Configuration, définir Site URL sur https://www.e-digitalio.com et autoriser https://www.e-digitalio.com/connexion. Ne pas utiliser de wildcard en production.
 - Dans Supabase Auth > Emails > SMTP, configurer un expéditeur Google Workspace autorisé. Ne pas recopier le secret dans le dépôt. Conserver la vérification des adresses et la MFA du personnel.
 - Le premier administrateur est autorisé via la table `digitalio.portal_invites`. Il doit ouvrir son lien de connexion et configurer son authentificateur. Les invitations suivantes sont créées dans son espace.
-- Ouvrir `real_collection`, `candidate_accounts`, `company_accounts` seulement après vérification réelle du parcours de messagerie, validation des données et des mentions. Conserver `cv_upload` fermé jusqu'à l'intégration et au test de l'analyse antivirus. Les services réglementés restent verrouillés en l'absence de validation dédiée.
+- Ouvrir `real_collection`, `candidate_accounts`, `company_accounts` seulement après vérification réelle du parcours de messagerie, validation des données et des mentions. Le Super Admin avec MFA peut ensuite ouvrir ou suspendre les nouvelles inscriptions dans « Ouverture des comptes » (`candidate_registration`, `company_registration`) sans bloquer les comptes existants. L'inscription enregistre la version de la notice et, pour les candidats et consultants, un choix distinct et modifiable de conservation pour les futures opportunités. Conserver `cv_upload` fermé jusqu'à l'intégration et au test de l'analyse antivirus. Les services réglementés restent verrouillés en l'absence de validation dédiée.
 
 ## Fonctions
 

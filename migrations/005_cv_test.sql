@@ -1,5 +1,5 @@
 begin;
-update digitalio.feature_flags set enabled=true where key in ('real_collection','candidate_accounts');
+update digitalio.feature_flags set enabled=true where key in ('real_collection','candidate_accounts','candidate_registration');
 insert into auth.users(id,email,email_confirmed_at) values ('11000000-0000-4000-8000-000000000011','portal-cv@example.invalid',now());
 insert into auth.sessions(id,user_id) values ('22000000-0000-4000-8000-000000000011','11000000-0000-4000-8000-000000000011');
 set local role authenticated;

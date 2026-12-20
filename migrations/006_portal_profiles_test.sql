@@ -1,6 +1,6 @@
 -- Transactional synthetic authorization tests; no retained users, CVs or messages.
 begin;
-update digitalio.feature_flags set enabled=true where key in ('real_collection','candidate_accounts','company_accounts');
+update digitalio.feature_flags set enabled=true where key in ('real_collection','candidate_accounts','company_accounts','candidate_registration','company_registration');
 insert into auth.users(id,email,email_confirmed_at) values
  ('11000000-0000-4000-8000-000000000001','portal-candidate@example.invalid',now()),
  ('11000000-0000-4000-8000-000000000002','portal-company@example.invalid',now()),
