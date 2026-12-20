@@ -192,6 +192,12 @@ const workSample=key=>{
 }
 const expertiseIndex=active=>section(head('Les équipes IT','Par domaine d’intervention')+'<div class="expert-index">'+map(active,([key,name])=>link('/services/'+key,name+' <span aria-hidden="true">→</span>'))+'</div>'+link('/secteurs','Les métiers par secteur d’activité','link formats-link'),'soft')
 const specialties={'conseil-it':['chef-projet','product-owner','architecte-si'],'transformation-digitale':['erp','product-owner','chef-projet'],'data-ia':['data-engineer','analyste-bi','ia'],developpement:['full-stack','back-end','front-end','qa'],'cloud-cybersecurite':['cloud-devops','cybersecurite','systemes-reseaux'],'assistance-technique':['support','systemes-reseaux','qa']}
+const collaborationModes=()=>section(head('Modes de collaboration','Choisir le cadre de votre mission','La durée, l’autonomie et les responsabilités de chacun permettent de définir le cadre adapté à votre situation.')+cards([
+ ['Consultant indépendant','Vous exercez à votre compte et convenez avec votre client du périmètre, du tarif et des modalités de votre intervention.','compass'],
+ ['CDI et CDD','Un contrat de travail peut répondre à un besoin durable ou limité dans le temps. Les conditions dépendent du poste et de l’employeur.','file'],
+ ['Mission de conseil','Un professionnel intervient auprès d’une équipe sur un besoin défini. Le périmètre, la durée et les responsabilités sont précisés dans le contrat applicable.','users'],
+ ['Portage salarial','Ce mode de collaboration peut associer une mission de conseil à un cadre salarié. Ses conditions et sa disponibilité auprès de Digitalio restent soumises à validation juridique.','layers']
+ ])+link('/contact','Échanger sur mon besoin →','link formats-link'),'soft')
 export function getRoutes(data={}){
  const r={...routes,...portals}
  if(!data.server)for(const p of Object.keys(retiredForms))delete r[p]
@@ -230,7 +236,7 @@ export function render(path,data={}){
  <p>${data.pages?.['/']?esc(desc):'Digitalio accompagne les entreprises marocaines dans leurs enjeux de compétences, d’expertise technologique et de transformation digitale.'}</p>
  <div class="actions">${btn('/entreprises','Je suis une entreprise','case')}${btn('/candidats','Je suis un candidat','users',true)}</div>
  <div class="mini-links">${link('/simulateurs/revenu-mission','Simuler mon revenu')}${link('/offres-emploi','Offres d’emploi')}</div>
- </div><div class="photo"><img src="${esc(data.hero||'/equipe.webp')}" width="1536" height="1024" fetchpriority="high" alt="Illustration de professionnels échangeant autour d’un projet informatique"></div>`,'opening')+explore()+quickTools()+expertiseIndex(active)+reading(posts)+(jobs.length?jobBlock:'')+locations
+ </div><div class="photo"><img src="${esc(data.hero||'/equipe.webp')}" width="1536" height="1024" fetchpriority="high" alt="Illustration de professionnels échangeant autour d’un projet informatique"></div>`,'opening')+explore()+collaborationModes()+quickTools()+expertiseIndex(active)+reading(posts)+(jobs.length?jobBlock:'')+locations
  schema=[{'@type':'Organization',name:'Digitalio',legalName:'Digitalio SARL',url:base,areaServed:'MA',address:{'@type':'PostalAddress',streetAddress:company.street,addressLocality:company.city,addressCountry:'MA'}},{'@type':'WebSite',url:base,name:'Digitalio Maroc',inLanguage:'fr-MA'}]
  }else if(path==='/simulateurs')body+=section('<h2 class="visually-hidden">Choisir un calcul</h2>'+toolsGrid())+section(head('Mode d’emploi','Comparer deux hypothèses')+list(['Choisissez un outil et remplacez les valeurs d’exemple.','Cliquez sur « Comparer un scénario » pour conserver la première estimation.','Ajustez une hypothèse et imprimez le résultat avec sa référence.'])+questions(toolQuestions),'soft','narrow')
  else if(path.startsWith('/simulateurs/'))body+=toolBody(tools.find(t=>t[0]===current))
