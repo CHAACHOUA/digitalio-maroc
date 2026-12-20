@@ -66,6 +66,26 @@
       "source": "/entreprises/deposer-une-offre",
       "destination": "/entreprises",
       "permanent": false
+    },
+    {
+      "source": "/ressources/fiche-mission",
+      "destination": "/consultants",
+      "permanent": true
+    },
+    {
+      "source": "/ressources/fiche-entretien",
+      "destination": "/candidats",
+      "permanent": true
+    },
+    {
+      "source": "/ressources/brief-projet",
+      "destination": "/entreprises",
+      "permanent": true
+    },
+    {
+      "source": "/entreprises/deposer-un-besoin",
+      "destination": "/contact",
+      "permanent": true
     }
   ],
   "cleanUrls": true,

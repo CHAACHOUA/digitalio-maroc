@@ -76,4 +76,4 @@ for(const [path,[title,type]] of Object.entries(forms))routes[path]=[title,type=
 
 export const contactAliases=["/contact/message","/entreprises/rendez-vous","/entreprises/partenariat"]
 
-export const retiredForms={'/candidature-confirmation':'/candidats','/deposer-cv':'/candidats','/candidature-spontanee':'/candidats','/entreprises/deposer-une-offre':'/entreprises'}
+export const retiredForms={"/ressources/fiche-mission":"/consultants","/ressources/fiche-entretien":"/candidats","/ressources/brief-projet":"/entreprises","/entreprises/deposer-un-besoin":"/contact",'/candidature-confirmation':'/candidats','/deposer-cv':'/candidats','/candidature-spontanee':'/candidats','/entreprises/deposer-une-offre':'/entreprises'}

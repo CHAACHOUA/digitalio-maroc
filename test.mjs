@@ -33,9 +33,6 @@ try{
   const links=new Set([...menu.matchAll(/href="([^"]+)"/g)].map(m=>m[1]))
   assert.deepEqual(links,new Set(server?Object.keys(getRoutes({server:true})).filter(p=>p!=='/404'):publicPaths),path)
   assert(!menu.includes('<details'))
-  if(path.startsWith('/profils/')){
-    assert(html.includes('data-brief')&&html.includes('selected value="'+path.split('/').pop()+'"'),path)
-  }
  }
  for(const p of publicPaths)auditMenu(read(new URL('./dist'+p+'/index.html',import.meta.url),'utf8'),p)
  console.log('Navigation directe vérifiée sur '+publicPaths.length+' pages, versions statique et serveur')
@@ -234,7 +231,7 @@ assert.equal(value('tjm',[16000,20,0,2000,10]),'1000DH/jour')
 assert.equal(value('budget-projet',[2400,40,8000,10]),'114400DH')
 assert.equal(value('rentabilite',[60000,80,150,2000]),'6mois')
 assert.equal(value('rentabilite',[60000,0,150,2000]),'Nonatteint')
-for(const p of Object.keys(portals)){
+for(const p of Object.keys(portals).filter(p=>Object.hasOwn(getRoutes(),p))){
  const rendered=staticPage(p)
  assert(mapXML.includes(p),p)
  assert(rendered.includes('window.live=false'))

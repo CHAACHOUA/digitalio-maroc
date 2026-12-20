@@ -37,9 +37,7 @@ Les fiches décrivent des métiers types. Elles ne constituent ni un vivier de c
 
 ## Fiches de travail
 
-- [Fiche de préparation de mission IT](https://www.e-digitalio.com/ressources/fiche-mission): Une trame à imprimer pour cadrer une mission entre un consultant et une entreprise avant le démarrage.
-- [Fiche de besoin IT](https://www.e-digitalio.com/ressources/brief-projet): Préparez le rôle, les compétences et les conditions de la mission avec le responsable de l’équipe.
-- [Préparer un entretien technique](https://www.e-digitalio.com/ressources/fiche-entretien): Préparez une présentation courte de votre expérience et gardez une trace des points à vérifier pendant l’entretien.
+
 
 ## Métiers IT
 
