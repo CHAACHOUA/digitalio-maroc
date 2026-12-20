@@ -44,9 +44,9 @@ export function indexable(path,data={}){
  if(path==='/404'||forms[path]||['/candidature-confirmation','/cgu','/confidentialite','/cookies','/protection-candidats','/mentions-legales'].includes(path))return false
  if(path==='/offres-emploi'||path.startsWith('/offres-emploi/'))return !!data.production&&!!data.jobs?.some(j=>j.verified&&!j.demo&&(path==='/offres-emploi'||path==='/offres-emploi/'+j.slug)&&j.expires>=new Date().toISOString().slice(0,10))
  if(path.startsWith('/blog/')&&!guides.some(g=>'/blog/'+g.slug===path))return !!data.production
- return !/^\/(admin|api|private|uploads)(\/|$)/.test(path)
+ return !/^\/(admin|api|private|uploads|connexion|espace-candidat|espace-consultant|espace-entreprise)(\/|$)/.test(path)
 }
-export const robots=['User-agent: *','Allow: /','Disallow: /admin','Disallow: /api/','Disallow: /private/','Disallow: /uploads/','','Sitemap: '+base+'/sitemap.xml',''].join('\n')
+export const robots=['User-agent: *','Allow: /','Disallow: /admin','Disallow: /connexion','Disallow: /espace-candidat','Disallow: /espace-consultant','Disallow: /espace-entreprise','Disallow: /api/','Disallow: /private/','Disallow: /uploads/','','Sitemap: '+base+'/sitemap.xml',''].join('\n')
 export const sitemap=(data={})=>'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+Object.keys(getRoutes(data)).filter(p=>indexable(p,data)).map(p=>'  <url><loc>'+esc(base+p)+'</loc></url>').join('\n')+'\n</urlset>\n'
 export function metadata(a,data){
  const p=a.path,url=base+p,role=roles.find(r=>'/profils/'+r.slug===p),service=services.find(r=>'/services/'+r[0]===p)
@@ -96,3 +96,4 @@ export function references(full=false){
  }
  return parts.join('\n\n')+'\n'
 }
+

@@ -1,3 +1,4 @@
+import {portalPage} from './portal-page.mjs'
 import {contactAliases,retiredForms} from './catalog.mjs'
 import {compute,attachCalculators} from './simulateurs.mjs'
 import {guides,captions} from './editorial.mjs'
@@ -33,6 +34,11 @@ if(process.argv[1]&&path.resolve(process.argv[1])===path.join(dir,'build.mjs')){
  write('dist/favicon.svg','<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#ffffff"/><rect x="3" y="19" width="5" height="10" rx="1" fill="#bae6fd"/><rect x="10" y="14" width="5" height="15" rx="1" fill="#38bdf8"/><rect x="17" y="9" width="5" height="20" rx="1" fill="#0ea5e9"/><rect x="24" y="4" width="5" height="25" rx="1" fill="#0369a1"/></svg>')
  write('dist/assets/site.css',style)
  write('dist/assets/site.js',publicClient)
+ write('dist/assets/portal.js',load('portal-client.js'))
+ write('dist/assets/portal.css',load('portal.css'))
+ mkdirSync('dist/connexion',{recursive:true})
+ write('dist/connexion/index.html',portalPage())
+ write('dist/equipe.webp',read('media/equipe.webp'))
  write('dist/llms.txt',references())
  write('dist/llms-full.txt',references(true))
  const snap={}
@@ -54,3 +60,4 @@ if(process.argv[1]&&path.resolve(process.argv[1])===path.join(dir,'build.mjs')){
  write('../outputs/Accueil.html',page('/',{},snap).replace('window.snapshot=', 'window.illustrations='+safeJson(assets)+';window.snapshot='))
  console.log(Object.keys(snap).length+' pages dont la 404')
 }
+

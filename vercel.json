@@ -29,6 +29,23 @@
           "value": "public, max-age=3600, must-revalidate"
         }
       ]
+    },
+    {
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store, private"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        }
+      ],
+      "source": "/(connexion|admin|espace-candidat|espace-consultant|espace-entreprise)(.*)"
     }
   ],
   "redirects": [
@@ -89,5 +106,27 @@
     }
   ],
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/admin",
+      "destination": "/api/portal-page?space=admin"
+    },
+    {
+      "source": "/admin/login",
+      "destination": "/connexion"
+    },
+    {
+      "source": "/espace-candidat",
+      "destination": "/api/portal-page?space=candidate"
+    },
+    {
+      "source": "/espace-consultant",
+      "destination": "/api/portal-page?space=consultant"
+    },
+    {
+      "source": "/espace-entreprise",
+      "destination": "/api/portal-page?space=company"
+    }
+  ]
 }
