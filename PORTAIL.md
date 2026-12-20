@@ -5,7 +5,7 @@ Il ne partage pas les dossiers du site Digitalio Talents hébergé dans ChatGPT.
 
 ## Déploiement et configuration
 
-- Appliquer les migrations 002 à 008 dans l'ordre sur une nouvelle base (001 concerne la démo SQLite). Exécuter les scripts `*_test.sql` dans une transaction qui se termine par ROLLBACK.
+- Appliquer les migrations 002 à 010 dans l'ordre sur une nouvelle base (001 concerne la démo SQLite). Exécuter les scripts `*_test.sql` dans une transaction qui se termine par ROLLBACK.
 - Configurer `SUPABASE_URL` et `SUPABASE_PUBLISHABLE_KEY` côté Vercel.
 - Dans Supabase Auth > URL Configuration, définir Site URL sur https://www.e-digitalio.com et autoriser https://www.e-digitalio.com/connexion. Ne pas utiliser de wildcard en production.
 - Dans Supabase Auth > Emails > SMTP, configurer un expéditeur Google Workspace autorisé. Ne pas recopier le secret dans le dépôt. Conserver la vérification des adresses et la MFA du personnel.
@@ -25,3 +25,9 @@ Les comptes clients ne constituent pas une publication d'offres, un recrutement 
 Les candidats et consultants partagent un espace unique. L'inscription utilise Supabase Auth par adresse e-mail et mot de passe (minimum 12 caractères, maximum 72 octets), avec confirmation PKCE dans le navigateur d'origine. Le mot de passe ne transite pas par la base de données Digitalio. Les liens de récupération utilisent une session dédiée et le mot de passe n'est jamais stocké dans le navigateur. Les comptes staff peuvent toujours utiliser leur lien de connexion et leur MFA via /admin.
 
 Les entreprises sont en attente par défaut. Le Super Admin avec MFA peut valider, suspendre ou remettre en attente depuis l'onglet Entreprises. Le statut est enregistré et audité en base. Les besoins privés peuvent être transmis avant validation ; la CVthèque et la publication d'offres ne sont pas ouvertes aux entreprises à ce stade. Toute future ouverture devra vérifier l'identité, l'appartenance à l'entreprise, son statut et les droits des candidats.
+
+## Jobboard et ATS
+
+Les migrations 009 et 010 ajoutent les champs des offres, les candidatures, les notes RH et les projections contrôlées. Les offres internes sont créées en brouillon et ne deviennent publiques qu'après confirmation explicite par RH/Super Admin avec MFA. Toute modification retire l'offre de la publication. Le jobboard, les offres récentes et le sitemap interrogent les offres réelles non expirées. Le candidat authentifié peut postuler sans CV, suivre les statuts et recevoir des notifications. Le tableau RH comprend des filtres, une vue Kanban (glisser-déposer ou sélection du statut), les notes et une CVthèque de métadonnées. Les résultats ATS récents sont limités à 200 par catégorie. Les fichiers restent privés et leur dépôt/consultation restent fermés jusqu'au raccordement d'une analyse antivirus effective.
+
+Les entreprises approuvées peuvent proposer des offres uniquement après ouverture juridique de la fonction recrutement; celles-ci exigent une validation RH avant publication. Aucun compte entreprise ne peut consulter la CVthèque. Le staffing et le portage nécessitent leurs propres drapeaux réglementaires.

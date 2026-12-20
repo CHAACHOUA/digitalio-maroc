@@ -42,7 +42,8 @@ const descriptions={
 }
 export function indexable(path,data={}){
  if(path==='/404'||forms[path]||['/candidature-confirmation','/cgu','/confidentialite','/cookies','/protection-candidats','/mentions-legales'].includes(path))return false
- if(path==='/offres-emploi'||path.startsWith('/offres-emploi/'))return !!data.production&&!!data.jobs?.some(j=>j.verified&&!j.demo&&(path==='/offres-emploi'||path==='/offres-emploi/'+j.slug)&&j.expires>=new Date().toISOString().slice(0,10))
+ if(path==='/offres-emploi')return !!data.production&&!data.jobsUnavailable
+ if(path.startsWith('/offres-emploi/'))return !!data.production&&!!data.jobs?.some(j=>j.verified&&!j.demo&&(path==='/offres-emploi'||path==='/offres-emploi/'+j.slug)&&j.expires>=new Date().toISOString().slice(0,10))
  if(path.startsWith('/blog/')&&!guides.some(g=>'/blog/'+g.slug===path))return !!data.production
  return !/^\/(admin|api|private|uploads|connexion|espace-candidat|espace-consultant|espace-entreprise)(\/|$)/.test(path)
 }

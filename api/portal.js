@@ -7,6 +7,7 @@ const project='https://vtnchsjrrwkbunketenm.supabase.co'
 const origins=new Set(['https://www.e-digitalio.com','https://e-digitalio.com','https://digitalio-maroc.vercel.app'])
 const sessionCookie='__Host-digitalio-session',pkceCookie='__Host-digitalio-pkce',recoveryCookie='__Host-digitalio-recovery'
 const operations=new Set(['access','register','candidate_home','candidate_save','candidate_preferences','company_home','company_save','company_request','admin_home','notifications','read_notification','candidate_status','request_status','invite_staff','revoke_invite','disable_user','registration_setting','company_review'])
+const jobOperations=new Set(['candidate_jobs','job_apply','company_jobs','company_propose','job_save','job_status','ats_home','application_status','candidate_notes','candidate_note'])
 const emailOk=e=>typeof e==='string'&&e.length<=254&&/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)
 export const passwordOk=p=>typeof p==='string'&&Array.from(p).length>=12&&Buffer.byteLength(p,'utf8')<=72
 const uuid=v=>typeof v==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v)
@@ -37,7 +38,7 @@ async function notify(op){
  if(!contactReady())return false
  try{
   const {default:mailer}=await import('nodemailer')
-  await deliver({text:op==='company_request'?'Une nouvelle demande entreprise est disponible dans votre espace Digitalio.':'Un nouveau compte Digitalio a été créé. Consultez votre espace sécurisé.\nhttps://www.e-digitalio.com/admin'},process.env,mailer)
+  await deliver({text:({company_request:'Une nouvelle demande entreprise est disponible dans votre espace Digitalio.',job_apply:'Une nouvelle candidature est disponible dans votre espace RH.',company_propose:'Une entreprise propose une offre à valider.'}[op]||'Un nouveau compte Digitalio a été créé.')+'\nhttps://www.e-digitalio.com/admin'},process.env,mailer)
   return true
  }catch{return false}
 }
@@ -130,9 +131,9 @@ export default async function handler(req,res){
    setSession(res,auth)
    return answer(200,{ok:true})
   }
-  if(!operations.has(action))throw new PortalError(400)
-  const data=await rpc(action,payload,key,token)
-  const mail=['register','company_request'].includes(action)?await notify(action):undefined
+  if(!operations.has(action)&&!jobOperations.has(action))throw new PortalError(400)
+  const data=jobOperations.has(action)?await remote('/rest/v1/rpc/digitalio_job_portal',key,token,{op:action,payload}):await rpc(action,payload,key,token)
+  const mail=['register','company_request'].includes(action)||['job_apply','company_propose'].includes(action)&&data?.created===true?await notify(action):undefined
   return answer(200,{ok:true,data,...(mail!==undefined?{email_notified:mail}:{})})
  }catch(err){
   const status=err instanceof PortalError?err.status:502

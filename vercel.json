@@ -71,12 +71,12 @@
     },
     {
       "source": "/deposer-cv",
-      "destination": "/candidats",
+      "destination": "/connexion?espace=candidat",
       "permanent": false
     },
     {
       "source": "/candidature-spontanee",
-      "destination": "/candidats",
+      "destination": "/connexion?espace=candidat&offre=spontanee",
       "permanent": false
     },
     {
@@ -108,6 +108,26 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "rewrites": [
+    {
+      "source": "/",
+      "destination": "/api/jobboard?route=home"
+    },
+    {
+      "source": "/candidats",
+      "destination": "/api/jobboard?route=candidates"
+    },
+    {
+      "source": "/offres-emploi",
+      "destination": "/api/jobboard?route=list"
+    },
+    {
+      "source": "/offres-emploi/:slug",
+      "destination": "/api/jobboard?route=detail&slug=:slug"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/api/jobboard?route=sitemap"
+    },
     {
       "source": "/admin",
       "destination": "/api/portal-page?space=admin"

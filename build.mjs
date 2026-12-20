@@ -58,6 +58,8 @@ if(process.argv[1]&&path.resolve(process.argv[1])===path.join(dir,'build.mjs')){
  mkdirSync('../outputs',{recursive:true})
  const assets=Object.fromEntries(Object.keys(captions).map(k=>[k,'data:image/webp;base64,'+read('media/'+k+'.webp').toString('base64')]))
  write('../outputs/Accueil.html',page('/',{},snap).replace('window.snapshot=', 'window.illustrations='+safeJson(assets)+';window.snapshot='))
+ // Dynamic public routes must not be shadowed by static output on Vercel.
+ if(process.env.VERCEL==='1')for(const f of ['dist/index.html','dist/candidats/index.html','dist/offres-emploi/index.html','dist/sitemap.xml'])if(existsSync(f))unlinkSync(f)
  console.log(Object.keys(snap).length+' pages dont la 404')
 }
 
