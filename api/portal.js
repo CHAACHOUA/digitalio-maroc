@@ -5,9 +5,10 @@ import {deliver} from './contact.js'
 
 const project='https://vtnchsjrrwkbunketenm.supabase.co'
 const origins=new Set(['https://www.e-digitalio.com','https://e-digitalio.com','https://digitalio-maroc.vercel.app'])
-const sessionCookie='__Host-digitalio-session',pkceCookie='__Host-digitalio-pkce'
-const operations=new Set(['access','register','candidate_home','candidate_save','candidate_preferences','company_home','company_save','company_request','admin_home','notifications','read_notification','candidate_status','request_status','invite_staff','revoke_invite','disable_user','registration_setting'])
+const sessionCookie='__Host-digitalio-session',pkceCookie='__Host-digitalio-pkce',recoveryCookie='__Host-digitalio-recovery'
+const operations=new Set(['access','register','candidate_home','candidate_save','candidate_preferences','company_home','company_save','company_request','admin_home','notifications','read_notification','candidate_status','request_status','invite_staff','revoke_invite','disable_user','registration_setting','company_review'])
 const emailOk=e=>typeof e==='string'&&e.length<=254&&/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)
+export const passwordOk=p=>typeof p==='string'&&Array.from(p).length>=12&&Buffer.byteLength(p,'utf8')<=72
 const uuid=v=>typeof v==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v)
 export function readCookie(raw,name){
  if(typeof raw!=='string')return ''
@@ -30,7 +31,7 @@ const rpc=(op,payload,key,token)=>remote('/rest/v1/rpc/digitalio_portal',key,tok
 function setSession(res,auth){
  if(typeof auth?.access_token!=='string'||!/^[-\w]+\.[-\w]+\.[-\w]+$/.test(auth.access_token)||auth.access_token.length>3600)throw new PortalError(502)
  const expiry=Math.min(3600, Number(auth.expires_in)||3600)
- res.setHeader('Set-Cookie',[cookie(sessionCookie,auth.access_token,expiry),cookie(pkceCookie,'',0)])
+ res.setHeader('Set-Cookie',[cookie(sessionCookie,auth.access_token,expiry),cookie(pkceCookie,'',0),cookie(recoveryCookie,'',0)])
 }
 async function notify(op){
  if(!contactReady())return false
@@ -55,19 +56,43 @@ export default async function handler(req,res){
    const data=await remote('/rest/v1/rpc/digitalio_registration_availability',key,null,{})
    return answer(200,{ok:true,data:{candidate:data?.candidate===true,company:data?.company===true}})
   }
-  if(action==='start'){
+  if(['start','signup','recover'].includes(action)){
    if(!emailOk(payload.email))throw new PortalError(400)
+   const kind=payload.kind==='company'?'company':payload.kind==='candidate'?'candidate':'staff'
+   if(action==='signup'){
+    if(kind==='staff'||!passwordOk(payload.password))throw new PortalError(400)
+    const available=await remote('/rest/v1/rpc/digitalio_registration_availability',key,null,{})
+    if(available?.[kind]!==true)throw new PortalError(403)
+   }
    const verifier=randomBytes(48).toString('base64url'),challenge=createHash('sha256').update(verifier).digest('base64url')
-   await remote('/auth/v1/otp?redirect_to='+encodeURIComponent(req.headers.origin+'/connexion'),key,null,{email:payload.email.trim().toLowerCase(),create_user:true,code_challenge:challenge,code_challenge_method:'s256'})
-   res.setHeader('Set-Cookie',cookie(pkceCookie,verifier,900))
+   const path=action==='signup'?'signup':action==='recover'?'recover':'otp'
+   const auth=await remote('/auth/v1/'+path+'?redirect_to='+encodeURIComponent(req.headers.origin+'/connexion'),key,null,{email:payload.email.trim().toLowerCase(),...(action==='signup'?{password:payload.password}:action==='start'?{create_user:true}:{}),code_challenge:challenge,code_challenge_method:'s256'})
+   // Email confirmation must remain enabled in Supabase; never create a session at signup.
+   if(action==='signup'&&auth?.access_token)throw new PortalError(502)
+   res.setHeader('Set-Cookie',[cookie(pkceCookie,verifier+'.'+action+'.'+kind,900),cookie(recoveryCookie,'',0)])
    return answer(200,{ok:true})
   }
   if(action==='exchange'){
-   const verifier=readCookie(req.headers.cookie,pkceCookie)
+   const [verifier,mode,kind]=readCookie(req.headers.cookie,pkceCookie).split('.')
    if(!/^[A-Za-z0-9_-]{64}$/.test(verifier)||!uuid(payload.code))throw new PortalError(400)
    const auth=await remote('/auth/v1/token?grant_type=pkce',key,null,{auth_code:payload.code,code_verifier:verifier})
    if(!await verifySession(auth?.access_token,key))throw new PortalError(401)
+   if(mode==='recover'){
+    if(typeof auth.access_token!=='string'||!/^[-\w]+\.[-\w]+\.[-\w]+$/.test(auth.access_token)||auth.access_token.length>3600)throw new PortalError(502)
+    res.setHeader('Set-Cookie',[cookie(recoveryCookie,auth.access_token,600),cookie(sessionCookie,'',0),cookie(pkceCookie,'',0)])
+    return answer(200,{ok:true,recovery:true,kind:['candidate','company','staff'].includes(kind)?kind:null})
+   }
    setSession(res,auth)
+   return answer(200,{ok:true,kind:['candidate','company','staff'].includes(kind)?kind:null})
+  }
+  if(action==='recovery_status'||action==='reset_password'){
+   const recovery=readCookie(req.headers.cookie,recoveryCookie)
+   if(!await verifySession(recovery,key))throw new PortalError(401)
+   if(action==='recovery_status')return answer(200,{ok:true})
+   if(!passwordOk(payload.password))throw new PortalError(400)
+   await remote('/auth/v1/user',key,recovery,{password:payload.password},'PUT')
+   try{await remote('/auth/v1/logout?scope=global',key,recovery,undefined)}catch{}
+   res.setHeader('Set-Cookie',[cookie(recoveryCookie,'',0),cookie(sessionCookie,'',0),cookie(pkceCookie,'',0)])
    return answer(200,{ok:true})
   }
   if(action==='password'){
@@ -79,7 +104,7 @@ export default async function handler(req,res){
   }
   if(action==='logout'){
    try{if(token)await remote('/auth/v1/logout?scope=local',key,token,undefined)}catch{}
-   res.setHeader('Set-Cookie',[cookie(sessionCookie,'',0),cookie(pkceCookie,'',0)])
+   res.setHeader('Set-Cookie',[cookie(sessionCookie,'',0),cookie(pkceCookie,'',0),cookie(recoveryCookie,'',0)])
    return answer(200,{ok:true})
   }
   const user=await verifySession(token,key)
@@ -111,6 +136,7 @@ export default async function handler(req,res){
   return answer(200,{ok:true,data,...(mail!==undefined?{email_notified:mail}:{})})
  }catch(err){
   const status=err instanceof PortalError?err.status:502
+  if(action==='password'&&[400,401,422].includes(status))return answer(401,{ok:false,error:'Adresse e-mail ou mot de passe incorrect. Vérifiez également que votre adresse e-mail a été confirmée.'})
   return answer(status,{ok:false,error:status===401?'Connexion expirée ou identifiants invalides.':status===403?'Accès non autorisé.':status===429?'Trop de tentatives. Réessayez plus tard.':[400,422].includes(status)?'Impossible de valider ces informations. Vérifiez-les puis réessayez.':'Service momentanément indisponible. Réessayez plus tard.'})
  }
 }

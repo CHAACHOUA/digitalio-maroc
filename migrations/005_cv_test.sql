@@ -1,6 +1,7 @@
 begin;
 update digitalio.feature_flags set enabled=true where key in ('real_collection','candidate_accounts','candidate_registration');
 insert into auth.users(id,email,email_confirmed_at) values ('11000000-0000-4000-8000-000000000011','portal-cv@example.invalid',now());
+update auth.users set encrypted_password='synthetic-hash-not-for-login' where email like 'portal-%@example.invalid';
 insert into auth.sessions(id,user_id) values ('22000000-0000-4000-8000-000000000011','11000000-0000-4000-8000-000000000011');
 set local role authenticated;
 select set_config('request.jwt.claims','{"sub":"11000000-0000-4000-8000-000000000011","role":"authenticated","aal":"aal1","session_id":"22000000-0000-4000-8000-000000000011"}',true);

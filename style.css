@@ -153,6 +153,15 @@ section.hero{padding:0}.hero-extra{display:flex;flex-wrap:wrap;gap:0 24px}.hero-
 [hidden]{display:none!important}
 .utilities,#menu,.dir-top,.dir-top label{display:flex;align-items:center}
 .utilities{gap:12px}.bar #menu{display:flex;gap:8px;font-size:.95rem;font-weight:650;color:var(--ink);border:1px solid #cbd9e8;border-radius:11px;padding:10px 15px;min-height:45px}
+.connection-menu{position:relative;flex-shrink:0;margin:0}
+.connection-menu summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px;min-height:44px;padding:8px 5px;font-weight:650;font-size:.92rem;color:var(--ink);white-space:nowrap}
+.connection-menu summary::-webkit-details-marker{display:none}
+.connection-menu summary:focus-visible,.connection-submenu a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.connection-menu summary:hover{color:var(--blue)}
+.connection-submenu{position:absolute;z-index:90;top:calc(100% + 6px);right:0;min-width:210px;padding:6px;background:#fff;border:1px solid #dce7f1;border-radius:8px;box-shadow:0 10px 30px #102b461a}
+.connection-submenu a{display:block;padding:12px 14px;min-height:44px;font-size:.94rem;color:var(--ink);white-space:nowrap;border-radius:5px}
+.connection-submenu a:hover{background:#edf5fc;color:var(--blue)}
+@media(max-width:720px){.connection-submenu{right:-30px}.connection-menu summary{font-size:.84rem;padding:8px 2px}}
 #menu:hover,#menu[aria-expanded=true]{background:var(--pale);border-color:#9bbbd8}
 html:has(#directory[open]){overflow:hidden}
 #directory{color:var(--ink);background:#fff;border:0;border-radius:23px;margin:auto;padding:0;width:min(1240px,95vw);max-width:96vw;max-height:90dvh;overscroll-behavior:contain;box-shadow:0 24px 80px #06192f33}

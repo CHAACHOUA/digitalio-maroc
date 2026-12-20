@@ -9,6 +9,7 @@ insert into auth.users(id,email,email_confirmed_at) values
  ('11000000-0000-4000-8000-000000000034','registration-admin@example.invalid',now()),
  ('11000000-0000-4000-8000-000000000035','registration-other@example.invalid',now()),
  ('11000000-0000-4000-8000-000000000036','registration-unverified@example.invalid',null);
+update auth.users set encrypted_password='synthetic-hash-not-for-login' where email like 'registration-%@example.invalid';
 insert into auth.sessions(id,user_id) select ('22000000-0000-4000-8000-'||right(id::text,12))::uuid,id from auth.users where email like 'registration-%@example.invalid';
 insert into digitalio.portal_invites(email,role_name) values ('registration-admin@example.invalid','super_admin');
 set local role anon;
@@ -43,7 +44,7 @@ do $$declare a jsonb;begin
  begin perform public.digitalio_cv('reserve','{"name":"test.pdf","mime":"application/pdf","size":100}');raise exception 'CV upload enabled';exception when insufficient_privilege then null;end;
  perform set_config('request.jwt.claims','{"sub":"11000000-0000-4000-8000-000000000032","aal":"aal1","role":"authenticated","session_id":"22000000-0000-4000-8000-000000000032"}',true);
  perform public.digitalio_portal('register','{"kind":"consultant","consent":true,"first_name":"Consultant","last_name":"Fictif"}');
- if public.digitalio_portal('access')->>'kind'<>'consultant' or public.digitalio_portal('candidate_home')->>'pool'<>'false' then raise exception 'consultant registration failed';end if;
+ if public.digitalio_portal('access')->>'kind'<>'candidate' or public.digitalio_portal('candidate_home')->>'pool'<>'false' then raise exception 'consultant registration failed';end if;
  perform set_config('request.jwt.claims','{"sub":"11000000-0000-4000-8000-000000000033","aal":"aal1","role":"authenticated","session_id":"22000000-0000-4000-8000-000000000033"}',true);
  perform public.digitalio_portal('register','{"kind":"company","consent":true,"first_name":"Client","last_name":"Fictif","company":"Entreprise test","city":"Fès","position":"DSI","phone":"0000000000"}');
  a:=public.digitalio_portal('company_home');

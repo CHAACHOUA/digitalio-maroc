@@ -12,7 +12,7 @@ assert(!validRequest({...req,body:{x:'a'.repeat(25000)}}))
 assert.equal(readCookie('a=1; __Host-digitalio-session=abc','__Host-digitalio-session'),'abc')
 assert.equal(readCookie('__Host-digitalio-session=abc; __Host-digitalio-session=def','__Host-digitalio-session'),'')
 const stub=()=>({headers:{},setHeader(k,v){this.headers[k]=v},status(s){this.code=s;return this},end(){},json(v){this.body=v}})
-for(const space of ['admin','candidate','consultant','company']){const res=stub();await gate({method:'GET',headers:{},query:{space}},res);assert.equal(res.code,303);assert.equal(res.headers.Location,'/connexion');assert.equal(res.headers['X-Robots-Tag'],'noindex, nofollow')}
+for(const space of ['admin','candidate','consultant','company']){const res=stub();await gate({method:'GET',headers:{},query:{space}},res);assert.equal(res.code,303);assert.equal(res.headers.Location,'/connexion?espace='+({admin:'admin',company:'entreprise',candidate:'candidat',consultant:'candidat'}[space]));assert.equal(res.headers['X-Robots-Tag'],'noindex, nofollow')}
 const response=stub();await cv(req,response);assert.equal(response.code,401)
 assert.equal(inspectCv('evil.pdf',Buffer.from('not pdf').toString('base64')),null)
 // Minimal structural fixture only, not a document accepted by a malware scanner.

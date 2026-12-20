@@ -7,6 +7,7 @@ insert into auth.users(id,email,email_confirmed_at) values
  ('11000000-0000-4000-8000-000000000003','portal-rh@example.invalid',now()),
  ('11000000-0000-4000-8000-000000000004','portal-commercial@example.invalid',now()),
  ('11000000-0000-4000-8000-000000000005','portal-company2@example.invalid',now());
+update auth.users set encrypted_password='synthetic-hash-not-for-login' where email like 'portal-%@example.invalid';
 insert into auth.sessions(id,user_id) select ('22000000-0000-4000-8000-'||right(id::text,12))::uuid,id from auth.users where email like 'portal-%@example.invalid';
 insert into digitalio.portal_invites(email,role_name) values ('portal-rh@example.invalid','rh'),('portal-commercial@example.invalid','commercial');
 set local role authenticated;

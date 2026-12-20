@@ -217,5 +217,7 @@
  }
  }
  if(routes)addEventListener('hashchange',init)
+ document.addEventListener('click',e=>{const menu=$('.connection-menu[open]');if(menu&&!menu.contains(e.target))menu.open=false})
+ document.addEventListener('keydown',e=>{const menu=$('.connection-menu[open]');if(e.key==='Escape'&&menu){menu.open=false;menu.querySelector('summary').focus()}})
  init()
 })()
