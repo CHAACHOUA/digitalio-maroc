@@ -223,14 +223,14 @@ export function render(path,data={}){
  const intro=section(`<div class="crumb">${map(trail.slice(0,-1),p=>link(p,p==='/'?'Accueil':p==='/simulateurs'?'Simulateurs':esc(pages[p][0]))+' / ')}${esc(tools.find(t=>toolLink(t)===path)?.[1]||title)}</div><h1>${esc(title)}</h1><p>${esc(desc)}</p>`,'intro')
  let body=intro,schema=[]
  if(path==='/'){
- const headline=data.pages?.['/']?esc(title):'Des profils IT pour vos équipes <em>au Maroc.</em>'
+ const headline=data.pages?.['/']?esc(title):'Connectons les<br><em>talents</em> aux <em>ambitions</em><br>des entreprises<b>.</b>'
  body=section(`<div class="lead">
- <div class="places">Conseil IT <i></i> Maroc</div>
+ <div class="eyebrow">Talents <i></i> Technologie <i></i> Performance</div>
  <h1>${headline}</h1>
- <p>${data.pages?.['/']?esc(desc):'Digitalio aide les entreprises à choisir le métier, les compétences et le niveau d’autonomie dont elles ont besoin pour renforcer leurs équipes.'}</p>
- <div class="actions">${btn('/entreprises',ctaText('company','Je cherche un profil'))}${link('/consultants',ctaText('candidate','Je suis consultant'),'consult-link')}</div>
+ <p>${data.pages?.['/']?esc(desc):'Digitalio accompagne les entreprises marocaines dans leurs enjeux de compétences, d’expertise technologique et de transformation digitale.'}</p>
+ <div class="actions">${btn('/entreprises','Je suis une entreprise','case')}${btn('/candidats','Je suis un candidat','users',true)}</div>
  <div class="mini-links">${link('/simulateurs/revenu-mission','Simuler mon revenu')}${link('/offres-emploi','Offres d’emploi')}</div>
- </div>${data.hero&&data.hero!=='/equipe.webp'?'<img class="story-image" src="'+esc(data.hero)+'" alt="Digitalio au Maroc" width="1280" height="720">':casebook()}`,'opening')+explore()+quickTools()+expertiseIndex(active)+reading(posts)+(jobs.length?jobBlock:'')+locations
+ </div><div class="photo"><img src="${esc(data.hero||'/equipe.webp')}" width="1536" height="1024" fetchpriority="high" alt="Illustration de professionnels échangeant autour d’un projet informatique"></div>`,'opening')+explore()+quickTools()+expertiseIndex(active)+reading(posts)+(jobs.length?jobBlock:'')+locations
  schema=[{'@type':'Organization',name:'Digitalio',legalName:'Digitalio SARL',url:base,areaServed:'MA',address:{'@type':'PostalAddress',streetAddress:company.street,addressLocality:company.city,addressCountry:'MA'}},{'@type':'WebSite',url:base,name:'Digitalio Maroc',inLanguage:'fr-MA'}]
  }else if(path==='/simulateurs')body+=section('<h2 class="visually-hidden">Choisir un calcul</h2>'+toolsGrid())+section(head('Mode d’emploi','Comparer deux hypothèses')+list(['Choisissez un outil et remplacez les valeurs d’exemple.','Cliquez sur « Comparer un scénario » pour conserver la première estimation.','Ajustez une hypothèse et imprimez le résultat avec sa référence.'])+questions(toolQuestions),'soft','narrow')
  else if(path.startsWith('/simulateurs/'))body+=toolBody(tools.find(t=>t[0]===current))
