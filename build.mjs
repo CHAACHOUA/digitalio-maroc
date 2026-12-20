@@ -23,13 +23,14 @@ export function page(p,data={},snapshot=null,nonce=''){
  return `<!doctype html><html lang="fr-MA" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title>
  <meta name="description" content="${esc(description)}"><link rel="canonical" href="${esc(url)}"><meta name="robots" content="${publicURL?'index,follow,max-image-preview:large':'noindex,nofollow'}">
  <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${esc(url)}"><meta property="og:image" content="${base}/marrakech.webp"><meta property="og:image:alt" content="${esc(captions.marrakech)}"><meta property="og:locale" content="fr_MA"><meta property="og:site_name" content="Digitalio Maroc"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(description)}"><meta name="twitter:image" content="${base}/marrakech.webp">${publicURL?'<link rel="describedby" type="text/plain" href="'+base+'/llms.txt">':''}<meta property="og:type" content="${p.startsWith('/blog/')?'article':'website'}">
- <meta name="theme-color" content="#102b46"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 26'%3E%3Cpath stroke='%232478cf' stroke-width='5' d='M3 26V15M11 26V10M18 26V5M25 26V0'/%3E%3C/svg%3E">
+ <meta name="theme-color" content="#102b46"><link rel="icon" type="image/svg+xml" href="/favicon.svg">
  <script${n} type="application/ld+json">${safeJson({'@context':'https://schema.org','@graph':graph})}</script>
  ${external?'<link rel="stylesheet" href="/assets/site.css?v='+version(style)+'">':'<style>'+style+'</style>'}</head><body><div id="app">${snapshot?snapshot['/'].html.replaceAll('href="/','href="#/'):a.html}</div><script${n}>window.live=${!!data.server};window.offers=${safeJson(offers)};window.snapshot=${safeJson(snapshot)};</script>${external?'<script defer src="/assets/site.js?v='+version(publicClient)+'"></script>':'<script'+n+'>'+client+'</script>'}</body></html>`
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===path.join(dir,'build.mjs')){
  process.chdir(dir)
  mkdirSync('dist/assets',{recursive:true})
+ write('dist/favicon.svg','<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#ffffff"/><rect x="3" y="19" width="5" height="10" rx="1" fill="#bae6fd"/><rect x="10" y="14" width="5" height="15" rx="1" fill="#38bdf8"/><rect x="17" y="9" width="5" height="20" rx="1" fill="#0ea5e9"/><rect x="24" y="4" width="5" height="25" rx="1" fill="#0369a1"/></svg>')
  write('dist/assets/site.css',style)
  write('dist/assets/site.js',publicClient)
  write('dist/llms.txt',references())

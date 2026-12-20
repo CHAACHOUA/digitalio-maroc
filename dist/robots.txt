@@ -5,4 +5,4 @@ Disallow: /api/
 Disallow: /private/
 Disallow: /uploads/
 
-Sitemap: https://digitalio-maroc.vercel.app/sitemap.xml
+Sitemap: https://www.e-digitalio.com/sitemap.xml

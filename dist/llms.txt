@@ -6,69 +6,69 @@ Les fiches décrivent des métiers types. Elles ne constituent ni un vivier de c
 
 ## Digitalio
 
-- [Digitalio Maroc](https://digitalio-maroc.vercel.app/): Digitalio accompagne les entreprises dans tout le Maroc pour définir les profils IT dont elles ont besoin et préparer les missions des consultants.
-- [À propos de Digitalio](https://digitalio-maroc.vercel.app/a-propos): Basée à Marrakech, Digitalio accompagne les entreprises marocaines dans le choix des compétences IT qui complètent leurs équipes.
-- [Contactez-nous](https://digitalio-maroc.vercel.app/contact): Une mission à préparer, un profil à rechercher ou un partenariat à proposer ?
-- [Notre méthode](https://digitalio-maroc.vercel.app/notre-methode): Du premier échange à la fin de mission, voici comment préciser le rôle d’un consultant et préparer son arrivée dans votre équipe.
-- [Questions fréquentes](https://digitalio-maroc.vercel.app/faq): Quelle compétence chercher, comment chiffrer une mission au Maroc et que devient une fiche téléchargée ? Les réponses de Digitalio.
+- [Digitalio Maroc](https://www.e-digitalio.com/): Digitalio accompagne les entreprises dans tout le Maroc pour définir les profils IT dont elles ont besoin et préparer les missions des consultants.
+- [À propos de Digitalio](https://www.e-digitalio.com/a-propos): Basée à Marrakech, Digitalio accompagne les entreprises marocaines dans le choix des compétences IT qui complètent leurs équipes.
+- [Contactez-nous](https://www.e-digitalio.com/contact): Une mission à préparer, un profil à rechercher ou un partenariat à proposer ?
+- [Notre méthode](https://www.e-digitalio.com/notre-methode): Du premier échange à la fin de mission, voici comment préciser le rôle d’un consultant et préparer son arrivée dans votre équipe.
+- [Questions fréquentes](https://www.e-digitalio.com/faq): Quelle compétence chercher, comment chiffrer une mission au Maroc et que devient une fiche téléchargée ? Les réponses de Digitalio.
 
 ## Entreprises et professionnels
 
-- [Renforcer votre équipe IT](https://digitalio-maroc.vercel.app/entreprises): Précisez le niveau, la durée et les conditions de travail pour une mission sur site, en hybride ou à distance, partout au Maroc. Téléchargez votre fiche de besoin.
-- [Espace consultants IT](https://digitalio-maroc.vercel.app/consultants): Préparez une mission au Maroc, estimez votre tarif journalier et clarifiez les conditions de livraison avec votre interlocuteur.
-- [Espace candidats](https://digitalio-maroc.vercel.app/candidats): Choisissez un exemple de projet pour votre CV, préparez vos réponses en entretien et consultez les offres IT ouvertes chez Digitalio au Maroc.
-- [Profils IT au Maroc](https://digitalio-maroc.vercel.app/expertises): Comparez 15 métiers informatiques, les compétences techniques et les questions à poser en entretien. Recherchez un profil par outil ou par langage.
-- [Quel profil IT pour votre secteur ?](https://digitalio-maroc.vercel.app/secteurs): Huit situations de travail pour identifier le rôle utile à votre équipe. Ces exemples sont illustratifs et ne désignent aucun client de Digitalio.
-- [Nos domaines d’intervention](https://digitalio-maroc.vercel.app/services): Identifiez les métiers qui correspondent à votre besoin, les compétences à examiner et les questions à poser en entretien.
+- [Renforcer votre équipe IT](https://www.e-digitalio.com/entreprises): Précisez le niveau, la durée et les conditions de travail pour une mission sur site, en hybride ou à distance, partout au Maroc. Téléchargez votre fiche de besoin.
+- [Espace consultants IT](https://www.e-digitalio.com/consultants): Préparez une mission au Maroc, estimez votre tarif journalier et clarifiez les conditions de livraison avec votre interlocuteur.
+- [Espace candidats](https://www.e-digitalio.com/candidats): Choisissez un exemple de projet pour votre CV, préparez vos réponses en entretien et consultez les offres IT ouvertes chez Digitalio au Maroc.
+- [Profils IT au Maroc](https://www.e-digitalio.com/expertises): Comparez 15 métiers informatiques, les compétences techniques et les questions à poser en entretien. Recherchez un profil par outil ou par langage.
+- [Quel profil IT pour votre secteur ?](https://www.e-digitalio.com/secteurs): Huit situations de travail pour identifier le rôle utile à votre équipe. Ces exemples sont illustratifs et ne désignent aucun client de Digitalio.
+- [Nos domaines d’intervention](https://www.e-digitalio.com/services): Identifiez les métiers qui correspondent à votre besoin, les compétences à examiner et les questions à poser en entretien.
 
 ## Calculs de mission
 
-- [Du TJM au revenu de mission](https://digitalio-maroc.vercel.app/simulateurs/revenu-mission): Estimez votre facturation mensuelle et ce qu’il reste après les frais et retenues que vous indiquez.
-- [Quel TJM demander pour une mission au Maroc ?](https://digitalio-maroc.vercel.app/simulateurs/tjm): Partez de votre objectif mensuel et de vos jours réellement facturables pour obtenir un tarif journalier de référence.
-- [Quel budget prévoir pour un projet IT ?](https://digitalio-maroc.vercel.app/simulateurs/budget-projet): Estimez le coût d’une prestation informatique en dirhams à partir de la charge, du tarif et des dépenses ponctuelles.
-- [Quand votre automatisation devient-elle rentable ?](https://digitalio-maroc.vercel.app/simulateurs/rentabilite): Comparez le coût de mise en place, le temps libéré chaque mois et les frais récurrents sur une période de douze mois.
+- [Du TJM au revenu de mission](https://www.e-digitalio.com/simulateurs/revenu-mission): Estimez votre facturation mensuelle et ce qu’il reste après les frais et retenues que vous indiquez.
+- [Quel TJM demander pour une mission au Maroc ?](https://www.e-digitalio.com/simulateurs/tjm): Partez de votre objectif mensuel et de vos jours réellement facturables pour obtenir un tarif journalier de référence.
+- [Quel budget prévoir pour un projet IT ?](https://www.e-digitalio.com/simulateurs/budget-projet): Estimez le coût d’une prestation informatique en dirhams à partir de la charge, du tarif et des dépenses ponctuelles.
+- [Quand votre automatisation devient-elle rentable ?](https://www.e-digitalio.com/simulateurs/rentabilite): Comparez le coût de mise en place, le temps libéré chaque mois et les frais récurrents sur une période de douze mois.
 
 ## Guides
 
-- [Comment choisir un prestataire informatique au Maroc ?](https://digitalio-maroc.vercel.app/blog/choisir-prestataire-informatique-maroc): Deux devis, deux périmètres différents. Voici comment comparer les livrables, les coûts et le support à partir d’un même cas pratique.
-- [Comment présenter ses projets sur un CV informatique au Maroc ?](https://digitalio-maroc.vercel.app/blog/cv-informatique-maroc-projets): Un exemple avant et après pour expliquer votre contribution, choisir les bonnes compétences et préparer un CV qu’on peut défendre en entretien.
-- [Comment fiabiliser un tableau de bord des ventes dans Power BI ?](https://digitalio-maroc.vercel.app/blog/tableau-de-bord-power-bi-ventes): Une commande, deux lignes de produit et un retour suffisent à expliquer un écart de ventes. Suivez cet exemple chiffré étape par étape.
-- [Data engineer ou consultant BI, qui choisir ?](https://digitalio-maroc.vercel.app/blog/data-engineer-ou-consultant-bi): Les chiffres du lundi sont contestés. Voici comment remonter à la première erreur et choisir le profil à faire intervenir dans votre équipe data.
+- [Comment choisir un prestataire informatique au Maroc ?](https://www.e-digitalio.com/blog/choisir-prestataire-informatique-maroc): Deux devis, deux périmètres différents. Voici comment comparer les livrables, les coûts et le support à partir d’un même cas pratique.
+- [Comment présenter ses projets sur un CV informatique au Maroc ?](https://www.e-digitalio.com/blog/cv-informatique-maroc-projets): Un exemple avant et après pour expliquer votre contribution, choisir les bonnes compétences et préparer un CV qu’on peut défendre en entretien.
+- [Comment fiabiliser un tableau de bord des ventes dans Power BI ?](https://www.e-digitalio.com/blog/tableau-de-bord-power-bi-ventes): Une commande, deux lignes de produit et un retour suffisent à expliquer un écart de ventes. Suivez cet exemple chiffré étape par étape.
+- [Data engineer ou consultant BI, qui choisir ?](https://www.e-digitalio.com/blog/data-engineer-ou-consultant-bi): Les chiffres du lundi sont contestés. Voici comment remonter à la première erreur et choisir le profil à faire intervenir dans votre équipe data.
 
 ## Fiches de travail
 
-- [Fiche de préparation de mission IT](https://digitalio-maroc.vercel.app/ressources/fiche-mission): Une trame à imprimer pour cadrer une mission entre un consultant et une entreprise avant le démarrage.
-- [Fiche de besoin IT](https://digitalio-maroc.vercel.app/ressources/brief-projet): Préparez le rôle, les compétences et les conditions de la mission avec le responsable de l’équipe.
-- [Préparer un entretien technique](https://digitalio-maroc.vercel.app/ressources/fiche-entretien): Préparez une présentation courte de votre expérience et gardez une trace des points à vérifier pendant l’entretien.
+- [Fiche de préparation de mission IT](https://www.e-digitalio.com/ressources/fiche-mission): Une trame à imprimer pour cadrer une mission entre un consultant et une entreprise avant le démarrage.
+- [Fiche de besoin IT](https://www.e-digitalio.com/ressources/brief-projet): Préparez le rôle, les compétences et les conditions de la mission avec le responsable de l’équipe.
+- [Préparer un entretien technique](https://www.e-digitalio.com/ressources/fiche-entretien): Préparez une présentation courte de votre expérience et gardez une trace des points à vérifier pendant l’entretien.
 
 ## Métiers IT
 
-- [Développeur full stack](https://digitalio-maroc.vercel.app/profils/full-stack): Prendre en charge une fonctionnalité de l’écran jusqu’à la base de données.
-- [Développeur back-end](https://digitalio-maroc.vercel.app/profils/back-end): Fiabiliser les services utilisés par vos applications et leurs échanges de données.
-- [Développeur front-end](https://digitalio-maroc.vercel.app/profils/front-end): Améliorer les parcours web, leur accessibilité et leur comportement sur mobile.
-- [Data engineer](https://digitalio-maroc.vercel.app/profils/data-engineer): Rendre les données de plusieurs applications exploitables par les équipes métier.
-- [Data analyst et consultant BI](https://digitalio-maroc.vercel.app/profils/analyste-bi): Définir les indicateurs avec les métiers et expliquer les écarts entre les rapports.
-- [Ingénieur IA et machine learning](https://digitalio-maroc.vercel.app/profils/ia): Évaluer un usage de l’IA sur des exemples représentatifs et mesurer ses limites.
-- [Ingénieur cloud et DevOps](https://digitalio-maroc.vercel.app/profils/cloud-devops): Accompagner les équipes applicatives dans leurs déploiements et la gestion du cloud.
-- [Consultant cybersécurité](https://digitalio-maroc.vercel.app/profils/cybersecurite): Clarifier les droits d’accès et aider les équipes à traiter les alertes prioritaires.
-- [Ingénieur systèmes et réseaux](https://digitalio-maroc.vercel.app/profils/systemes-reseaux): Assurer la continuité des services et la visibilité sur les incidents des différents sites.
-- [Architecte solutions](https://digitalio-maroc.vercel.app/profils/architecte-si): Définir les responsabilités et les échanges entre les applications du système d’information.
-- [Consultant ERP et CRM](https://digitalio-maroc.vercel.app/profils/erp): Traduire les attentes des utilisateurs en règles de gestion et accompagner la prise en main.
-- [Chef de projet IT](https://digitalio-maroc.vercel.app/profils/chef-projet): Coordonner les équipes et obtenir les arbitrages nécessaires au bon moment.
-- [Product Owner et Business Analyst](https://digitalio-maroc.vercel.app/profils/product-owner): Transformer un besoin métier en priorités compréhensibles par les équipes produit.
-- [Ingénieur QA et tests](https://digitalio-maroc.vercel.app/profils/qa): Préparer la recette et automatiser les contrôles des parcours critiques.
-- [Technicien support IT](https://digitalio-maroc.vercel.app/profils/support): Traiter les demandes des utilisateurs et orienter les incidents complexes vers la bonne équipe.
+- [Développeur full stack](https://www.e-digitalio.com/profils/full-stack): Prendre en charge une fonctionnalité de l’écran jusqu’à la base de données.
+- [Développeur back-end](https://www.e-digitalio.com/profils/back-end): Fiabiliser les services utilisés par vos applications et leurs échanges de données.
+- [Développeur front-end](https://www.e-digitalio.com/profils/front-end): Améliorer les parcours web, leur accessibilité et leur comportement sur mobile.
+- [Data engineer](https://www.e-digitalio.com/profils/data-engineer): Rendre les données de plusieurs applications exploitables par les équipes métier.
+- [Data analyst et consultant BI](https://www.e-digitalio.com/profils/analyste-bi): Définir les indicateurs avec les métiers et expliquer les écarts entre les rapports.
+- [Ingénieur IA et machine learning](https://www.e-digitalio.com/profils/ia): Évaluer un usage de l’IA sur des exemples représentatifs et mesurer ses limites.
+- [Ingénieur cloud et DevOps](https://www.e-digitalio.com/profils/cloud-devops): Accompagner les équipes applicatives dans leurs déploiements et la gestion du cloud.
+- [Consultant cybersécurité](https://www.e-digitalio.com/profils/cybersecurite): Clarifier les droits d’accès et aider les équipes à traiter les alertes prioritaires.
+- [Ingénieur systèmes et réseaux](https://www.e-digitalio.com/profils/systemes-reseaux): Assurer la continuité des services et la visibilité sur les incidents des différents sites.
+- [Architecte solutions](https://www.e-digitalio.com/profils/architecte-si): Définir les responsabilités et les échanges entre les applications du système d’information.
+- [Consultant ERP et CRM](https://www.e-digitalio.com/profils/erp): Traduire les attentes des utilisateurs en règles de gestion et accompagner la prise en main.
+- [Chef de projet IT](https://www.e-digitalio.com/profils/chef-projet): Coordonner les équipes et obtenir les arbitrages nécessaires au bon moment.
+- [Product Owner et Business Analyst](https://www.e-digitalio.com/profils/product-owner): Transformer un besoin métier en priorités compréhensibles par les équipes produit.
+- [Ingénieur QA et tests](https://www.e-digitalio.com/profils/qa): Préparer la recette et automatiser les contrôles des parcours critiques.
+- [Technicien support IT](https://www.e-digitalio.com/profils/support): Traiter les demandes des utilisateurs et orienter les incidents complexes vers la bonne équipe.
 
 ## Domaines
 
-- [Pilotage IT et AMOA](https://digitalio-maroc.vercel.app/services/conseil-it): Chefs de projet, Business Analysts et architectes SI pour aider vos équipes à prendre des décisions techniques.
-- [Consultants en transformation digitale](https://digitalio-maroc.vercel.app/services/transformation-digitale): Consultants ERP et CRM, responsables produit et chefs de projet pour accompagner vos équipes dans l’évolution de leurs pratiques.
-- [Métiers de la data et de l’IA](https://digitalio-maroc.vercel.app/services/data-ia): Data engineers, analystes BI et ingénieurs IA pour renforcer les compétences de votre équipe data.
-- [Développeurs et ingénieurs QA](https://digitalio-maroc.vercel.app/services/developpement): Profils front-end, back-end, full stack et qualité pour rejoindre une équipe produit existante.
-- [Experts cloud et cybersécurité](https://digitalio-maroc.vercel.app/services/cloud-cybersecurite): Ingénieurs DevOps, spécialistes réseaux et consultants sécurité pour vos équipes infrastructure et exploitation.
-- [Assistance technique et support](https://digitalio-maroc.vercel.app/services/assistance-technique): Techniciens support, ingénieurs systèmes et spécialistes QA pour épauler les utilisateurs et les équipes techniques.
+- [Pilotage IT et AMOA](https://www.e-digitalio.com/services/conseil-it): Chefs de projet, Business Analysts et architectes SI pour aider vos équipes à prendre des décisions techniques.
+- [Consultants en transformation digitale](https://www.e-digitalio.com/services/transformation-digitale): Consultants ERP et CRM, responsables produit et chefs de projet pour accompagner vos équipes dans l’évolution de leurs pratiques.
+- [Métiers de la data et de l’IA](https://www.e-digitalio.com/services/data-ia): Data engineers, analystes BI et ingénieurs IA pour renforcer les compétences de votre équipe data.
+- [Développeurs et ingénieurs QA](https://www.e-digitalio.com/services/developpement): Profils front-end, back-end, full stack et qualité pour rejoindre une équipe produit existante.
+- [Experts cloud et cybersécurité](https://www.e-digitalio.com/services/cloud-cybersecurite): Ingénieurs DevOps, spécialistes réseaux et consultants sécurité pour vos équipes infrastructure et exploitation.
+- [Assistance technique et support](https://www.e-digitalio.com/services/assistance-technique): Techniciens support, ingénieurs systèmes et spécialistes QA pour épauler les utilisateurs et les équipes techniques.
 
 ## Optional
 
-- [Dossier en texte intégral](https://digitalio-maroc.vercel.app/llms-full.txt): Fiches métiers, guides, simulateurs et questions fréquentes.
-- [Plan du site](https://digitalio-maroc.vercel.app/plan-du-site)
+- [Dossier en texte intégral](https://www.e-digitalio.com/llms-full.txt): Fiches métiers, guides, simulateurs et questions fréquentes.
+- [Plan du site](https://www.e-digitalio.com/plan-du-site)

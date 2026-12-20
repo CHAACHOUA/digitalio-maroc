@@ -45,7 +45,7 @@ try{
  assert.equal(html.match(/<h1>/g)?.length,1,path)
  const title=html.match(/<title>(.+?)<\/title>/)[1];assert(!seen.has(title),title);seen.add(title)
  assert(html.includes('name="viewport"'));assert(html.includes('rel="canonical"'))
- for(const m of html.matchAll(/href="(\/[^"]*)"/g))assert(Object.hasOwn(getRoutes({server:true}),m[1]),path+' vers '+m[1])
+ for(const m of html.matchAll(/href="(\/[^"]*)"/g))assert(m[1]==='/favicon.svg'||Object.hasOwn(getRoutes({server:true}),m[1]),path+' vers '+m[1])
  const ld=JSON.parse(html.match(/application\/ld\+json">([^<]+)<\/script>/)[1]);assert(!JSON.stringify(ld).includes('JobPosting'))
  for(const m of html.matchAll(/<script[^>]*>(.*?)<\/script>/gs))if(!m[1].startsWith('{'))new Function(m[1])
  }

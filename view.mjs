@@ -29,7 +29,7 @@ const section=(s,c='',x='')=>`<section class="${c}"><div class="wrap ${x}">${s}<
 const head=(k,h,p='')=>`<div class="section-head"><div class="eyebrow">${k}</div><h2>${h}</h2>${p?`<p>${p}</p>`:''}</div>`
 const cards=l=>`<div class="grid">${map(l,([t,p,i])=>`<article class="card">${tile(i)}<h3>${esc(t)}</h3><p>${esc(p)}</p></article>`)}</div>`
 const empty=(t,p,i='case')=>`<div class="empty">${tile(i)}<h2>${t}</h2><p>${p}</p></div>`
-export const base=process.env.DIGITALIO_SITE_ORIGIN==='https://e-digitalio.com'?'https://e-digitalio.com':'https://digitalio-maroc.vercel.app'
+export const base='https://www.e-digitalio.com'
 import {guides,examples,captions,company} from './editorial.mjs'
 const address=[company.street,company.city,company.country].join(', ')
 const allPosts=data=>[...(data.posts||[]),...[...guides].reverse().filter(a=>!(data.posts||[]).some(b=>b.slug===a.slug))]
