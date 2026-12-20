@@ -216,7 +216,7 @@
    try{
     const response=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json','X-Digitalio':'contact'},body:JSON.stringify(values),signal:AbortSignal.timeout(26000)})
     if(response.ok&&(await response.json()).ok===true){
-     contact.reset();backup.hidden=true;status.textContent='Merci. Notre serveur de messagerie a accepté votre message.'
+     contact.reset();backup.hidden=true;status.textContent='Votre message a été envoyé.'
     }else{
      fallback()
      status.textContent=response.status===429?'Envois trop rapprochés. Patientez avant de réessayer.':'Envoi non confirmé. Vous pouvez nous écrire directement.'
