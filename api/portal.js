@@ -21,18 +21,39 @@ const validPayload=v=>v&&typeof v==='object'&&!Array.isArray(v)
 export function validRequest(req){
  return req.method==='POST'&&origins.has(req.headers.origin)&&req.headers['x-digitalio']==='portal'&&/^application\/json(?:;|$)/i.test(req.headers['content-type']||'')&&!(Number(req.headers['content-length'])>24000)&&validPayload(req.body)&&JSON.stringify(req.body).length<=24000
 }
-class PortalError extends Error{constructor(status){super('Portal request failed');this.status=status}}
+class PortalError extends Error{constructor(status,code){super('Portal request failed');this.status=status;this.code=code}}
 async function remote(path,key,token,data,method='POST',request=fetch){
  const response=await request(project+path,{method,headers:{apikey:key,...(token?{Authorization:'Bearer '+token}:{}),'Content-Type':'application/json'},...(data!==undefined?{body:JSON.stringify(data)}:{}),redirect:'error',signal:AbortSignal.timeout(10000)})
  let result;try{result=await response.json()}catch{result=null}
- if(!response.ok)throw new PortalError([400,401,403,422,429].includes(response.status)?response.status:502)
+ if(!response.ok)throw new PortalError([400,401,403,422,429].includes(response.status)?response.status:502,result?.error_code)
  return result
 }
 const rpc=(op,payload,key,token)=>remote('/rest/v1/rpc/digitalio_portal',key,token,{op,payload})
+function sessionToken(auth){
+ const token=auth?.access_token
+ if(typeof token!=='string'||!/^[-\w]+\.[-\w]+\.[-\w]+$/.test(token)||token.length>3600)throw new PortalError(502)
+ return token
+}
 function setSession(res,auth){
- if(typeof auth?.access_token!=='string'||!/^[-\w]+\.[-\w]+\.[-\w]+$/.test(auth.access_token)||auth.access_token.length>3600)throw new PortalError(502)
  const expiry=Math.min(3600, Number(auth.expires_in)||3600)
- res.setHeader('Set-Cookie',[cookie(sessionCookie,auth.access_token,expiry),cookie(pkceCookie,'',0),cookie(recoveryCookie,'',0)])
+ res.setHeader('Set-Cookie',[cookie(sessionCookie,sessionToken(auth),expiry),cookie(pkceCookie,'',0),cookie(recoveryCookie,'',0)])
+}
+function setRecovery(res,auth){
+ const expiry=Math.min(600,Number(auth.expires_in)||600)
+ res.setHeader('Set-Cookie',[cookie(recoveryCookie,sessionToken(auth),expiry),cookie(sessionCookie,'',0),cookie(pkceCookie,'',0)])
+}
+async function totpFactors(key,token){
+ const user=await remote('/auth/v1/user',key,token,undefined,'GET')
+ return (user?.factors||[]).filter(f=>f.factor_type==='totp')
+}
+async function verifyTotp(key,token,user,factors,{factor,code}){
+ if(!uuid(factor)||typeof code!=='string'||!/^\d{6}$/.test(code)||!factors.some(f=>f.id===factor))throw new PortalError(400)
+ const path='/auth/v1/factors/'+factor
+ const challenge=await remote(path+'/challenge',key,token,{})
+ const auth=await remote(path+'/verify',key,token,{challenge_id:challenge.id,code})
+ const confirmed=await verifySession(auth?.access_token,key)
+ if(!confirmed||confirmed.id!==user.id||confirmed.aal!=='aal2')throw new PortalError(403)
+ return auth
 }
 async function notify(op){
  if(!contactReady())return false
@@ -79,17 +100,23 @@ export default async function handler(req,res){
    const auth=await remote('/auth/v1/token?grant_type=pkce',key,null,{auth_code:payload.code,code_verifier:verifier})
    if(!await verifySession(auth?.access_token,key))throw new PortalError(401)
    if(mode==='recover'){
-    if(typeof auth.access_token!=='string'||!/^[-\w]+\.[-\w]+\.[-\w]+$/.test(auth.access_token)||auth.access_token.length>3600)throw new PortalError(502)
-    res.setHeader('Set-Cookie',[cookie(recoveryCookie,auth.access_token,600),cookie(sessionCookie,'',0),cookie(pkceCookie,'',0)])
+    setRecovery(res,auth)
     return answer(200,{ok:true,recovery:true,kind:['candidate','company','staff'].includes(kind)?kind:null})
    }
    setSession(res,auth)
    return answer(200,{ok:true,kind:['candidate','company','staff'].includes(kind)?kind:null})
   }
-  if(action==='recovery_status'||action==='reset_password'){
+  if(['recovery_status','recovery_mfa_verify','reset_password'].includes(action)){
    const recovery=readCookie(req.headers.cookie,recoveryCookie)
-   if(!await verifySession(recovery,key))throw new PortalError(401)
-   if(action==='recovery_status')return answer(200,{ok:true})
+   const user=await verifySession(recovery,key)
+   if(!user)throw new PortalError(401)
+   if(action==='recovery_status'||action==='recovery_mfa_verify'){
+    const factors=user.aal==='aal1'?(await totpFactors(key,recovery)).filter(f=>f.status==='verified'):[]
+    if(action==='recovery_status')return answer(200,{ok:true,data:{factors:factors.map(f=>f.id)}})
+    const auth=await verifyTotp(key,recovery,user,factors,payload)
+    setRecovery(res,auth)
+    return answer(200,{ok:true})
+   }
    if(!passwordOk(payload.password))throw new PortalError(400)
    await remote('/auth/v1/user',key,recovery,{password:payload.password},'PUT')
    try{await remote('/auth/v1/logout?scope=global',key,recovery,undefined)}catch{}
@@ -113,8 +140,7 @@ export default async function handler(req,res){
   if(['mfa_info','mfa_enroll','mfa_verify'].includes(action)){
    const access=await rpc('access',{},key,token)
    if(access.kind!=='staff'||!access.admin_enabled)throw new PortalError(403)
-   const authUser=await remote('/auth/v1/user',key,token,undefined,'GET')
-   const factors=(authUser?.factors||[]).filter(f=>f.factor_type==='totp')
+   const factors=await totpFactors(key,token)
    if(action==='mfa_info')return answer(200,{ok:true,data:factors.map(f=>({id:f.id,status:f.status}))})
    if(action==='mfa_enroll'){
     if(factors.some(f=>f.status==='verified'))throw new PortalError(403)
@@ -123,12 +149,7 @@ export default async function handler(req,res){
     const enrolled=await remote('/auth/v1/factors',key,token,{factor_type:'totp',friendly_name:'Digitalio'})
     return answer(200,{ok:true,data:{id:enrolled.id,secret:enrolled.totp?.secret}})
    }
-   if(!uuid(payload.factor)||!/^\d{6}$/.test(payload.code||'')||!factors.some(f=>f.id===payload.factor))throw new PortalError(400)
-   const challenge=await remote('/auth/v1/factors/'+payload.factor+'/challenge',key,token,{})
-   const auth=await remote('/auth/v1/factors/'+payload.factor+'/verify',key,token,{challenge_id:challenge.id,code:payload.code})
-   const confirmed=await verifySession(auth?.access_token,key)
-   if(!confirmed||confirmed.id!==user.id||confirmed.aal!=='aal2')throw new PortalError(403)
-   setSession(res,auth)
+   setSession(res,await verifyTotp(key,token,user,factors,payload))
    return answer(200,{ok:true})
   }
   if(!operations.has(action)&&!jobOperations.has(action))throw new PortalError(400)
@@ -138,6 +159,10 @@ export default async function handler(req,res){
  }catch(err){
   const status=err instanceof PortalError?err.status:502
   if(action==='password'&&[400,401,422].includes(status))return answer(401,{ok:false,error:'Adresse e-mail ou mot de passe incorrect. Vérifiez également que votre adresse e-mail a été confirmée.'})
+  if(action==='reset_password'&&err.code==='insufficient_aal')return answer(403,{ok:false,error:'Confirmez votre identité avec votre application d’authentification avant de changer votre mot de passe.',reason:'recovery_mfa_required'})
+  if(action==='reset_password'&&err.code==='same_password')return answer(422,{ok:false,error:'Choisissez un mot de passe différent du précédent.'})
+  if(action==='recover'&&err.code==='over_email_send_rate_limit')return answer(429,{ok:false,error:'Attendez avant de redemander un lien. Utilisez le dernier e-mail reçu.'})
+  if(action==='recovery_mfa_verify'&&[400,422].includes(status))return answer(status,{ok:false,error:'Le code est invalide ou a expiré. Saisissez le code actuel de votre application.'})
   return answer(status,{ok:false,error:status===401?'Connexion expirée ou identifiants invalides.':status===403?'Accès non autorisé.':status===429?'Trop de tentatives. Réessayez plus tard.':[400,422].includes(status)?'Impossible de valider ces informations. Vérifiez-les puis réessayez.':'Service momentanément indisponible. Réessayez plus tard.'})
  }
 }
