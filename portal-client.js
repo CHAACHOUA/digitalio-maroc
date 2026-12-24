@@ -9,7 +9,7 @@ function show(msg,error=false){message.hidden=false;message.className='portal-st
 function reset(heading){message=h('p',{class:'portal-status',role:'status',hidden:true});main.replaceChildren(title(heading),message)}
 async function call(action,payload={}){
  const response=await fetch('/api/portal',{method:'POST',headers:{'Content-Type':'application/json','X-Digitalio':'portal'},credentials:'same-origin',cache:'no-store',body:JSON.stringify({action,payload})});
- const data=await response.json().catch(()=>({}));if(!response.ok||!data.ok){const e=new Error(data.error||'Service momentanément indisponible.');e.status=response.status;throw e}return data;
+ const data=await response.json().catch(()=>({}));if(!response.ok||!data.ok){const e=new Error(data.error||'Service momentanément indisponible.');e.status=response.status;e.reason=data.reason;throw e}return data;
 }
 function form(fields,submit,handler){const f=h('form',{},fields,h('button',{type:'submit',class:'pbtn',text:submit}));f.addEventListener('submit',async e=>{e.preventDefault();const button=f.querySelector('button[type=submit]');f.querySelector('.form-error')?.remove();button.disabled=true;const values=Object.fromEntries(new FormData(f));try{await handler(values,f)}catch(err){show(err.message,true);f.append(h('p',{class:'portal-status error form-error',role:'alert',text:err.message}))}finally{button.disabled=false}});return f}
 const input=(label,name,value='',type='text',required=false,max=150)=>h('label',{},label,h('input',{name,type,value,required,maxlength:max,...(type==='email'?{autocomplete:'email'}:type==='password'?{autocomplete:'current-password'}:{})}));
@@ -75,9 +75,39 @@ function recover(){
  const f=form([input('Adresse e-mail','email','','email',true,254)],'Envoyer le lien',async(v,f)=>{await call('recover',{email:v.email,kind:preferred});f.reset();show('Si un compte est associé à cette adresse, vous recevrez un lien de réinitialisation. Ouvrez-le dans ce navigateur.');});
  main.append(h('div',{class:'portal-login'},card('Réinitialiser mon mot de passe',f,loginLink(preferred,'Retour à la connexion'))));
 }
+async function openRecovery(){
+ const {data}=await call('recovery_status');
+ if(data?.factors?.length){recoveryMfa(data.factors);return true;}
+ return false;
+}
+function totpCode(){
+ return h('label',{},'Code à 6 chiffres',h('input',{name:'code',required:true,inputmode:'numeric',autocomplete:'one-time-code',pattern:'[0-9]{6}',maxlength:6}));
+}
+function recoveryMfa(factors){
+ reset('Vérifier mon identité');logout.hidden=true;
+ const fields=factors.length===1?[totpCode()]:[select('Application d’authentification','factor',factors.map((id,i)=>[id,'Application '+(i+1)])),totpCode()];
+ const verify=form(fields,'Vérifier le code',async v=>{
+  try{await call('recovery_mfa_verify',{factor:v.factor||factors[0],code:v.code});}
+  catch(err){if(err.status===401){recover();show('Le lien a expiré. Demandez un nouveau lien de réinitialisation.',true);return;}throw err;}
+  resetPassword();
+ });
+ main.append(h('div',{class:'portal-login'},card('Vérification en deux étapes',
+  p('Saisissez le code affiché dans votre application d’authentification Digitalio pour modifier votre mot de passe.'),verify,
+  btn('Demander un nouveau lien',()=>recover(),true))));
+}
 function resetPassword(){
  reset('Nouveau mot de passe');logout.hidden=true;
- main.append(h('div',{class:'portal-login'},card('Choisir un nouveau mot de passe',form([pwField('Nouveau mot de passe','password'),pwField('Confirmer le mot de passe','confirmation'),p('12 caractères minimum.','portal-muted')],'Enregistrer mon mot de passe',async v=>{pwValid(v);await call('reset_password',{password:v.password});login();show('Votre mot de passe a été enregistré. Connectez-vous.');}))));
+ const save=form([pwField('Nouveau mot de passe','password'),pwField('Confirmer le mot de passe','confirmation'),p('12 caractères minimum.','portal-muted')],'Enregistrer mon mot de passe',async v=>{
+  pwValid(v);
+  try{await call('reset_password',{password:v.password});}
+  catch(err){
+   if(err.reason==='recovery_mfa_required'&&await openRecovery())return;
+   if(err.status===401){recover();show('Le lien a expiré. Demandez un nouveau lien de réinitialisation.',true);return;}
+   throw err;
+  }
+  login();show('Votre mot de passe a été enregistré. Connectez-vous.');
+ });
+ main.append(h('div',{class:'portal-login'},card('Choisir un nouveau mot de passe',save)));
 }
 async function onboard(a){
  reset('Créer votre espace');logout.hidden=false;
@@ -94,7 +124,7 @@ async function onboard(a){
 async function mfa(){
  reset('Vérification en deux étapes');logout.hidden=false;
  const factors=(await call('mfa_info')).data;let factor=factors.find(f=>f.status==='verified');
- const confirm=(id)=>form([h('label',{},'Code à 6 chiffres',h('input',{name:'code',required:true,inputmode:'numeric',autocomplete:'one-time-code',pattern:'[0-9]{6}',maxlength:6}))],'Vérifier',async v=>{await call('mfa_verify',{factor:id,code:v.code});await start()});
+ const confirm=(id)=>form([totpCode()],'Vérifier',async v=>{await call('mfa_verify',{factor:id,code:v.code});await start()});
  const panel=card('Sécuriser votre accès',p('L’accès aux données de recrutement et aux demandes clients exige une authentification multifacteur.'));
  if(factor)panel.append(confirm(factor.id));else panel.append(btn('Configurer mon application d’authentification',async e=>{const control=e.currentTarget;control.disabled=true;try{const d=(await call('mfa_enroll')).data;panel.replaceChildren(h('h2',{text:'Ajouter Digitalio à votre authentificateur'}),p('Ajoutez un compte TOTP dans Google Authenticator, Microsoft Authenticator ou une application compatible et saisissez cette clé manuellement.'),h('p',{class:'portal-secret',text:d.secret}),p('Ne partagez pas cette clé. Saisissez ensuite le code actuel.'),confirm(d.id))}catch(err){show(err.message,true);control.disabled=false}}));
  main.append(h('div',{class:'portal-login'},panel));
@@ -248,8 +278,8 @@ async function admin(a){
 async function start(){
  try{
   const url=new URL(location.href),code=url.searchParams.get('code');
-  if(code&&space==='login'){history.replaceState(null,'','/connexion');try{const result=await call('exchange',{code});if(loginPaths[result.kind])remember(result.kind);if(result.recovery)return resetPassword()}catch{login();show('Le lien a expiré ou a été ouvert dans un autre navigateur. Demandez un nouveau lien.',true);return}}
-  if(space==='login'){try{await call('recovery_status');return resetPassword()}catch{}}
+  if(code&&space==='login'){history.replaceState(null,'','/connexion');try{const result=await call('exchange',{code});if(loginPaths[result.kind])remember(result.kind);if(result.recovery){if(!await openRecovery())resetPassword();return;}}catch{login();show('Le lien a expiré ou a été ouvert dans un autre navigateur. Demandez un nouveau lien.',true);return}}
+  if(space==='login'){try{if(!await openRecovery())resetPassword();return;}catch{}}
   const a=(await call('access')).data;
   if(!a.kind){if(a.password_set===false){reset('Définir votre mot de passe');logout.hidden=false;main.append(h('div',{class:'portal-login'},card('Créer vos identifiants',p('Définissez un mot de passe pour accéder à votre compte.'),btn('Définir mon mot de passe',async()=>{try{await call('logout');recover()}catch(err){show(err.message,true)}}))));return}return onboard(a)}
   if(a.kind==='staff'&&a.mfa)return mfa();
