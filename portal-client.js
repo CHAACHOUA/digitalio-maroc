@@ -178,6 +178,154 @@ function cvLibrary(ats){
  const rows=ats.documents.map(x=>({...x,status:x.scan_status}));
  return card('CVthèque',filterPanel(rows,['first_name','last_name','profession','city','original_name'],['pending','clean','rejected'],x=>h('article',{class:'portal-item'},h('div',{class:'portal-item-head'},h('h3',{text:x.first_name+' '+x.last_name}),h('span',{class:'portal-pill'},labels[x.scan_status]||x.scan_status)),meta([x.original_name,x.profession,x.city,Math.round((x.byte_size||0)/1024)+' Ko',fmtDate(x.created_at)])),'Aucun CV disponible.'));
 }
+const dossierDomains=['Data et intelligence artificielle','Développement logiciel','Infrastructure et cybersécurité','Gestion de projet et produit','Marketing et communication','Design et création','Autre'];
+const dossierAvailability=['Immédiate','Sous 1 mois','Sous 2 mois','À convenir'];
+const dossierStatuses={draft:'Enregistré en privé',pending:'En attente de relecture',published:'Validé',withdrawn:'Retiré du catalogue'};
+const dossierRef=ref=>'DM-'+ref.slice(0,8).toUpperCase();
+const dossierSelect=(label,name,options,value)=>select(label,name,[['','Sélectionner'],...options.map(x=>[x,x])],value);
+function dossierFields(data={}){
+ const years=input('Années d’expérience','experience',data.experience||'','number',true,2);
+ Object.assign(years.querySelector('input'),{min:'0',max:'60',step:'1'});
+ const domain=dossierSelect('Domaine','domain',dossierDomains,data.domain);
+ const availability=dossierSelect('Délai de disponibilité','availability',dossierAvailability,data.availability);
+ domain.querySelector('select').required=true;
+ availability.querySelector('select').required=true;
+ return [
+  h('div',{class:'dossier-form-grid'},input('Intitulé du profil','title',data.title||'','text',true,100),domain,years,availability),
+  area('Synthèse professionnelle','summary',data.summary||'',true,700),
+  area('Compétences clés (une par ligne)','skills',data.skills||'',true,600),
+  area('Outils et technologies','tools',data.tools||'',false,500),
+  area('Missions représentatives','missions',data.missions||'',true,1600),
+  area('Formation et certifications','education',data.education||'',false,600),
+  area('Langues et niveaux','languages',data.languages||'',false,300)
+ ];
+}
+const dossierCheckbox=(label,name,checked=false,required=false)=>h('label',{class:'check'},
+ h('input',{type:'checkbox',name,value:'true',checked,required}),h('span',{text:label}));
+function dossierDocument(ref,data,back){
+ const paragraphs=[
+  ['Synthèse professionnelle',data.summary],['Compétences clés',data.skills],
+  ['Outils et technologies',data.tools],['Missions représentatives',data.missions],
+  ['Formation et certifications',data.education],['Langues',data.languages]
+ ];
+ return h('div',{},
+  h('div',{class:'portal-actions dossier-toolbar'},btn('Retour',back,true),btn('Imprimer / Enregistrer en PDF',()=>window.print(),true)),
+  h('article',{class:'portal-card dossier-document'},
+   h('header',{class:'dossier-cover'},p('Digitalio Maroc · Dossier de compétences · '+dossierRef(ref)),h('h2',{text:data.title}),p(data.domain)),
+   h('dl',{class:'dossier-facts'},
+    h('div',{},h('dt',{text:'Expérience'}),h('dd',{text:data.experience+(Number(data.experience)===1?' an':' ans')})),
+    h('div',{},h('dt',{text:'Délai de disponibilité'}),h('dd',{text:data.availability}))),
+   paragraphs.filter(([,value])=>value).map(([label,value])=>h('section',{class:'dossier-section'},
+    h('h3',{text:label}),label==='Compétences clés'?
+     h('ul',{},value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean).map(x=>h('li',{text:x}))):p(value)))));
+}
+function dossierLoad(panel,task){
+ panel.replaceChildren(h('p',{class:'portal-muted',role:'status',text:'Chargement du dossier…'}));
+ return task().catch(err=>{
+  panel.replaceChildren(h('p',{class:'portal-status error',role:'alert',text:err.message}),btn('Réessayer',()=>dossierLoad(panel,task),true));
+ });
+}
+function candidateDossier(a,profile,openCv){
+ const panel=h('div');
+ const load=()=>dossierLoad(panel,async()=>{
+  const {data:d}=await call('dossier_candidate_home');
+  const initial={
+   title:profile.profession||'',
+   experience:Number.isInteger(Number(profile.experience_years))&&profile.experience_years!=null?String(Number(profile.experience_years)):'',
+  };
+  const editor=a.collection_enabled?form([
+   ...dossierFields(d?.submission||initial),
+   dossierCheckbox('Je suis disponible et j’autorise Digitalio à présenter mon dossier anonymisé aux entreprises validées après relecture.','sharing_allowed',d?.sharing_allowed)
+  ],'Enregistrer mon dossier',async v=>{
+   const {sharing_allowed,...content}=v;
+   await call('dossier_candidate_save',{revision:d?.revision??0,sharing_allowed:sharing_allowed==='true',content});
+   await load();
+   show(sharing_allowed?'Dossier transmis aux RH pour relecture.':'Dossier enregistré dans votre espace privé.');
+  }):p('La modification du dossier est momentanément indisponible.','portal-muted');
+  const actions=h('div',{class:'portal-actions'},btn('Mes CV',openCv,true));
+  if(d){
+   actions.prepend(btn('Voir mon dossier',()=>panel.replaceChildren(dossierDocument(d.ref,d.published_content||d.submission,load)),true));
+   if(d.sharing_allowed)actions.append(btn('Retirer du catalogue',async e=>{
+    const control=e.currentTarget;
+    control.disabled=true;
+    try{await call('dossier_candidate_withdraw',{revision:d.revision});await load();show('Le partage du dossier a été désactivé.')}
+    catch(err){show(err.message,true)}finally{control.disabled=false}
+   },true));
+  }
+  panel.replaceChildren(card('Mon dossier de compétences',
+   p('Décrivez vos compétences et vos missions. Utilisez des secteurs d’activité à la place des noms de clients ou d’employeurs. Évitez les noms, coordonnées et liens personnels.','portal-muted'),
+   d?h('span',{class:'portal-pill',text:dossierStatuses[d.status]}):null,actions,editor));
+ });
+ load();
+ return panel;
+}
+const dossierPageSize=30;
+function dossierPager(rows,offset,navigate){
+ if(!offset&&rows.length<=dossierPageSize)return null;
+ return h('div',{class:'portal-actions'},
+  offset?btn('Précédent',()=>navigate(Math.max(0,offset-dossierPageSize)),true):null,
+  rows.length>dossierPageSize?btn('Suivant',()=>navigate(offset+dossierPageSize),true):null);
+}
+function companyDossiers(approved,collection){
+ if(!approved)return card('Dossiers de compétences',p('Digitalio doit valider votre compte pour ouvrir le catalogue.','portal-muted'));
+ if(!collection)return card('Dossiers de compétences',p('Le catalogue est momentanément indisponible.','portal-muted'));
+ const panel=h('div');
+ const load=(query='',offset=0)=>dossierLoad(panel,async()=>{
+  const {data:rows}=await call('dossier_catalogue',{query,offset});
+  const search=form([input('Rechercher par métier ou compétence','query',query,'search',false,100)],'Rechercher',async v=>{await load(v.query.trim())});
+  const open=ref=>dossierLoad(panel,async()=>{
+   const {data:d}=await call('dossier_company_view',{ref});
+   panel.replaceChildren(dossierDocument(d.ref,d.content,()=>load(query,offset)));
+  });
+  panel.replaceChildren(card('Dossiers de compétences',
+   p('Consultez les dossiers anonymisés des profils disponibles.','portal-muted'),
+   search,list(rows.slice(0,dossierPageSize),x=>h('article',{class:'portal-item'},
+    h('div',{class:'portal-item-head'},h('h3',{text:x.title}),h('span',{class:'portal-pill',text:dossierRef(x.ref)})),
+    meta([x.domain,x.availability]),btn('Consulter le dossier',()=>open(x.ref),true)),
+    query?'Aucun dossier ne correspond à cette recherche.':'Aucun dossier disponible pour le moment.'),
+   dossierPager(rows,offset,next=>load(query,next))));
+ });
+ load();
+ return panel;
+}
+function adminDossiers(){
+ const panel=h('div');
+ const load=(offset=0)=>dossierLoad(panel,async()=>{
+  const {data:rows}=await call('dossier_admin_list',{offset});
+  const open=ref=>dossierLoad(panel,async()=>{
+   const {data:d}=await call('dossier_admin_view',{ref});
+   const editable=d.published_content||d.submission;
+   const editor=d.sharing_allowed?form([
+    ...dossierFields(editable),
+    dossierCheckbox('J’ai vérifié que le dossier ne permet pas d’identifier la personne.','reviewed',false,true)
+   ],'Valider et publier le dossier',async v=>{
+    const {reviewed,...content}=v;
+    await call('dossier_admin_publish',{ref,revision:d.revision,reviewed:reviewed==='true',content});
+    await open(ref);show('Le dossier a été validé.');
+   }):p('Le candidat n’a pas autorisé le partage de ce dossier.','portal-muted');
+   const actions=h('div',{class:'portal-actions'},
+    btn('Retour aux dossiers',()=>load(offset),true),
+    btn('Aperçu du dossier',()=>panel.replaceChildren(dossierDocument(ref,editable,()=>open(ref))),true));
+   if(d.status==='published')actions.append(btn('Retirer du catalogue',async e=>{
+    const control=e.currentTarget;
+    control.disabled=true;
+    try{await call('dossier_admin_withdraw',{ref,revision:d.revision});await open(ref);show('Le dossier a été retiré du catalogue.')}
+    catch(err){show(err.message,true)}finally{control.disabled=false}
+   },true));
+   panel.replaceChildren(card('Relire le dossier de compétences',
+    meta([dossierRef(ref),d.candidate_name,dossierStatuses[d.status]]),
+    p('Retirez les noms de personnes, de clients et d’employeurs, les coordonnées, les liens et tout autre détail identifiant.','portal-muted'),
+    actions,editor));
+  });
+  panel.replaceChildren(card('Dossiers de compétences',
+   list(rows.slice(0,dossierPageSize),x=>h('article',{class:'portal-item'},
+    h('div',{class:'portal-item-head'},h('h3',{text:x.title}),h('span',{class:'portal-pill',text:dossierStatuses[x.status]})),
+    meta([dossierRef(x.ref),x.first_name+' '+x.last_name]),btn('Relire le dossier',()=>open(x.ref),true)),
+   'Aucun dossier de compétences reçu.'),dossierPager(rows,offset,load)));
+ });
+ load();
+ return panel;
+}
 async function candidate(a,openApplications=false){
  reset('Espace candidat');logout.hidden=false;
  const d=(await call('candidate_home')).data,c=d.profile||{};
@@ -185,7 +333,7 @@ async function candidate(a,openApplications=false){
  const years=fields.find(x=>x.querySelector('[name="experience_years"]'))?.querySelector('input');if(years){years.min='0';years.max='60';years.step='0.5';}
  const profile=card('Mon profil',p((c.first_name||'')+' '+(c.last_name||'')+' · '+a.email),form(fields,'Enregistrer mon profil',async v=>{await call('candidate_save',{...v,skills:v.skills.split(',').map(x=>x.trim()).filter(Boolean)});show('Votre profil a été enregistré.')})); 
  const docs=card('Mes CV',list(d.documents,x=>h('article',{class:'portal-item'},h('h3',{text:x.original_name}),p(labels[x.scan_status]||x.scan_status)),'Aucun CV déposé.'),p('Le dépôt de CV est momentanément indisponible.','portal-muted'));
- if(a.cv_enabled){docs.lastChild.remove();const cvform=h('form',{},h('label',{},'CV PDF ou DOCX (3 Mo maximum)',h('input',{type:'file',name:'cv',accept:'.pdf,.docx',required:true})),h('button',{type:'submit',class:'pbtn',text:'Déposer mon CV'}));cvform.addEventListener('submit',async e=>{e.preventDefault();const button=cvform.querySelector('button');button.disabled=true;try{const file=cvform.querySelector('input').files[0];if(!file||file.size>3145728)throw Error('CV de 3 Mo maximum.');const bytes=new Uint8Array(await file.arrayBuffer());let binary='';for(let i=0;i<bytes.length;i+=16384)binary+=String.fromCharCode(...bytes.subarray(i,i+16384));const r=await fetch('/api/cv',{method:'POST',headers:{'Content-Type':'application/json','X-Digitalio':'portal'},body:JSON.stringify({name:file.name,data:btoa(binary)})});const result=await r.json();if(!r.ok||!result.ok)throw Error(result.error||'Dépôt impossible.');await candidate(a);show('CV reçu, en attente du contrôle de sécurité.')}catch(err){show(err.message,true)}finally{button.disabled=false}});docs.append(cvform)}
+ if(a.cv_enabled&&a.collection_enabled){docs.lastChild.remove();const cvform=h('form',{},h('label',{},'CV PDF ou DOCX (3 Mo maximum)',h('input',{type:'file',name:'cv',accept:'.pdf,.docx',required:true})),h('button',{type:'submit',class:'pbtn',text:'Déposer mon CV'}));cvform.addEventListener('submit',async e=>{e.preventDefault();const button=cvform.querySelector('button');button.disabled=true;try{const file=cvform.querySelector('input').files[0];if(!file||file.size>3145728)throw Error('CV de 3 Mo maximum.');const bytes=new Uint8Array(await file.arrayBuffer());let binary='';for(let i=0;i<bytes.length;i+=16384)binary+=String.fromCharCode(...bytes.subarray(i,i+16384));const r=await fetch('/api/cv',{method:'POST',headers:{'Content-Type':'application/json','X-Digitalio':'portal'},body:JSON.stringify({name:file.name,data:btoa(binary)})});const result=await r.json();if(!r.ok||!result.ok)throw Error(result.error||'Dépôt impossible.');await candidate(a);show('CV reçu, en attente du contrôle de sécurité.')}catch(err){show(err.message,true)}finally{button.disabled=false}});docs.append(cvform)}
  const applications=card('Mes candidatures',list(d.applications,x=>h('article',{class:'portal-item'},h('h3',{text:x.title||'Candidature spontanée'}),p(labels[x.status]||x.status)),'Aucune candidature à ce jour.'),h('a',{class:'pbtn secondary',href:'/offres-emploi'},'Consulter les offres'));
  const jobs=(await call('candidate_jobs')).data;
  const selected=offerIntent==='spontanee'?'':offerIntent;
@@ -199,7 +347,7 @@ async function candidate(a,openApplications=false){
  applications.prepend(h('div',{class:'portal-apply'},h('h2',{text:'Déposer une candidature'}),applyForm));
  const notices=await notifications(), overview=card('Votre espace',metrics(metric('Candidatures',d.applications.length),metric('CV déposés',d.documents.length),metric('Compétences',(d.skills||[]).length)),meta([c.profession,c.city,c.contract_preference]),h('div',{class:'portal-actions'},h('a',{class:'pbtn',href:'/offres-emploi'},'Voir les offres'),h('a',{class:'pbtn secondary',href:'/contact?type=candidat'},'Contacter Digitalio')));
  const preferences=card('Mes préférences',p('Choisissez si Digitalio peut vous recontacter pour de futures opportunités.'),form([h('label',{class:'check'},h('input',{type:'checkbox',name:'pool',value:'true',checked:d.pool===true}),h('span',{},'Je souhaite être recontacté pour de futures opportunités.'))],'Enregistrer mon choix',async v=>{await call('candidate_preferences',{pool:v.pool==='true'});show('Votre préférence a été enregistrée.')}),h('a',{href:'/confidentialite'},'Politique de confidentialité'));
- const shell=navigation([['Vue d’ensemble',()=>overview],['Mon profil',()=>profile],['Mes CV',()=>docs],['Mes candidatures',()=>applications],['Notifications',()=>notices],['Confidentialité',()=>preferences]]);
+ const shell=navigation([['Vue d’ensemble',()=>overview],['Mon profil',()=>profile],['Mes CV',()=>docs],['Mes candidatures',()=>applications],['Dossier de compétences',()=>candidateDossier(a,c,()=>shell.querySelector('.portal-side').children[2].click())],['Notifications',()=>notices],['Confidentialité',()=>preferences]]);
  overview.append(btn('Compléter mon profil',()=>shell.querySelector('.portal-side').children[1].click()));
  main.append(p('Bonjour '+(c.first_name||'')+'.'),shell);if(offerIntent||openApplications)shell.querySelector('.portal-side').children[3].click();
 }
@@ -215,7 +363,7 @@ async function company(a){
  const jobs=(await call('company_jobs')).data;
  const proposals=card('Mes offres',jobs.can_propose?form(jobFields(),'Soumettre à Digitalio',async v=>{await call('company_propose',v);await company(a);show('Proposition enregistrée, en attente de validation.')}):p('La publication d’offres n’est pas encore ouverte sur votre compte.','portal-muted'),list(jobs.jobs,j=>h('article',{class:'portal-item'},h('h3',{text:j.title}),meta([j.ref,jobLabels[j.status]||j.status,fmtDate(j.created_at)])),'Aucune offre soumise.'));
  const notices=await notifications();
- const shell=navigation([['Vue d’ensemble',()=>overview],['Transmettre un besoin',()=>need],['Mes demandes',()=>requests],['Mes offres',()=>proposals],['Mon entreprise',()=>details],['Notifications',()=>notices]]);
+ const shell=navigation([['Vue d’ensemble',()=>overview],['Transmettre un besoin',()=>need],['Mes demandes',()=>requests],['Dossiers de compétences',()=>companyDossiers(d.approved,a.collection_enabled)],['Mes offres',()=>proposals],['Mon entreprise',()=>details],['Notifications',()=>notices]]);
  overview.append(btn('Transmettre un besoin',()=>shell.querySelector('.portal-side').children[1].click()));
  main.append(p(c.name,'portal-muted'),shell);
 }
@@ -233,7 +381,7 @@ async function admin(a){
  } ))]);
  panels.unshift(['Tableau de bord',()=>card('Activité',metrics(...Object.entries(d.counts).filter(([,v])=>v!==null).map(([k,v])=>metric({candidates:'Candidats et consultants',requests:'Besoins entreprises',jobs:'Offres actives'}[k],v)),...(ats?[metric('Candidatures',ats.counts.applications),metric('À traiter',ats.counts.new_applications),metric('CV reçus',ats.counts.documents)]:[])),p('Retrouvez les dossiers et les demandes dans les sections de gestion.','portal-muted'))]);
  if(rh)panels.push(['Candidats',()=>card('Candidats et consultants',p('100 dossiers récents maximum.','portal-muted'),filterPanel(d.candidates,['first_name','last_name','email','phone','profession','city','skills','search_summary'],['new','review','qualified','interview','hold','closed','archived'],x=>h('article',{class:'portal-item'},h('div',{class:'portal-item-head'},h('h3',{text:x.first_name+' '+x.last_name}),h('span',{class:'portal-pill'},labels[x.status]||x.status)),meta([x.email,x.phone,x.city,x.profession,x.contract_preference,x.experience_years!=null?x.experience_years+' an(s)':'',x.availability]),h('div',{class:'portal-skills'},(x.skills||[]).map(k=>h('span',{class:'portal-pill'},k))),p(x.search_summary||''),statusForm(x.id,x.status,['new','review','qualified','interview','hold','closed','archived'],'candidate_status',x)),'Aucun profil correspondant.',[['Ville','city',[...new Set(d.candidates.map(x=>x.city).filter(Boolean))].sort()],['Contrat','contract_preference',[...new Set(d.candidates.map(x=>x.contract_preference).filter(Boolean))].sort()]]))]);
- if(rh)panels.push(['Offres d’emploi',()=>jobManagement(ats)],['Candidatures',()=>applicationManagement(ats)],['CVthèque',()=>cvLibrary(ats)]);
+ if(rh)panels.push(['Offres d’emploi',()=>jobManagement(ats)],['Candidatures',()=>applicationManagement(ats)],['Dossiers de compétences',adminDossiers],['CVthèque',()=>cvLibrary(ats)]);
  if(commercial)panels.push(['Besoins clients',()=>card('Demandes des entreprises',p('100 demandes récentes maximum.','portal-muted'),filterPanel(d.requests,['title','company','ref','details','skills','city','contact_name','contact_email'],['new','review','qualified','meeting','proposal','won','lost','closed'],x=>h('article',{class:'portal-item'},h('div',{class:'portal-item-head'},h('h3',{text:x.title}),h('span',{class:'portal-pill'},labels[x.status]||x.status)),meta([x.company,x.ref,fmtDate(x.created_at)]),meta([x.contact_name,x.contact_email,x.contact_phone]),meta([x.city,x.work_mode,x.headcount?x.headcount+' profil(s)':'',x.skills,x.target_start?'Démarrage '+fmtDate(x.target_start):'']),p(x.details),statusForm(x.id,x.status,['new','review','qualified','meeting','proposal','won','lost','closed'],'request_status',x)),'Aucune demande correspondante.',[['Ville','city',[...new Set(d.requests.map(x=>x.city).filter(Boolean))].sort()]]))]);
  if(superadmin)panels.push(['Utilisateurs',()=>h('div',{class:'portal-grid wide'},card('Autoriser un collaborateur',p('Après autorisation, le collaborateur se connecte avec cette adresse et configure son authentificateur.'),form([input('E-mail','email','','email',true,254),select('Rôle','role',[['rh','RH'],['commercial','Commercial'],['editor','Éditeur']])],'Autoriser',async v=>{await call('invite_staff',v);await admin(a);show('Adresse autorisée. Le collaborateur peut demander son lien de connexion.')})),card('Autorisations',list(d.invites,x=>h('article',{class:'portal-item'},p(x.email+' · '+x.role_name),p(x.revoked?'Révoquée':x.accepted?'Acceptée':'En attente'),!x.revoked&&!x.accepted&&x.role_name!=='super_admin'?btn('Révoquer',async()=>{try{await call('revoke_invite',{email:x.email});await admin(a)}catch(err){show(err.message,true)}},true):null),'Aucune autorisation.')),card('Comptes',list(d.users,x=>h('article',{class:'portal-item'},p(x.email+' · '+x.portal_kind),p(x.disabled?'Désactivé':'Actif'),!x.disabled&&x.email!==a.email?btn('Désactiver',async()=>{if(!confirm('Désactiver cet accès ?'))return;try{await call('disable_user',{id:x.id});await admin(a)}catch(err){show(err.message,true)}},true):null),'Aucun compte.')),card('État des services',...Object.entries(d.flags).map(([k,v])=>p(k+' : '+(v?'Ouvert':'Fermé')))) )]);
  if(superadmin)panels.push(['Entreprises',()=>card('Validation des entreprises',list(d.companies||[],x=>{

@@ -8,6 +8,7 @@ const origins=new Set(['https://www.e-digitalio.com','https://e-digitalio.com','
 const sessionCookie='__Host-digitalio-session',pkceCookie='__Host-digitalio-pkce',recoveryCookie='__Host-digitalio-recovery'
 const operations=new Set(['access','register','candidate_home','candidate_save','candidate_preferences','company_home','company_save','company_request','admin_home','notifications','read_notification','candidate_status','request_status','invite_staff','revoke_invite','disable_user','registration_setting','company_review'])
 const jobOperations=new Set(['candidate_jobs','job_apply','company_jobs','company_propose','job_save','job_status','ats_home','application_status','candidate_notes','candidate_note'])
+const dossierOperations=new Set(['dossier_candidate_home','dossier_candidate_save','dossier_candidate_withdraw','dossier_catalogue','dossier_company_view','dossier_admin_list','dossier_admin_view','dossier_admin_publish','dossier_admin_withdraw'])
 const emailOk=e=>typeof e==='string'&&e.length<=254&&/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)
 export const passwordOk=p=>typeof p==='string'&&Array.from(p).length>=12&&Buffer.byteLength(p,'utf8')<=72
 const uuid=v=>typeof v==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v)
@@ -25,7 +26,7 @@ class PortalError extends Error{constructor(status){super('Portal request failed
 async function remote(path,key,token,data,method='POST',request=fetch){
  const response=await request(project+path,{method,headers:{apikey:key,...(token?{Authorization:'Bearer '+token}:{}),'Content-Type':'application/json'},...(data!==undefined?{body:JSON.stringify(data)}:{}),redirect:'error',signal:AbortSignal.timeout(10000)})
  let result;try{result=await response.json()}catch{result=null}
- if(!response.ok)throw new PortalError([400,401,403,422,429].includes(response.status)?response.status:502)
+ if(!response.ok)throw new PortalError([400,401,403,409,422,429].includes(response.status)?response.status:502)
  return result
 }
 const rpc=(op,payload,key,token)=>remote('/rest/v1/rpc/digitalio_portal',key,token,{op,payload})
@@ -131,6 +132,10 @@ export default async function handler(req,res){
    setSession(res,auth)
    return answer(200,{ok:true})
   }
+  if(dossierOperations.has(action)){
+   const data=await remote('/rest/v1/rpc/digitalio_skill_dossier',key,token,{op:action,payload})
+   return answer(200,{ok:true,data})
+  }
   if(!operations.has(action)&&!jobOperations.has(action))throw new PortalError(400)
   const data=jobOperations.has(action)?await remote('/rest/v1/rpc/digitalio_job_portal',key,token,{op:action,payload}):await rpc(action,payload,key,token)
   const mail=['register','company_request'].includes(action)||['job_apply','company_propose'].includes(action)&&data?.created===true?await notify(action):undefined
@@ -138,6 +143,6 @@ export default async function handler(req,res){
  }catch(err){
   const status=err instanceof PortalError?err.status:502
   if(action==='password'&&[400,401,422].includes(status))return answer(401,{ok:false,error:'Adresse e-mail ou mot de passe incorrect. Vérifiez également que votre adresse e-mail a été confirmée.'})
-  return answer(status,{ok:false,error:status===401?'Connexion expirée ou identifiants invalides.':status===403?'Accès non autorisé.':status===429?'Trop de tentatives. Réessayez plus tard.':[400,422].includes(status)?'Impossible de valider ces informations. Vérifiez-les puis réessayez.':'Service momentanément indisponible. Réessayez plus tard.'})
+  return answer(status,{ok:false,error:status===401?'Connexion expirée ou identifiants invalides.':status===403?'Accès non autorisé.':status===409?'Le dossier a été modifié. Rouvrez-le pour consulter sa dernière version.':status===422&&action==='dossier_admin_publish'?'Retirez les noms, coordonnées et liens personnels avant de valider le dossier.':status===429?'Trop de tentatives. Réessayez plus tard.':[400,422].includes(status)?'Impossible de valider ces informations. Vérifiez-les puis réessayez.':'Service momentanément indisponible. Réessayez plus tard.'})
  }
 }

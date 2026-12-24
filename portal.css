@@ -30,3 +30,32 @@ body[data-space=login] #portal>h1{text-align:center}
 .portal-card [hidden]{display:none!important}
 
 .portal-details{margin:12px 0;padding:12px;border:1px solid #dce7f1;border-radius:10px}.portal-details summary{cursor:pointer;font-weight:700;color:#166dca}.portal-details[open] summary{margin-bottom:12px}.portal-details form{display:grid!important;grid-template-columns:1fr;align-items:stretch}.portal-details form label{width:100%}.portal-apply{padding-bottom:22px;border-bottom:1px solid #dce7f1;margin-bottom:22px}.kanban-board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,250px);gap:10px;overflow-x:auto;padding:12px 0 18px;align-items:start;overscroll-behavior-x:contain}.kanban-column{min-height:180px;background:#eef3f8;border:2px solid transparent;border-radius:12px;padding:10px;display:grid;gap:8px;align-content:start}.kanban-column>h3{font-size:.92rem;margin:5px 0 8px;letter-spacing:0}.kanban-card{background:white;cursor:grab;padding:12px;box-shadow:0 2px 6px #102b4610}.kanban-card.dragging{opacity:.5}.kanban-column.drop-target{border-color:#2478cf;background:#e1f4ff}.kanban-card form,.kanban-card select{width:100%}.kanban-card .pbtn{width:100%;font-size:.9rem}.kanban-card h3{font-size:.95rem}.kanban-card .portal-pill{font-size:.75rem}
+
+.dossier-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.portal-card .dossier-form-grid+label{margin-top:4px}
+.portal-card:has(.dossier-form-grid)>.portal-actions,.portal-card:has(.dossier-form-grid)>.portal-pill{margin-bottom:16px}
+.portal-card:has(input[name=query])>form{margin:16px 0}
+.dossier-toolbar{margin:0 0 14px}
+.dossier-document{padding:0;overflow:hidden}
+.dossier-cover{background:#102b46;color:#fff;padding:clamp(20px,4vw,36px);overflow-wrap:anywhere}
+#portal .dossier-cover h2{color:#fff;font-size:clamp(1.6rem,4vw,2.4rem);margin:8px 0}
+.dossier-cover p{color:#d8eaf8}
+.dossier-facts{margin:0;padding:16px clamp(20px,4vw,36px);display:flex;flex-wrap:wrap;gap:14px 28px;background:#edf5fc}
+.dossier-facts dt{color:#516579}
+.dossier-facts dd{margin:0;font-weight:700}
+.dossier-section{padding:16px clamp(20px,4vw,36px);overflow-wrap:anywhere}
+.dossier-section+.dossier-section{border-top:1px solid #dce7f1}
+.dossier-section h3{margin:0 0 5px}
+.dossier-section p{white-space:pre-wrap}
+.dossier-section ul{padding-inline-start:1.35rem}
+@media(max-width:500px){.dossier-form-grid{grid-template-columns:1fr}}
+@media print{
+ body:has(.dossier-document) .portal-top,body:has(.dossier-document) .portal-foot,#portal:has(.dossier-document)>:not(.portal-shell),#portal:has(.dossier-document) .portal-side,.dossier-toolbar{display:none!important}
+ #portal:has(.dossier-document){padding:0;margin:0;max-width:none;min-height:0}
+ #portal:has(.dossier-document) .portal-shell{display:block;margin:0}
+ #portal .dossier-document{padding:0;border:0;box-shadow:none;overflow:visible}
+ .dossier-cover,.dossier-facts,.dossier-section{background:#fff;padding:10px 0}
+ #portal .dossier-cover h2,.dossier-cover p{color:#102b46}
+ .dossier-cover,.dossier-facts{break-inside:avoid}
+ .dossier-section h3{break-after:avoid}
+}
